@@ -115,7 +115,7 @@
     </div>
     <label>Horario
       <select name="service_time" id="time" required><option value="">Elegí el horario</option></select>
-      <span style="font-size:11px;color:#b9ad9b;font-weight:400">Almuerzo: 12:00 a 15:15 · Cena: 20:00 a 23:00</span>
+      <span id="serviceHoursHint" data-no-translate style="font-size:11px;color:#b9ad9b;font-weight:400">Almuerzo: 12:00 a 15:15 · Cena: 20:00 a 23:00</span>
       <span id="timeHelp" aria-live="polite" style="font-size:11px;color:#d9b982;font-weight:400"></span>
     </label>
     <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div>
@@ -183,6 +183,7 @@
  const availabilityBox=document.querySelector("#availabilityBox");
  const alternativesBox=document.querySelector("#arrivalAlternatives");
  const pauseState=()=>window.reservationsPause;
+ const specialDate=()=>dateInput.value==="2026-11-28";
  const specialCutoff=()=>dateInput.value==="2026-11-28"&&Date.now()>=Date.parse("2026-11-28T22:00:00-03:00");
  const isPausedToday=()=>{
   if(specialCutoff())return true;
@@ -390,7 +391,7 @@
   const chosen=timeInput.value;
   for(const time of quickShift==="lunch"?
     ["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:15"]:
-    ["20:00","20:30","21:00","21:30","22:00","22:30","23:00"]){
+    ["20:00","20:30","21:00","21:30","22:00","22:30","23:00"].filter(t=>!specialDate()||t<="22:00")){
    const option=[...timeInput.options].find(o=>o.value===time);
    const control=document.createElement("button");control.type="button";control.textContent=time;
    control.disabled=!option||option.disabled;control.setAttribute("aria-pressed",String(chosen===time));
@@ -405,12 +406,13 @@
  }
  function updateSlots(){
   const selected=dateInput.value,previous=timeInput.value;
+  document.querySelector("#serviceHoursHint").textContent=L("lunch")+" · "+(specialDate()?L("dinner").replace("23:00","22:00"):L("dinner"));
   const isToday=selected===today(),currentTime=nowClock();
   timeInput.replaceChildren();
   timeInput.add(new Option(L("chooseTime"),""));
   const groups=[
    {label:L("lunch"),slots:[...Array.from({length:7},(_,i)=>formatTime(12*60+i*30)),"15:15"]},
-   {label:L("dinner"),slots:Array.from({length:7},(_,i)=>formatTime(20*60+i*30))}
+   {label:specialDate()?L("dinner").replace("23:00","22:00"):L("dinner"),slots:Array.from({length:specialDate()?5:7},(_,i)=>formatTime(20*60+i*30))}
   ];
   for(const group of groups){
    const optgroup=document.createElement("optgroup");optgroup.label=group.label;
@@ -447,7 +449,7 @@
  const renderAlternatives=data=>{
   alternativesBox.replaceChildren();
   alternativesBox.hidden=true;
-  const options=Array.isArray(data?.alternatives)?data.alternatives.filter(x=>/^\d{2}:\d{2}$/.test(x.time)):[],
+  const options=Array.isArray(data?.alternatives)?data.alternatives.filter(x=>/^\d{2}:\d{2}$/.test(x.time)&&[...timeInput.options].some(o=>o.value===x.time&&!o.disabled)):[],
    arrivals=Number(data?.group_count)||0;
   // If nobody has booked the requested time, don't needlessly encourage a move.
   if(!options.length||data?.available&&arrivals===0)return;
@@ -561,9 +563,9 @@
  const updateSpecialNotice=()=>{
   const active=dateInput.value==="2026-11-28"&&today()==="2026-11-28",closed=specialCutoff();
   const copy={
-   es:closed?["Reservas de hoy cerradas a las 22:00 hs","Podés consultar otra fecha. Las reservas ya confirmadas conservan su horario."]:["Hoy reservamos hasta las 22:00 hs","Cena: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 y 23:00. Para atenderte mejor, admitimos hasta 3 reservas por horario y restaurante. Si se completa, te proponemos otro horario disponible."],
-   en:closed?["Today's bookings closed at 10 PM","Choose another date. Existing confirmed bookings keep their reserved time."]:["Book today by 10 PM","Dinner: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 and 23:00. Up to 3 bookings per time slot and restaurant. If a slot fills up, we suggest another available time."],
-   pt:closed?["Reservas de hoje encerradas às 22h","Escolha outra data. As reservas confirmadas mantêm seus horários."]:["Reserve hoje até as 22h","Jantar: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 e 23:00. Até 3 reservas por horário e restaurante. Se lotar, sugerimos outro horário disponível."]
+   es:closed?["Reservas de hoy cerradas a las 22:00 hs","Podés consultar otra fecha. Las reservas ya confirmadas conservan su horario."]:["Hoy reservamos hasta las 22:00 hs","Cena: 20:00, 20:30, 21:00, 21:30, 22:00. Para atenderte mejor, admitimos hasta 3 reservas por horario y restaurante. Si se completa, te proponemos otro horario disponible."],
+   en:closed?["Today's bookings closed at 10 PM","Choose another date. Existing confirmed bookings keep their reserved time."]:["Book today by 10 PM","Dinner: 20:00, 20:30, 21:00, 21:30, 22:00. Up to 3 bookings per time slot and restaurant. If a slot fills up, we suggest another available time."],
+   pt:closed?["Reservas de hoje encerradas às 22h","Escolha outra data. As reservas confirmadas mantêm seus horários."]:["Reserve hoje até as 22h","Jantar: 20:00, 20:30, 21:00, 21:30, 22:00. Até 3 reservas por horário e restaurante. Se lotar, sugerimos outro horário disponível."]
   }[getLang()]||[];
   document.querySelector("#specialBookingNotice").hidden=!active;
   document.querySelector("#specialBookingTitle").textContent=copy[0]||"";
@@ -635,6 +637,7 @@
  form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(isPausedToday()){updatePauseUI();return;}
+  if(specialDate()&&timeInput.value>"22:00"){updateSlots();void checkAvailability();return;}
   if(autoShift&&!autoShift.accepted){notify(L("autoShiftWarning"),true,"error");autoShiftNotice.scrollIntoView({behavior:"smooth",block:"center"});return;}
   if(slotUnavailable){notify(L("noSlotsDetail"),true,"error");void checkAvailability();return;}
   if(!form.reportValidity())return;
