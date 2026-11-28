@@ -1735,14 +1735,14 @@ html:not([lang=en]):not([lang^=pt]) #bodegas [data-wine-lang=es],html[lang=en] #
 <section id="booking-deadline-nov28" hidden data-no-translate aria-label="Reservas del 28 de noviembre">
  <div class="booking-deadline-inner">
  <div><div class="booking-deadline-kicker"><span data-event-lang="es">IMPORTANTE · RESERVAS DE HOY</span><span data-event-lang="en">IMPORTANT · TODAY'S BOOKINGS</span><span data-event-lang="pt">IMPORTANTE · RESERVAS DE HOJE</span></div>
- <h2><span data-event-lang="es">Reservá hasta las 19:00 hs</span><span data-event-lang="en">Book by 7:00 PM</span><span data-event-lang="pt">Reserve até as 19h</span></h2>
+ <h2><span data-event-lang="es">Reservá hasta las 22:00 hs</span><span data-event-lang="en">Book by 10:00 PM</span><span data-event-lang="pt">Reserve até as 22h</span></h2>
  <p><span data-event-lang="es">Organizamos las llegadas en franjas de 30 minutos para brindarte una mejor atención. Máximo 3 reservas por horario y restaurante, sujeto a disponibilidad.</span><span data-event-lang="en">We stagger arrivals every 30 minutes for better service. Up to 3 bookings per time slot and restaurant, subject to availability.</span><span data-event-lang="pt">Organizamos as chegadas a cada 30 minutos para atendê-lo melhor. Até 3 reservas por horário e restaurante, conforme disponibilidade.</span></p>
  <div class="booking-deadline-slots" aria-label="Horarios de cena"><time>20:00</time><time>20:30</time><time>21:00</time><time>21:30</time><time>22:00</time><time>22:30</time><time>23:00</time></div>
  <p class="booking-deadline-note"><span data-event-lang="es">Horarios de llegada. Si tu opción se completa, el sistema te propone otra disponible. Show a las 22:00 hs.</span><span data-event-lang="en">Arrival times. If your slot fills up, the system suggests another available time. Show at 10 PM.</span><span data-event-lang="pt">Horários de chegada. Se o horário estiver lotado, o sistema sugere outro disponível. Show às 22h.</span></p></div>
  <a href="reservas.html?fecha=2026-11-28&amp;turno=cena"><span data-event-lang="es">ELEGÍ TU HORARIO ↗</span><span data-event-lang="en">CHOOSE YOUR TIME ↗</span><span data-event-lang="pt">ESCOLHA SEU HORÁRIO ↗</span></a>
  </div>
  </section>
- <script>(function(){var b=document.getElementById("booking-deadline-nov28");function tick(){var n=Date.now();b.hidden=n<Date.parse("2026-11-28T00:00:00-03:00")||n>=Date.parse("2026-11-28T19:00:00-03:00");}tick();setInterval(tick,1000);})();</script>
+ <script>(function(){var b=document.getElementById("booking-deadline-nov28");function tick(){var n=Date.now();b.hidden=n<Date.parse("2026-11-28T00:00:00-03:00")||n>=Date.parse("2026-11-28T22:00:00-03:00");}tick();setInterval(tick,1000);})();</script>
 
   <!-- PORTADA -->
 
@@ -1839,7 +1839,7 @@ html:not([lang=en]):not([lang^=pt]) #bodegas [data-wine-lang=es],html[lang=en] #
     var section=document.getElementById("live-music-nov28");
     var start=Date.parse("2026-11-28T00:00:00-03:00"), end=Date.parse("2026-11-29T00:00:00-03:00");
     var offer=document.getElementById("live-music-offer"), cutoff=Date.parse("2026-11-28T19:00:00-03:00");
-    function update(){var now=Date.now();section.hidden=now<start||now>=end;offer.hidden=now<start||now>=cutoff;section.querySelector(".live-actions").hidden=now>=cutoff;section.querySelector(".live-last").hidden=now>=cutoff;}
+    function update(){var now=Date.now();section.hidden=now<start||now>=end;offer.hidden=now<start||now>=cutoff;section.querySelector(".live-actions").hidden=now>=Date.parse("2026-11-28T22:00:00-03:00");section.querySelector(".live-last").hidden=now>=Date.parse("2026-11-28T22:00:00-03:00");}
     update(); setInterval(update,1000);
   })();
   </script>
