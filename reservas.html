@@ -183,7 +183,7 @@
  const availabilityBox=document.querySelector("#availabilityBox");
  const alternativesBox=document.querySelector("#arrivalAlternatives");
  const pauseState=()=>window.reservationsPause;
- const specialCutoff=()=>dateInput.value==="2026-11-28"&&Date.now()>=Date.parse("2026-11-28T19:00:00-03:00");
+ const specialCutoff=()=>dateInput.value==="2026-11-28"&&Date.now()>=Date.parse("2026-11-28T22:00:00-03:00");
  const isPausedToday=()=>{
   if(specialCutoff())return true;
   if(dateInput.value!==today())return false;
@@ -561,9 +561,9 @@
  const updateSpecialNotice=()=>{
   const active=dateInput.value==="2026-11-28"&&today()==="2026-11-28",closed=specialCutoff();
   const copy={
-   es:closed?["Reservas de hoy cerradas a las 19:00 hs","Podés consultar otra fecha. Las reservas ya confirmadas conservan su horario."]:["Hoy reservamos hasta las 19:00 hs","Cena: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 y 23:00. Para atenderte mejor, admitimos hasta 3 reservas por horario y restaurante. Si se completa, te proponemos otro horario disponible."],
-   en:closed?["Today's bookings closed at 7 PM","Choose another date. Existing confirmed bookings keep their reserved time."]:["Book today by 7 PM","Dinner: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 and 23:00. Up to 3 bookings per time slot and restaurant. If a slot fills up, we suggest another available time."],
-   pt:closed?["Reservas de hoje encerradas às 19h","Escolha outra data. As reservas confirmadas mantêm seus horários."]:["Reserve hoje até as 19h","Jantar: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 e 23:00. Até 3 reservas por horário e restaurante. Se lotar, sugerimos outro horário disponível."]
+   es:closed?["Reservas de hoy cerradas a las 22:00 hs","Podés consultar otra fecha. Las reservas ya confirmadas conservan su horario."]:["Hoy reservamos hasta las 22:00 hs","Cena: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 y 23:00. Para atenderte mejor, admitimos hasta 3 reservas por horario y restaurante. Si se completa, te proponemos otro horario disponible."],
+   en:closed?["Today's bookings closed at 10 PM","Choose another date. Existing confirmed bookings keep their reserved time."]:["Book today by 10 PM","Dinner: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 and 23:00. Up to 3 bookings per time slot and restaurant. If a slot fills up, we suggest another available time."],
+   pt:closed?["Reservas de hoje encerradas às 22h","Escolha outra data. As reservas confirmadas mantêm seus horários."]:["Reserve hoje até as 22h","Jantar: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 e 23:00. Até 3 reservas por horário e restaurante. Se lotar, sugerimos outro horário disponível."]
   }[getLang()]||[];
   document.querySelector("#specialBookingNotice").hidden=!active;
   document.querySelector("#specialBookingTitle").textContent=copy[0]||"";
@@ -583,7 +583,7 @@
   button.hidden=blocked;
   if(blocked){
    ++previewRequest;
-   preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 19 HS":"HOY SIN LUGAR","Para reservar, elegí otra fecha en el calendario. El sistema no admite confirmaciones de hoy.");
+   preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 22 HS":"HOY SIN LUGAR","Para reservar, elegí otra fecha en el calendario. El sistema no admite confirmaciones de hoy.");
    button.textContent=pauseState()?.loaded?"RESERVAS DE HOY CERRADAS":"VERIFICANDO ESTADO DE RESERVAS…";
    clearAlternatives();
   }else if(!sending){button.textContent=L("confirmBtn");}
