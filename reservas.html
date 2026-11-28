@@ -94,6 +94,7 @@
   <section class="panel" aria-labelledby="formHeading">
    <h2 id="formHeading">Reservá tu mesa en pocos toques</h2>
    <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
+   <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
    <div id="todayCloseNotice" class="pause-form-warning" hidden role="status"><strong>Hoy no contamos con más lugares.</strong><p>Las reservas online para esta fecha están cerradas. Podés elegir mañana u otra fecha desde el calendario.</p><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
     <form id="requestForm" class="grid">
     <div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
@@ -182,7 +183,9 @@
  const availabilityBox=document.querySelector("#availabilityBox");
  const alternativesBox=document.querySelector("#arrivalAlternatives");
  const pauseState=()=>window.reservationsPause;
+ const specialCutoff=()=>dateInput.value==="2026-11-28"&&Date.now()>=Date.parse("2026-11-28T19:00:00-03:00");
  const isPausedToday=()=>{
+  if(specialCutoff())return true;
   if(dateInput.value!==today())return false;
   const s=pauseState();
   if(!s?.loaded)return true;
@@ -555,9 +558,21 @@
   return "errorSave";
  };
  let sending=false;
+ const updateSpecialNotice=()=>{
+  const active=dateInput.value==="2026-11-28"&&today()==="2026-11-28",closed=specialCutoff();
+  const copy={
+   es:closed?["Reservas de hoy cerradas a las 19:00 hs","Podés consultar otra fecha. Las reservas ya confirmadas conservan su horario."]:["Hoy reservamos hasta las 19:00 hs","Cena: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 y 23:00. Para atenderte mejor, admitimos hasta 3 reservas por horario y restaurante. Si se completa, te proponemos otro horario disponible."],
+   en:closed?["Today's bookings closed at 7 PM","Choose another date. Existing confirmed bookings keep their reserved time."]:["Book today by 7 PM","Dinner: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 and 23:00. Up to 3 bookings per time slot and restaurant. If a slot fills up, we suggest another available time."],
+   pt:closed?["Reservas de hoje encerradas às 19h","Escolha outra data. As reservas confirmadas mantêm seus horários."]:["Reserve hoje até as 19h","Jantar: 20:00, 20:30, 21:00, 21:30, 22:00, 22:30 e 23:00. Até 3 reservas por horário e restaurante. Se lotar, sugerimos outro horário disponível."]
+  }[getLang()]||[];
+  document.querySelector("#specialBookingNotice").hidden=!active;
+  document.querySelector("#specialBookingTitle").textContent=copy[0]||"";
+  document.querySelector("#specialBookingDetail").textContent=copy[1]||"";
+ };
  const updatePauseUI=()=>{
+  updateSpecialNotice();
   const blocked=isPausedToday(),notice=document.querySelector("#todayCloseNotice");
-  notice.hidden=!blocked;
+  notice.hidden=!blocked||specialCutoff();
   document.querySelector(".panel[aria-labelledby='formHeading']").classList.toggle("request-paused",blocked);
   for(const field of form.querySelectorAll("input,select,textarea")){
    if(field===dateInput||field.name==="website")continue;
@@ -568,7 +583,7 @@
   button.hidden=blocked;
   if(blocked){
    ++previewRequest;
-   preview("error","HOY SIN LUGAR","Para reservar, elegí otra fecha en el calendario. El sistema no admite confirmaciones de hoy.");
+   preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 19 HS":"HOY SIN LUGAR","Para reservar, elegí otra fecha en el calendario. El sistema no admite confirmaciones de hoy.");
    button.textContent=pauseState()?.loaded?"RESERVAS DE HOY CERRADAS":"VERIFICANDO ESTADO DE RESERVAS…";
    clearAlternatives();
   }else if(!sending){button.textContent=L("confirmBtn");}
@@ -641,6 +656,7 @@
     void checkAvailability();
     return;
    }
+   if(isPausedToday()){updatePauseUI();return;}
    const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(fields)});
    const data=await response.json();
    if(response.status===409){notify(L("autoShiftCapacity"),true,"error");void checkAvailability();return;}
@@ -673,8 +689,10 @@
  window.addEventListener("pageshow",refreshQuickTimes);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshQuickTimes()});
  setInterval(refreshQuickTimes,60*1000);
+ let previousSpecialCutoff=specialCutoff();
+ setInterval(()=>{const closed=specialCutoff();if(closed!==previousSpecialCutoff){previousSpecialCutoff=closed;updatePauseUI();}},1000);
  window.addEventListener("site:languagechange",()=>{
-  renderAutoShift();updatePunctualityText();updateSlots();
+  renderAutoShift();updatePunctualityText();updateSlots();updateSpecialNotice();
   if(lastNotice?.key)notify(L(lastNotice.key),lastNotice.fail,lastNotice.kind,lastNotice.key);
   checkAvailability();
  });
