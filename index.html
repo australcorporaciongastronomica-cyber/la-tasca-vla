@@ -1676,6 +1676,21 @@
 
 </style>
 
+<style>
+#live-music-nov28[hidden]{display:none!important}
+#live-music-nov28{padding:22px 16px;background:#10100f;color:#f7eddb}
+#live-music-nov28 .live-card{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #b69458;border-radius:14px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at top left,#40301e 0%,#1b1813 45%,#141311 100%);box-shadow:0 14px 40px #0004}
+#live-music-nov28 .live-kicker{color:#ebcc92;font-weight:700;letter-spacing:1.8px;font-size:12px;margin:0 0 9px}
+#live-music-nov28 h2{font-family:Georgia,serif;color:#fff5df;font-size:clamp(32px,5vw,54px);line-height:1.07;margin:0 0 12px;font-weight:400}
+#live-music-nov28 p{font-size:15px;line-height:1.6;margin:0 0 6px;color:#eadfcb}
+#live-music-nov28 .live-actions{display:grid;gap:11px;flex:0 0 min(270px,34%)}
+#live-music-nov28 .live-cta{display:block;text-align:center;border-radius:8px;padding:16px 14px;background:#e5c48c;color:#19150f;font-weight:700;font-size:14px}
+#live-music-nov28 .live-secondary{display:block;text-align:center;padding:11px 10px;border:1px solid #ae926a;border-radius:8px;color:#f8e6c7;font-size:13px}
+#live-music-nov28 a:focus-visible{outline:3px solid white;outline-offset:3px}
+#live-music-nov28 [data-event-lang]{display:none}
+html:not([lang=en]):not([lang^=pt]) #live-music-nov28 [data-event-lang=es],html[lang=en] #live-music-nov28 [data-event-lang=en],html[lang^=pt] #live-music-nov28 [data-event-lang=pt]{display:revert}
+@media(max-width:680px){#live-music-nov28 .live-card{display:grid;gap:17px}#live-music-nov28 .live-actions{width:100%}}
+</style>
 </head>
 
 
@@ -1749,6 +1764,30 @@
   </section>
 
 
+
+  <!-- Evento del 28/11/2026: se oculta al terminar el día en Argentina -->
+  <section id="live-music-nov28" hidden data-no-translate>
+    <div class="live-card">
+      <div>
+        <div class="live-kicker"><span data-event-lang="es">SÁBADO 28 DE NOVIEMBRE · LA TASCA &amp; SANTORI</span><span data-event-lang="en">SATURDAY, NOVEMBER 28 · LA TASCA &amp; SANTORI</span><span data-event-lang="pt">SÁBADO, 28 DE NOVEMBRO · LA TASCA &amp; SANTORI</span></div>
+        <h2 data-event-lang="es">Música en vivo</h2><h2 data-event-lang="en">Live music</h2><h2 data-event-lang="pt">Música ao vivo</h2>
+        <p data-event-lang="es">Una noche para disfrutar de nuestra gastronomía y buena música en Puerto Manzano.</p><p data-event-lang="en">Enjoy an evening of great food and live music in Puerto Manzano.</p><p data-event-lang="pt">Uma noite de boa gastronomia e música ao vivo em Puerto Manzano.</p>
+        <p data-event-lang="es">Consultanos por el horario del show.</p><p data-event-lang="en">Contact us for the show time.</p><p data-event-lang="pt">Consulte o horário do show.</p>
+      </div>
+      <div class="live-actions">
+        <a class="live-cta" href="reservas.html"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
+        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20consultar%20el%20horario%20del%20show%20de%20m%C3%BAsica%20en%20vivo%20del%2028%20de%20noviembre." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var section=document.getElementById("live-music-nov28");
+    var start=Date.parse("2026-11-28T00:00:00-03:00"), end=Date.parse("2026-11-29T00:00:00-03:00");
+    function update(){var now=Date.now();section.hidden=now<start||now>=end;}
+    update(); setInterval(update,60000);
+  })();
+  </script>
 
   <!-- ACCESOS FUERA DE LA FOTO: HERO DESPEJADO -->
   <section class="home-quick-access">
