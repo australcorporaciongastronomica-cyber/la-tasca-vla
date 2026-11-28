@@ -1683,13 +1683,17 @@
 #live-music-nov28 .live-kicker{color:#ebcc92;font-weight:700;letter-spacing:1.8px;font-size:12px;margin:0 0 9px}
 #live-music-nov28 h2{font-family:Georgia,serif;color:#fff5df;font-size:clamp(32px,5vw,54px);line-height:1.07;margin:0 0 12px;font-weight:400}
 #live-music-nov28 p{font-size:15px;line-height:1.6;margin:0 0 6px;color:#eadfcb}
-#live-music-nov28 .live-actions{display:grid;gap:11px;flex:0 0 min(270px,34%)}
+#live-music-nov28 .live-photo{width:clamp(150px,22vw,225px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid #b69458;flex-shrink:0;display:block}
+#live-music-nov28 .live-copy{flex:1;min-width:0}
+#live-music-nov28 .live-show{color:#ebcc92;font-size:clamp(17px,2vw,23px);font-weight:700;letter-spacing:.5px;margin:0 0 10px}
+#live-music-nov28 .live-last{color:#efc774;font-weight:700;font-size:18px;margin-top:9px}
+#live-music-nov28 .live-actions{display:grid;gap:11px;flex:0 0 min(235px,27%)}
 #live-music-nov28 .live-cta{display:block;text-align:center;border-radius:8px;padding:16px 14px;background:#e5c48c;color:#19150f;font-weight:700;font-size:14px}
 #live-music-nov28 .live-secondary{display:block;text-align:center;padding:11px 10px;border:1px solid #ae926a;border-radius:8px;color:#f8e6c7;font-size:13px}
 #live-music-nov28 a:focus-visible{outline:3px solid white;outline-offset:3px}
 #live-music-nov28 [data-event-lang]{display:none}
 html:not([lang=en]):not([lang^=pt]) #live-music-nov28 [data-event-lang=es],html[lang=en] #live-music-nov28 [data-event-lang=en],html[lang^=pt] #live-music-nov28 [data-event-lang=pt]{display:revert}
-@media(max-width:680px){#live-music-nov28 .live-card{display:grid;gap:17px}#live-music-nov28 .live-actions{width:100%}}
+@media(max-width:820px){#live-music-nov28 .live-card{display:grid;grid-template-columns:1fr;gap:17px;text-align:center}#live-music-nov28 .live-photo{width:min(100%,260px);margin:auto}#live-music-nov28 .live-actions{width:100%;max-width:420px;margin:auto}}
 </style>
 </head>
 
@@ -1768,15 +1772,17 @@ html:not([lang=en]):not([lang^=pt]) #live-music-nov28 [data-event-lang=es],html[
   <!-- Evento del 28/11/2026: se oculta al terminar el día en Argentina -->
   <section id="live-music-nov28" hidden data-no-translate>
     <div class="live-card">
-      <div>
+      <img class="live-photo" src="assets/maru-la-rusa-el-ruso-show.svg" alt="La Rusa &amp; El Ruso" width="400" height="400" decoding="async">
+      <div class="live-copy">
         <div class="live-kicker"><span data-event-lang="es">SÁBADO 28 DE NOVIEMBRE · LA TASCA &amp; SANTORI</span><span data-event-lang="en">SATURDAY, NOVEMBER 28 · LA TASCA &amp; SANTORI</span><span data-event-lang="pt">SÁBADO, 28 DE NOVEMBRO · LA TASCA &amp; SANTORI</span></div>
-        <h2 data-event-lang="es">Música en vivo</h2><h2 data-event-lang="en">Live music</h2><h2 data-event-lang="pt">Música ao vivo</h2>
+        <p class="live-show"><span data-event-lang="es">SHOW EN VIVO · 22:00 HS</span><span data-event-lang="en">LIVE MUSIC · 10:00 PM</span><span data-event-lang="pt">SHOW AO VIVO · 22H</span></p>
+        <h2>La Rusa &amp; El Ruso</h2>
         <p data-event-lang="es">Una noche para disfrutar de nuestra gastronomía y buena música en Puerto Manzano.</p><p data-event-lang="en">Enjoy an evening of great food and live music in Puerto Manzano.</p><p data-event-lang="pt">Uma noite de boa gastronomia e música ao vivo em Puerto Manzano.</p>
-        <p data-event-lang="es">Consultanos por el horario del show.</p><p data-event-lang="en">Contact us for the show time.</p><p data-event-lang="pt">Consulte o horário do show.</p>
+        <p class="live-last"><span data-event-lang="es">¡Últimos lugares!</span><span data-event-lang="en">Last tables available!</span><span data-event-lang="pt">Últimos lugares!</span></p>
       </div>
       <div class="live-actions">
         <a class="live-cta" href="reservas.html"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
-        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20consultar%20el%20horario%20del%20show%20de%20m%C3%BAsica%20en%20vivo%20del%2028%20de%20noviembre." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
+        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20reservar%20para%20el%20show%20de%20La%20Rusa%20y%20El%20Ruso%20de%20hoy%20a%20las%2022%20hs." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
       </div>
     </div>
   </section>
