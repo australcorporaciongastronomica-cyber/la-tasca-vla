@@ -1707,11 +1707,38 @@ html:not([lang=en]):not([lang^=pt]) #live-music-nov28 [data-event-lang=es],html[
 #verano [data-deck-lang]{display:none}
 html:not([lang=en]):not([lang^=pt]) #verano [data-deck-lang=es],html[lang=en] #verano [data-deck-lang=en],html[lang^=pt] #verano [data-deck-lang=pt]{display:inline}
 </style>
+<style>
+#booking-deadline-nov28[hidden],#live-music-nov28 .live-actions[hidden]{display:none!important}
+#booking-deadline-nov28{background:#211b14;color:#fff2db;border-block:1px solid #bfa06b;padding:20px 18px}
+#booking-deadline-nov28 .booking-deadline-inner{max-width:1060px;margin:auto;display:flex;gap:22px;align-items:center;justify-content:space-between}
+#booking-deadline-nov28 h2{font:500 clamp(27px,4vw,40px)/1.1 Georgia,serif;margin:6px 0 9px;color:#fff2db}
+#booking-deadline-nov28 p{font-size:14px;line-height:1.5;margin:8px 0;color:#e8ddca}
+#booking-deadline-nov28 .booking-deadline-kicker{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#e9c582}
+#booking-deadline-nov28 .booking-deadline-slots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#booking-deadline-nov28 time{display:inline-block;border:1px solid #aa936e;padding:6px 10px;border-radius:5px;font-size:14px;font-weight:700}
+#booking-deadline-nov28 .booking-deadline-note{font-size:12px}
+#booking-deadline-nov28 a{display:block;flex-shrink:0;background:#e5c48c;color:#1c160e;text-align:center;font-size:13px;font-weight:800;padding:16px;border-radius:8px}
+#booking-deadline-nov28 [data-event-lang]{display:none}
+html:not([lang=en]):not([lang^=pt]) #booking-deadline-nov28 [data-event-lang=es],html[lang=en] #booking-deadline-nov28 [data-event-lang=en],html[lang^=pt] #booking-deadline-nov28 [data-event-lang=pt]{display:inline}
+@media(max-width:760px){#booking-deadline-nov28 .booking-deadline-inner{display:grid;gap:10px}#booking-deadline-nov28 a{width:100%}}
+</style>
 </head>
 
 
 <body>
 
+
+<section id="booking-deadline-nov28" hidden data-no-translate aria-label="Reservas del 28 de noviembre">
+ <div class="booking-deadline-inner">
+ <div><div class="booking-deadline-kicker"><span data-event-lang="es">IMPORTANTE · RESERVAS DE HOY</span><span data-event-lang="en">IMPORTANT · TODAY'S BOOKINGS</span><span data-event-lang="pt">IMPORTANTE · RESERVAS DE HOJE</span></div>
+ <h2><span data-event-lang="es">Reservá hasta las 19:00 hs</span><span data-event-lang="en">Book by 7:00 PM</span><span data-event-lang="pt">Reserve até as 19h</span></h2>
+ <p><span data-event-lang="es">Organizamos las llegadas en franjas de 30 minutos para brindarte una mejor atención. Máximo 3 reservas por horario y restaurante, sujeto a disponibilidad.</span><span data-event-lang="en">We stagger arrivals every 30 minutes for better service. Up to 3 bookings per time slot and restaurant, subject to availability.</span><span data-event-lang="pt">Organizamos as chegadas a cada 30 minutos para atendê-lo melhor. Até 3 reservas por horário e restaurante, conforme disponibilidade.</span></p>
+ <div class="booking-deadline-slots" aria-label="Horarios de cena"><time>20:00</time><time>20:30</time><time>21:00</time><time>21:30</time><time>22:00</time><time>22:30</time><time>23:00</time></div>
+ <p class="booking-deadline-note"><span data-event-lang="es">Horarios de llegada. Si tu opción se completa, el sistema te propone otra disponible. Show a las 22:00 hs.</span><span data-event-lang="en">Arrival times. If your slot fills up, the system suggests another available time. Show at 10 PM.</span><span data-event-lang="pt">Horários de chegada. Se o horário estiver lotado, o sistema sugere outro disponível. Show às 22h.</span></p></div>
+ <a href="reservas.html?fecha=2026-11-28&amp;turno=cena"><span data-event-lang="es">ELEGÍ TU HORARIO ↗</span><span data-event-lang="en">CHOOSE YOUR TIME ↗</span><span data-event-lang="pt">ESCOLHA SEU HORÁRIO ↗</span></a>
+ </div>
+ </section>
+ <script>(function(){var b=document.getElementById("booking-deadline-nov28");function tick(){var n=Date.now();b.hidden=n<Date.parse("2026-11-28T00:00:00-03:00")||n>=Date.parse("2026-11-28T19:00:00-03:00");}tick();setInterval(tick,1000);})();</script>
 
   <!-- PORTADA -->
 
@@ -1798,7 +1825,7 @@ html:not([lang=en]):not([lang^=pt]) #verano [data-deck-lang=es],html[lang=en] #v
           <span class="offer-deadline" data-event-lang="es">Reservá antes de las 19:00 hs</span><span class="offer-deadline" data-event-lang="en">Book before 7:00 PM</span><span class="offer-deadline" data-event-lang="pt">Reserve antes das 19h</span>
           <span class="offer-payment" data-event-lang="es">Exclusivamente pagando en efectivo</span><span class="offer-payment" data-event-lang="en">Cash payments only</span><span class="offer-payment" data-event-lang="pt">Somente pagamento em dinheiro</span>
         </div>
-        <a class="live-cta" href="reservas.html"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
+        <a class="live-cta" href="reservas.html?fecha=2026-11-28&amp;turno=cena"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
         <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20reservar%20para%20el%20show%20de%20La%20Rusa%20y%20El%20Ruso%20de%20hoy%20a%20las%2022%20hs." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
       </div>
     </div>
@@ -1808,7 +1835,7 @@ html:not([lang=en]):not([lang^=pt]) #verano [data-deck-lang=es],html[lang=en] #v
     var section=document.getElementById("live-music-nov28");
     var start=Date.parse("2026-11-28T00:00:00-03:00"), end=Date.parse("2026-11-29T00:00:00-03:00");
     var offer=document.getElementById("live-music-offer"), cutoff=Date.parse("2026-11-28T19:00:00-03:00");
-    function update(){var now=Date.now();section.hidden=now<start||now>=end;offer.hidden=now<start||now>=cutoff;}
+    function update(){var now=Date.now();section.hidden=now<start||now>=end;offer.hidden=now<start||now>=cutoff;section.querySelector(".live-actions").hidden=now>=cutoff;section.querySelector(".live-last").hidden=now>=cutoff;}
     update(); setInterval(update,1000);
   })();
   </script>
