@@ -646,6 +646,7 @@
    guests:Number(f.guests.value),guest_name:f.guest_name.value.trim(),phone:f.phone.value.trim(),
    notes:f.notes.value.trim(),consent:f.consent.checked,website:f.website.value
   };
+  document.dispatchEvent(new Event("reservation:attempt"));
   sending=true;button.disabled=true;notify(L("submitting"),false,"ok","submitting");
   try{
    // Recheck immediately before saving to avoid offering a slot taken while filling the form.
@@ -667,10 +668,11 @@
     const key=classifyError(data.error||"",response.status);
     notify(getLang()==="es"&&data.error?data.error:L(key),true,"error",key);return;
    }
-   if(data.status==="waitlist"){notify(L("autoShiftCapacity"),true,"error");void checkAvailability();return;}
+   if(data.status!=="confirmed"){notify(L("errorSave"),true,"error","errorSave");return;}
    form.reset();clearAutoShift();dateInput.value=today();updateSlots();++previewRequest;idlePreview();clearAlternatives();
    const key=data.status==="waitlist"?"waitlistSuccess":"confirmedSuccess";
    notify(L(key)+(data.status==="confirmed"?L("confirmedAt",fields.venue,fields.service_time):""),false,data.status==="waitlist"?"waitlist":"ok",key);
+   document.dispatchEvent(new CustomEvent("reservation:confirmed",{detail:{venue:fields.venue,service_date:fields.service_date,service_time:fields.service_time,guest_name:fields.guest_name,guests:fields.guests,phone:fields.phone}}));
   }catch{
    notify(L("errorNetwork"),true,"error","errorNetwork");
   }finally{sending=false;updatePauseUI()}
@@ -701,6 +703,7 @@
  });
 })();
 </script>
+<script src="booking-receipt.js?v=1"></script>
 <script src="booking-pause-banner.js?v=2" defer></script>
 <script src="i18n.js?v=9" defer></script>
 </body></html>
