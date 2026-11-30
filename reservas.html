@@ -104,7 +104,11 @@
     <label>Restaurante
      <select name="venue" required><option value="" disabled selected>Elegí La Tasca o Santori</option><option value="La Tasca">La Tasca</option><option value="Santori">Santori</option></select>
     </label>
-    <label>Fecha <input type="date" name="service_date" id="date" required></label>
+    <label id="bookingSectorLabel" data-no-translate><span id="bookingSectorTitle">Sector preferido</span>
+      <select name="sector" id="bookingSector" required><option value="">Elegí restaurante primero</option></select>
+      <span id="bookingSectorHint" style="font-size:11px;color:#b9ad9b;font-weight:400"></span>
+     </label>
+     <label>Fecha <input type="date" name="service_date" id="date" required></label>
     <div class="quick-choice wide quick-dates" id="quickDayButtons" role="group" aria-label="Elegí día">
       <button type="button" data-quick-day="0">Hoy</button>
       <button type="button" data-quick-day="1">Mañana</button>
@@ -203,7 +207,21 @@
    try{const saved=localStorage.getItem("tasca_santori_lang");if(["es","en","pt"].includes(saved))return saved}catch{}
    return "es";
  };
- const messages={
+ const sectorCopy={
+   es:{title:"Sector preferido",first:"Elegí restaurante primero",salon:"Salón",sushi:"Salón Sushi",alto:"Deck Alto",bajo:"Deck Bajo",hint:"Deck Alto y Bajo comparten disponibilidad. El personal asignará la mesa."},
+   en:{title:"Preferred seating area",first:"Choose a restaurant first",salon:"Dining room",sushi:"Sushi dining room",alto:"Upper deck",bajo:"Lower deck",hint:"Both decks share availability. Our staff will assign your table."},
+   pt:{title:"Setor de preferência",first:"Escolha o restaurante primeiro",salon:"Salão",sushi:"Salão Sushi",alto:"Deck superior",bajo:"Deck inferior",hint:"Os decks compartilham a disponibilidade. Nossa equipe atribuirá a mesa."}
+  };
+  const syncBookingSector=()=>{
+   const select=form.elements.sector,venue=form.elements.venue.value,w=sectorCopy[getLang()]||sectorCopy.es;
+   const old=select.value;
+   const choices=venue==="La Tasca"?[["salon",w.salon],["deck-alto",w.alto],["deck-bajo",w.bajo]]:venue==="Santori"?[["sushi",w.sushi]]:[["",w.first]];
+   select.replaceChildren(...choices.map(([v,label])=>new Option(label,v)));
+   if(choices.some(([v])=>v===old))select.value=old;
+   document.querySelector("#bookingSectorTitle").textContent=w.title;
+   document.querySelector("#bookingSectorHint").textContent=select.value.startsWith("deck-")?w.hint:"";
+  };
+  const messages={
   es:{
    autoShiftTitle:"Organizamos las llegadas para atenderte mejor",
    autoShiftDetail:(from,to)=>"El horario de "+from+" ya no tiene cupo. Para evitar que lleguen demasiadas mesas juntas (máximo 3 reservas cada 30 minutos), te proponemos las "+to+". Confirmá que te sirve el nuevo horario.",
@@ -371,6 +389,7 @@
   return d.toISOString().slice(0,10);
  };
  function renderQuickControls(){
+   syncBookingSector();
   const lang=getLang(),word=quickLabels[lang]||quickLabels.es;
   // No deducir el turno de un valor restaurado automáticamente por el navegador.
   // La selección manual y la fecha elegida son la fuente de verdad.
@@ -499,15 +518,15 @@
   timeInput.focus();
  });
  const checkAvailability=async()=>{
-  const f=form.elements,venue=f.venue.value,date=f.service_date.value,time=f.service_time.value;
+  const f=form.elements,venue=f.venue.value,date=f.service_date.value,time=f.service_time.value,sector=f.sector.value;
   const guests=Number(f.guests.value),serial=++previewRequest;
   slotUnavailable=true;button.disabled=true;
   if(isPausedToday()){preview("error","RESERVAS DE HOY CERRADAS","Elegí una fecha posterior para consultar disponibilidad.");clearAlternatives();button.disabled=true;return;}
-  if(!venue||!date||!time||!Number.isInteger(guests)||guests<1||guests>12){idlePreview();clearAlternatives();return}
+  if(!venue||!sector||!date||!time||!Number.isInteger(guests)||guests<1||guests>12){idlePreview();clearAlternatives();return}
   preview("loading",L("checking"),L("checkingDetail"));
   try{
    const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},
-    body:JSON.stringify({action:"availability",venue,service_date:date,service_time:time,guests})});
+    body:JSON.stringify({action:"availability",venue,sector,service_date:date,service_time:time,guests})});
    const data=await response.json();
    if(serial!==previewRequest)return;
    if(!response.ok||!data.ok)throw Error("No availability");
@@ -631,7 +650,8 @@
 
  dateInput.addEventListener("change",()=>{quickShiftUserChosen=false;timeInput.value="";clearAutoShift();updateSlots();updatePauseUI();checkAvailability()});
  timeInput.addEventListener("change",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
- form.elements.venue.addEventListener("change",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
+ form.elements.venue.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updatePauseUI();checkAvailability()});
+  form.elements.sector.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updatePauseUI();checkAvailability()});
  window.addEventListener("reservations:pausechange",()=>{const current=today();dateInput.min=current;if(dateInput.value<current)dateInput.value=current;updateSlots();updatePauseUI();if(!isPausedToday())checkAvailability()});
  form.elements.guests.addEventListener("input",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
  form.addEventListener("submit",async event=>{
@@ -642,7 +662,7 @@
   if(slotUnavailable){notify(L("noSlotsDetail"),true,"error");void checkAvailability();return;}
   if(!form.reportValidity())return;
   const f=form.elements,fields={
-   venue:f.venue.value,service_date:f.service_date.value,service_time:f.service_time.value,
+   venue:f.venue.value,sector:f.sector.value,service_date:f.service_date.value,service_time:f.service_time.value,
    guests:Number(f.guests.value),guest_name:f.guest_name.value.trim(),phone:f.phone.value.trim(),
    notes:f.notes.value.trim(),consent:f.consent.checked,website:f.website.value
   };
@@ -651,7 +671,7 @@
   try{
    // Recheck immediately before saving to avoid offering a slot taken while filling the form.
    const availability=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},
-    body:JSON.stringify({action:"availability",venue:fields.venue,service_date:fields.service_date,
+    body:JSON.stringify({action:"availability",venue:fields.venue,sector:fields.sector,service_date:fields.service_date,
      service_time:fields.service_time,guests:fields.guests})});
    const fresh=await availability.json();
    if(!availability.ok||!fresh.ok)throw Error("Availability recheck failed");
@@ -663,16 +683,16 @@
    if(isPausedToday()){updatePauseUI();return;}
    const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(fields)});
    const data=await response.json();
-   if(response.status===409){notify(L("autoShiftCapacity"),true,"error");void checkAvailability();return;}
+   if(response.status===409){if(data.code==="EXISTING_SECTOR"){notify(data.error,true,"error");return;}notify(L("autoShiftCapacity"),true,"error");void checkAvailability();return;}
    if(!response.ok||!data.ok){
     const key=classifyError(data.error||"",response.status);
     notify(getLang()==="es"&&data.error?data.error:L(key),true,"error",key);return;
    }
    if(data.status!=="confirmed"){notify(L("errorSave"),true,"error","errorSave");return;}
-   form.reset();clearAutoShift();dateInput.value=today();updateSlots();++previewRequest;idlePreview();clearAlternatives();
+   form.reset();syncBookingSector();clearAutoShift();dateInput.value=today();updateSlots();++previewRequest;idlePreview();clearAlternatives();
    const key=data.status==="waitlist"?"waitlistSuccess":"confirmedSuccess";
    notify(L(key)+(data.status==="confirmed"?L("confirmedAt",fields.venue,fields.service_time):""),false,data.status==="waitlist"?"waitlist":"ok",key);
-   document.dispatchEvent(new CustomEvent("reservation:confirmed",{detail:{venue:fields.venue,service_date:fields.service_date,service_time:fields.service_time,guest_name:fields.guest_name,guests:fields.guests,phone:fields.phone}}));
+   document.dispatchEvent(new CustomEvent("reservation:confirmed",{detail:{venue:fields.venue,sector:fields.sector,service_date:fields.service_date,service_time:fields.service_time,guest_name:fields.guest_name,guests:fields.guests,phone:fields.phone}}));
   }catch{
    notify(L("errorNetwork"),true,"error","errorNetwork");
   }finally{sending=false;updatePauseUI()}
@@ -697,7 +717,7 @@
  let previousSpecialCutoff=specialCutoff();
  setInterval(()=>{const closed=specialCutoff();if(closed!==previousSpecialCutoff){previousSpecialCutoff=closed;updatePauseUI();}},1000);
  window.addEventListener("site:languagechange",()=>{
-  renderAutoShift();updatePunctualityText();updateSlots();updateSpecialNotice();
+  syncBookingSector();renderAutoShift();updatePunctualityText();updateSlots();updateSpecialNotice();
   if(lastNotice?.key)notify(L(lastNotice.key),lastNotice.fail,lastNotice.kind,lastNotice.key);
   checkAvailability();
  });
