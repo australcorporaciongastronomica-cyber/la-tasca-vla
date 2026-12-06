@@ -2046,6 +2046,26 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
 @media(max-width:340px){.home-explore{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.home-explore>a,.home-explore>a::before,.home-explore>a::after,.cl-explore-icon{transition:none!important;transform:none!important;translate:none!important;opacity:1!important}.home-explore>a::before{display:none}}
 </style>
+<style id="cl-patagonia-cinema">
+/* CayeLab · Cinematic Patagonia / optimized native WebP */
+.scenic.cl-patagonia-cinema{isolation:isolate;overflow:hidden;min-height:clamp(530px,70vw,850px);background:#172b24;align-items:flex-end}
+.cl-patagonia-image,.cl-patagonia-vignette{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.cl-patagonia-image{background:url('patagonia-panoramica-2026.webp') 50% 50% / cover no-repeat;transform:scale(1.025);transform-origin:50% 55%}
+.cl-patagonia-vignette{background:linear-gradient(180deg,#172b2410 0%,transparent 32%,#101f1860 61%,#14251ef2 100%);z-index:0}
+.cl-patagonia-cinema .scenic-content{position:relative;z-index:1;padding:clamp(65px,9vw,130px) 0 68px}
+.cl-patagonia-cinema .scenic-title{font-size:clamp(39px,5.5vw,82px);text-shadow:0 4px 20px #071610cc}
+.cl-patagonia-cinema .section-label{color:#f0d39c}
+.cl-patagonia-cinema.cl-patagonia-live .cl-patagonia-image{animation:cl-patagonia-pan 24s ease-in-out infinite alternate;animation-play-state:paused}
+.cl-patagonia-cinema.cl-patagonia-inview:not(.cl-patagonia-paused) .cl-patagonia-image{animation-play-state:running;will-change:transform}
+@keyframes cl-patagonia-pan{0%{transform:scale(1.025) translate3d(0,0,0)}100%{transform:scale(1.115) translate3d(-1.1%,.7%,0)}}
+.cl-patagonia-caption{position:absolute;left:16px;bottom:12px;z-index:2;font-size:10px;color:#f1e8d9;opacity:.9}
+.cl-patagonia-toggle[hidden]{display:none!important}
+.cl-patagonia-toggle{position:absolute;right:17px;top:17px;z-index:3;display:flex;align-items:center;gap:7px;padding:10px 13px;min-height:44px;border:1px solid #d7b77b85;border-radius:30px;background:#172b24c9;color:#fff2d8;font:600 11px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(7px)}
+.cl-patagonia-toggle svg{width:15px;height:15px;flex:none}
+.cl-patagonia-toggle:focus-visible{outline:2px solid #f0d39c;outline-offset:3px}
+@media(max-width:760px){.scenic.cl-patagonia-cinema{min-height:540px}.cl-patagonia-image{background-position:56% center}.cl-patagonia-cinema .scenic-content{padding:65px 0 62px}.cl-patagonia-caption{font-size:9px}.cl-patagonia-toggle{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.cl-patagonia-cinema .cl-patagonia-image{animation:none!important;transform:none;will-change:auto}.cl-patagonia-toggle{display:none!important}}
+</style>
 </head>
 
 
@@ -2851,7 +2871,11 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
 
   <!-- CERRO BAYO -->
 
-  <div class="home-section-open" id="patagonia-detalle"><section class="scenic">
+  <div class="home-section-open" id="patagonia-detalle"><section class="scenic cl-patagonia-cinema">
+    <div class="cl-patagonia-image" aria-hidden="true"></div>
+    <div class="cl-patagonia-vignette" aria-hidden="true"></div>
+    <span class="cl-patagonia-caption" data-no-translate><span data-home-lang="es">Paisaje ilustrativo de la Patagonia</span><span data-home-lang="en">Illustrative Patagonian landscape</span><span data-home-lang="pt">Paisagem ilustrativa da Patagônia</span></span>
+    <button class="cl-patagonia-toggle" type="button" hidden data-no-translate aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7z M14 5h4v14h-4z"/></svg><span></span></button>
 
     <div class="scenic-content">
 
@@ -3128,6 +3152,12 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
   nav.addEventListener('focusin',()=>{nav.classList.add('cl-explore-in');observer.disconnect()},{once:true});
  }
 })();
+</script>
+<script id="cl-patagonia-cinema-script">
+(function(){const section=document.querySelector('.cl-patagonia-cinema');if(!section||!('IntersectionObserver' in window))return;const reduced=matchMedia('(prefers-reduced-motion: reduce)');const button=section.querySelector('.cl-patagonia-toggle');const label=button.querySelector('span');const path=button.querySelector('path');let paused=false;
+const names={es:['Pausar paisaje','Reanudar paisaje'],en:['Pause landscape','Resume landscape'],pt:['Pausar paisagem','Retomar paisagem']};
+function sync(){const l=document.documentElement.lang.toLowerCase(),k=l.startsWith('pt')?'pt':l.startsWith('en')?'en':'es';label.textContent=names[k][paused?1:0];button.setAttribute('aria-pressed',String(paused));path.setAttribute('d',paused?'M8 5v14l11-7z':'M7 5h4v14H7z M14 5h4v14h-4z');section.classList.toggle('cl-patagonia-paused',paused);section.classList.toggle('cl-patagonia-live',!reduced.matches);button.hidden=reduced.matches}
+button.addEventListener('click',()=>{paused=!paused;sync()});new IntersectionObserver(entries=>{entries.forEach(e=>section.classList.toggle('cl-patagonia-inview',e.isIntersecting))},{threshold:.04}).observe(section);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(reduced.addEventListener)reduced.addEventListener('change',sync);sync()})();
 </script>
 </body>
 
