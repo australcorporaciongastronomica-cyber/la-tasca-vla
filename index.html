@@ -1967,6 +1967,34 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:760px){.home-clean-hero .hero-logos{padding:48px 12px 8px;gap:12px}.home-clean-hero .hero-logo-wrap{width:44%;height:75px}.home-clean-hero .hero-cabin{order:1}.home-clean-hero .hero-caption{order:2;padding:20px 14px}.home-clean-hero .home-clean-access{order:3;padding:12px 0}.home-clean-hero .home-explore{order:4}.home-action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-action-grid>a.home-primary-action{grid-column:1/-1}.home-action-grid>a{min-height:52px;font-size:12px;padding:10px 6px}.home-explore{gap:7px;padding:10px 12px}.home-explore>a{font-size:11px;padding:8px 11px}.home-clean-hero .hero-subtitle{font-size:clamp(29px,7vw,40px)}.home-clean-hero .hero-location{font-size:9px;letter-spacing:1.8px}.home-clean-access .container{width:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-clean-hero .hero-caption,.home-action-grid{animation:none}.home-action-grid>a,.home-explore>a{transition:none}}
 </style>
+<style id="cayelab-motion-2026">
+/* CayeLab · Editorial motion system. Progressive enhancement, no dependencies. */
+:root{--cl-ease:cubic-bezier(.22,1,.36,1);--cl-gold:#e0c28a}
+.cl-scroll-progress{position:fixed;inset:0 0 auto;z-index:999;pointer-events:none;height:3px;background:linear-gradient(90deg,#8f7849,#f1d8a3 65%,#fff0cc);transform:scaleX(0);transform-origin:0 50%;opacity:.88;box-shadow:0 0 9px #d7b77b66}
+.cl-motion-ready .cl-reveal{transition:opacity .8s var(--cl-ease),translate .9s var(--cl-ease);transition-delay:var(--cl-delay,0ms)}
+.cl-motion-ready .cl-reveal:not(.cl-visible){opacity:0;translate:0 27px}
+.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible){translate:-23px 12px}
+.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){translate:23px 12px}
+.cl-motion-ready .cl-reveal.cl-visible,.cl-motion-ready .cl-reveal:focus-within{opacity:1;translate:none}
+.home-clean-hero .hero-logos{position:relative;isolation:isolate}
+.home-clean-hero .hero-logos::after{content:"";position:absolute;inset:auto 12% 0;height:1px;background:linear-gradient(90deg,transparent,#d7b77b99,transparent);pointer-events:none}
+.home-clean-hero .hero-cabin{animation:cl-hero-light 1.1s var(--cl-ease) both}
+@keyframes cl-hero-light{from{opacity:.65;filter:brightness(.88)}to{opacity:1;filter:brightness(1)}}
+.home-action-grid>a,.home-explore>a{position:relative;overflow:hidden}
+.home-action-grid>a.home-primary-action::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,#fff7da66 49%,transparent 67%);transform:translateX(-125%);transition:transform .85s var(--cl-ease)}
+.home-action-grid>a.home-primary-action:hover::after,.home-action-grid>a.home-primary-action:focus-visible::after{transform:translateX(125%)}
+.brand-card,.gallery-card,.fi26-poster-card,.contact-choice{transition:box-shadow .35s var(--cl-ease),border-color .35s var(--cl-ease),opacity .8s var(--cl-ease),translate .9s var(--cl-ease)}
+@media(hover:hover) and (pointer:fine){.brand-card:hover,.gallery-card:hover,.fi26-poster-card:hover,.contact-choice:hover{box-shadow:0 17px 48px #091b15aa;border-color:#d7b77b99}}
+.wineries__head h2,.payment-methods__head h2,.salon-gallery-header h2,.guest-reviews__heading h2{position:relative}
+.wineries__head h2::after,.payment-methods__head h2::after,.salon-gallery-header h2::after,.guest-reviews__heading h2::after{content:"";display:block;width:56px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#e0c28a,transparent)}
+.cl-carousel-control{display:flex;justify-content:center;margin:13px auto 0}
+.cl-carousel-toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#e8d4ad;border:1px solid #d7b77b55;border-radius:30px;min-height:44px;padding:8px 17px;font:600 11px/1.4 Montserrat,sans-serif;cursor:pointer;transition:background .2s,border .2s}
+.cl-carousel-toggle:hover,.cl-carousel-toggle:focus-visible{background:#365548;border-color:#e0c28a;outline:2px solid #e0c28a;outline-offset:2px}
+.cl-carousel-toggle svg{width:14px;height:14px;flex:none}
+.cl-carousel-paused{animation-play-state:paused!important}
+@media(max-width:760px){.cl-motion-ready .cl-reveal:not(.cl-visible){translate:0 18px}.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible),.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){translate:0 18px}}
+@media(prefers-reduced-motion:reduce){.cl-scroll-progress{display:none}.cl-motion-ready .cl-reveal,.cl-motion-ready .cl-reveal:not(.cl-visible){opacity:1!important;translate:none!important;transition:none!important}.home-clean-hero .hero-cabin{animation:none}.home-action-grid>a.home-primary-action::after{display:none}.cl-carousel-control{display:none}}
+</style>
 </head>
 
 
@@ -2906,6 +2934,99 @@ body{background:var(--bg);color:var(--text)}
 <script id="home-fold-navigation">(function(){function reveal(){if(!location.hash)return;let t;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){return}if(!t)return;let d=t.closest("details");while(d){d.open=true;d=d.parentElement.closest("details")}if(t.id!=="ubicacion")requestAnimationFrame(()=>t.scrollIntoView({block:"start"}))}window.addEventListener("hashchange",reveal);window.addEventListener("load",reveal);document.addEventListener("click",e=>{const d=document.querySelector(".home-menu-pop");if(d&&d.open&&!d.contains(e.target))d.open=false;const a=e.target.closest("a[href^='#']");if(a&&a.hash===location.hash)reveal()})})();</script>
 <script id="fi26-poster-script">(function(){const d=document.getElementById('fi26-poster-dialog');if(!d||typeof d.showModal!=='function')return;const img=document.getElementById('fi26-large-poster'),open=document.getElementById('fi26-open-original');document.querySelectorAll('[data-fi26-poster]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();img.src=a.href;img.alt=a.querySelector('img').alt;open.href=a.href;d.showModal()}));document.getElementById('fi26-close-poster').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});})();</script>
 <script id="fi26-menu-language-script">(function(){const d=document.getElementById('fiestas-menu-idiomas');if(!d)return;const buttons=[...d.querySelectorAll('[data-fi26-lang-button]')],panels=[...d.querySelectorAll('[data-fi26-menu-lang]')];let manual=false;function pageLang(){const l=document.documentElement.lang.toLowerCase();return l.startsWith('pt')?'pt':l.startsWith('en')?'en':'es'}function show(lang){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fi26LangButton===lang)));panels.forEach(p=>p.hidden=p.dataset.fi26MenuLang!==lang)}show(pageLang());buttons.forEach(b=>b.addEventListener('click',()=>{manual=true;show(b.dataset.fi26LangButton)}));d.addEventListener('toggle',()=>{if(d.open&&!manual)show(pageLang())});new MutationObserver(()=>{if(!manual)show(pageLang())}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();</script>
+<script id="cayelab-motion-script-2026">
+(function(){
+  'use strict';
+  const root=document.documentElement;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduced.matches)return;
+  const progress=document.createElement('div');
+  progress.className='cl-scroll-progress';progress.setAttribute('aria-hidden','true');
+  document.body.appendChild(progress);
+  let scheduled=false;
+  function updateProgress(){
+    const max=root.scrollHeight-window.innerHeight;
+    const ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    progress.style.transform='scaleX('+ratio+')';scheduled=false;
+  }
+  function scheduleProgress(){if(!scheduled){scheduled=true;requestAnimationFrame(updateProgress)}}
+  window.addEventListener('scroll',scheduleProgress,{passive:true});
+  window.addEventListener('resize',scheduleProgress,{passive:true});
+  window.addEventListener('load',scheduleProgress,{once:true});
+  scheduleProgress();
+  if('IntersectionObserver' in window && CSS.supports('translate','0 1px')){
+    const groups=[
+      ['#festive-2026 .fi26-poster-card',true],
+      ['#festive-2026 .fi26-poster-wrap > h2, #festive-2026 .fi26-poster-wrap > .fi26-poster-time',false],
+      ['#fiestas-programa .holiday-inner',false],
+      ['.summer-deck__photo-wrap,.summer-deck__inner',true],
+      ['.floor-guide__intro,.floor-guide__place',true],
+      ['.intro > .container',false],
+      ['.brand-card',true],
+      ['.wineries__head,.winery-marquee,.wineries__footer',false],
+      ['.payment-methods__head,.payment-methods__marquee',false],
+      ['.salon-gallery-header,.gallery-card,.salon-gallery-instagram',true],
+      ['.guest-reviews__heading,.guest-reviews__frame,.guest-reviews__below',false],
+      ['.tripadvisor > .container',false],
+      ['.visit-box,.visit-map',true],
+      ['.scenic-inner',false],
+      ['.contact .section-label,.contact .section-title,.contact-choice',true],
+      ['.site-footer__place,.site-footer__credit',false]
+    ];
+    const targets=new Set();
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('cl-visible');io.unobserve(entry.target)}});
+    },{rootMargin:'0px 0px -3% 0px',threshold:0.025});
+    function reveal(el){if(!el)return;el.classList.add('cl-visible');io.unobserve(el)}
+    groups.forEach(([selector,stagger])=>{
+      document.querySelectorAll(selector).forEach((el,i)=>{
+        if(targets.has(el))return;targets.add(el);
+        el.classList.add('cl-reveal');
+        if(stagger){
+          el.style.setProperty('--cl-delay',String(Math.min(i,3)*75)+'ms');
+          if(el.matches('.brand-card,.summer-deck__photo-wrap,.summer-deck__inner,.visit-box,.visit-map'))el.classList.add(i%2?'cl-from-right':'cl-from-left');
+        }
+        const rect=el.getBoundingClientRect();
+        if(rect.width && rect.height && rect.top<window.innerHeight*.96)reveal(el);
+        else io.observe(el);
+      });
+    });
+    function revealHash(){
+      if(!location.hash)return;let el;try{el=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){return}
+      if(!el)return;
+      targets.forEach(t=>{if(t===el||t.contains(el)||el.contains(t))reveal(t)});
+    }
+    function revealFocus(e){targets.forEach(t=>{if(t.contains(e.target))reveal(t)})}
+    document.addEventListener('focusin',revealFocus);
+    window.addEventListener('hashchange',revealHash);
+    revealHash();
+    root.classList.add('cl-motion-ready');
+    if(reduced.addEventListener)reduced.addEventListener('change',e=>{if(e.matches){targets.forEach(reveal);io.disconnect();root.classList.remove('cl-motion-ready')}});
+  }
+  const labels={
+    es:['Pausar movimiento','Reanudar movimiento'],
+    en:['Pause animation','Resume animation'],
+    pt:['Pausar movimento','Retomar movimento']
+  };
+  function language(){const l=root.lang.toLowerCase();return l.startsWith('pt')?'pt':l.startsWith('en')?'en':'es'}
+  const controls=[];
+  [['.winery-marquee','.winery-marquee__track'],['.payment-methods__marquee','.payment-methods__track']].forEach(([outer,inner])=>{
+    const region=document.querySelector(outer),track=document.querySelector(inner);
+    if(!region||!track)return;
+    const wrap=document.createElement('div');wrap.className='cl-carousel-control';wrap.setAttribute('data-no-translate','');
+    const b=document.createElement('button');b.type='button';b.className='cl-carousel-toggle';b.setAttribute('aria-pressed','false');
+    const label=document.createElement('span');
+    const glyph=document.createElementNS('http://www.w3.org/2000/svg','svg');glyph.setAttribute('viewBox','0 0 24 24');glyph.setAttribute('aria-hidden','true');glyph.setAttribute('fill','currentColor');
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');glyph.appendChild(path);
+    b.append(glyph,label);wrap.appendChild(b);region.after(wrap);
+    let paused=false;
+    function sync(){label.textContent=labels[language()][paused?1:0];b.setAttribute('aria-pressed',String(paused));path.setAttribute('d',paused?'M8 5v14l11-7z':'M7 5h4v14H7z M14 5h4v14h-4z')}
+    b.addEventListener('click',()=>{paused=!paused;track.classList.toggle('cl-carousel-paused',paused);sync()});
+    sync();controls.push(sync);
+  });
+  new MutationObserver(()=>controls.forEach(sync=>sync())).observe(root,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 
 </html>
