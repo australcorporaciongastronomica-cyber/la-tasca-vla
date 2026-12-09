@@ -191,24 +191,64 @@
  const pauseState=()=>window.reservationsPause;
  const specialDate=()=>dateInput.value==="2026-11-28";
  const holidayDate=()=>["2026-12-24","2026-12-31"].includes(dateInput.value);
- const holidayDinner=()=>holidayDate()&&(quickShift==="dinner"||timeInput.value>="20:00");
+ const holidayConsultationOnly=()=>holidayDate();
  const holidayCopy={
- es:["Nochebuena · 24 de diciembre","Fin de Año · 31 de diciembre","Cena especial con menú por pasos y maridaje. Reservas exclusivamente por WhatsApp para coordinar y asignar tu mesa.","20:30 Recepción · 21:00 Primer paso · 21:40 Segundo paso · 22:15 Principal · 23:00 Postre · 23:45 Preparación del brindis · 00:00 Brindis.","Horarios orientativos sujetos a confirmación. Tu mesa se confirma únicamente con nuestro equipo. El almuerzo se reserva normalmente.","Consultar por WhatsApp",(d,v,n)=>"Hola, quisiera consultar disponibilidad para la cena especial del "+d+" en "+v+" para "+n+" personas. ¿Podrían indicarme las condiciones y confirmar una mesa?"],
- en:["Christmas Eve · December 24","New Year's Eve · December 31","Special multi-course dinner with wine pairings. Dinner bookings exclusively via WhatsApp so our team can arrange your table.","20:30 Welcome · 21:00 First course · 21:40 Second course · 22:15 Main course · 23:00 Dessert · 23:45 Toast preparation · 00:00 Midnight toast.","Indicative schedule, subject to confirmation. Only our team can confirm your table. Lunch bookings remain available as usual.","Ask on WhatsApp",(d,v,n)=>"Hello, I would like to ask about the special dinner on "+d+" at "+v+" for "+n+" guests."],
- pt:["Véspera de Natal · 24 de dezembro","Réveillon · 31 de dezembro","Jantar especial em etapas com harmonização de vinhos. Reservas do jantar exclusivamente pelo WhatsApp para organizar sua mesa.","20:30 Recepção · 21:00 Primeira etapa · 21:40 Segunda etapa · 22:15 Prato principal · 23:00 Sobremesa · 23:45 Preparação do brinde · 00:00 Brinde.","Horários indicativos sujeitos a confirmação. Somente nossa equipe confirma sua mesa. O almoço pode ser reservado normalmente.","Consultar pelo WhatsApp",(d,v,n)=>"Olá, gostaria de consultar a disponibilidade para o jantar especial de "+d+" no "+v+" para "+n+" pessoas."]
+  es:[
+   "Nochebuena · 24 de diciembre",
+   "Fin de Año · 31 de diciembre",
+   "FECHA ESPECIAL · Almuerzo y cena: las reservas se coordinan exclusivamente por WhatsApp. No se confirman automáticamente desde la web.",
+   "Cena especial · 20:30 Recepción · 21:00 Primer paso · 21:40 Segundo paso · 22:15 Principal · 23:00 Postre · 23:45 Preparación del brindis · 00:00 Brindis.",
+   "Los horarios y las mesas quedan sujetos a confirmación de nuestro equipo por WhatsApp. Enviar una consulta no confirma una reserva.",
+   "CONSULTAR POR WHATSAPP",
+   (date,venue,guests,shift)=>"Hola, quisiera consultar disponibilidad para el "+(shift==="dinner"?"servicio de CENA":"servicio de ALMUERZO")+" del "+date+" en "+venue+" para "+guests+" personas. ¿Podrían indicarme las condiciones y cómo confirmar mi reserva?",
+   "Almuerzo · Consultanos por WhatsApp los horarios, la disponibilidad y las condiciones de reserva."
+  ],
+  en:[
+   "Christmas Eve · December 24",
+   "New Year's Eve · December 31",
+   "SPECIAL DATE · Lunch and dinner reservations are handled exclusively via WhatsApp. The website cannot confirm bookings automatically.",
+   "Special dinner · 20:30 Welcome · 21:00 First course · 21:40 Second course · 22:15 Main course · 23:00 Dessert · 23:45 Toast preparation · 00:00 Midnight toast.",
+   "Times and tables are subject to confirmation by our team via WhatsApp. Sending an inquiry does not confirm a reservation.",
+   "ASK ON WHATSAPP",
+   (date,venue,guests,shift)=>"Hello, I would like to ask about "+(shift==="dinner"?"DINNER":"LUNCH")+" availability on "+date+" at "+venue+" for "+guests+" guests. Could you please tell me the conditions and how to confirm the reservation?",
+   "Lunch · Ask us on WhatsApp about serving times, availability and booking conditions."
+  ],
+  pt:[
+   "Véspera de Natal · 24 de dezembro",
+   "Réveillon · 31 de dezembro",
+   "DATA ESPECIAL · As reservas para almoço e jantar são coordenadas exclusivamente pelo WhatsApp. Não há confirmação automática no site.",
+   "Jantar especial · 20:30 Recepção · 21:00 Primeira etapa · 21:40 Segunda etapa · 22:15 Prato principal · 23:00 Sobremesa · 23:45 Preparação do brinde · 00:00 Brinde.",
+   "Horários e mesas sujeitos à confirmação da nossa equipe pelo WhatsApp. Enviar uma consulta não confirma a reserva.",
+   "CONSULTAR PELO WHATSAPP",
+   (date,venue,guests,shift)=>"Olá, gostaria de consultar disponibilidade para "+(shift==="dinner"?"o JANTAR":"o ALMOÇO")+" do dia "+date+" no "+venue+" para "+guests+" pessoas. Podem informar as condições e como confirmar a reserva?",
+   "Almoço · Consulte pelo WhatsApp os horários, a disponibilidade e as condições da reserva."
+  ]
  };
  function renderHoliday(){
- const active=holidayDate(),dinner=holidayDinner(),copy=holidayCopy[getLang()]||holidayCopy.es;
- document.querySelector("#holidayBooking").hidden=!active;
- for(const node of [timeInput.closest("label"),document.querySelector("#quickTimeButtons"),availabilityBox,form.elements.guest_name.closest("label"),form.elements.phone.closest("label"),form.querySelector(".quick-notes"),form.querySelector(".agree"),document.querySelector("#bookingPunctuality")])node.classList.toggle("holiday-hidden",dinner);
- if(!active)return;
- document.querySelector("#holidayBookingTitle").textContent=copy[dateInput.value.endsWith("-24")?0:1];
- document.querySelector("#holidayBookingDetail").textContent=copy[2];document.querySelector("#holidayBookingSchedule").textContent=copy[3];document.querySelector("#holidayBookingFoot").textContent=copy[4];
- const links=document.querySelector("#holidayBookingLinks");links.replaceChildren();
- for(const [venue,number] of [["La Tasca","5492944788994"],["Santori","5492944555129"]]){
- if(form.elements.venue.value&&form.elements.venue.value!==venue)continue;
- const a=document.createElement("a");a.href="https://wa.me/"+number+"?text="+encodeURIComponent(copy[6](dateInput.value.split("-").reverse().join("/"),venue,form.elements.guests.value||"2"));a.target="_blank";a.rel="noopener noreferrer";a.textContent=copy[5]+" · "+venue;a.style.cssText="display:inline-block;padding:12px 15px;background:#286345;color:white;border-radius:8px;font-weight:700;text-decoration:none";links.append(a);
- }
+  const active=holidayConsultationOnly(),copy=holidayCopy[getLang()]||holidayCopy.es;
+  const shift=quickShift==="dinner"?"dinner":"lunch";
+  document.querySelector("#holidayBooking").hidden=!active;
+  for(const node of [
+   timeInput.closest("label"),document.querySelector("#quickTimeButtons"),availabilityBox,
+   form.elements.guest_name.closest("label"),form.elements.phone.closest("label"),
+   form.querySelector(".quick-notes"),form.querySelector(".agree"),document.querySelector("#bookingPunctuality")
+  ])node.classList.toggle("holiday-hidden",active);
+  if(!active)return;
+  document.querySelector("#holidayBookingTitle").textContent=copy[dateInput.value.endsWith("-24")?0:1];
+  document.querySelector("#holidayBookingDetail").textContent=copy[2];
+  document.querySelector("#holidayBookingSchedule").textContent=shift==="dinner"?copy[3]:copy[7];
+  document.querySelector("#holidayBookingFoot").textContent=copy[4];
+  const links=document.querySelector("#holidayBookingLinks");links.replaceChildren();
+  for(const [venue,number] of [["La Tasca","5492944788994"],["Santori","5492944555129"]]){
+   if(form.elements.venue.value&&form.elements.venue.value!==venue)continue;
+   const a=document.createElement("a");
+   const d=dateInput.value.split("-").reverse().join("/");
+   a.href="https://wa.me/"+number+"?text="+encodeURIComponent(copy[6](d,venue,form.elements.guests.value||"2",shift));
+   a.target="_blank";a.rel="noopener noreferrer";
+   a.textContent=copy[5]+" · "+venue;
+   a.style.cssText="display:inline-block;padding:12px 15px;background:#286345;color:white;border-radius:8px;font-weight:700;text-decoration:none";
+   links.append(a);
+  }
  }
  const specialCutoff=()=>dateInput.value==="2026-11-28"&&Date.now()>=Date.parse("2026-11-28T22:00:00-03:00");
  const isPausedToday=()=>{
@@ -403,7 +443,7 @@
  };
  // Al abrir la página, usar el turno que todavía admite reservas en la fecha elegida.
  // Nunca elegir Cena por defecto si todavía quedan horarios de Almuerzo disponibles.
- const defaultQuickShift=()=>holidayDate()||dateInput.value===today()&&nowClock()>="15:15"?"dinner":"lunch";
+ const defaultQuickShift=()=>dateInput.value===today()&&nowClock()>="15:15"?"dinner":"lunch";
  let quickShift=requestedBooking.get("turno")==="cena"?"dinner":defaultQuickShift();
  let quickShiftUserChosen=requestedBooking.get("turno")==="cena";
  const quickDays=(date,count)=>{
@@ -430,7 +470,7 @@
   const target=document.querySelector("#quickTimeButtons");
   target.replaceChildren();
   const chosen=timeInput.value;
-  if(holidayDinner()){renderHoliday();return;}
+  if(holidayConsultationOnly()){renderHoliday();return;}
   for(const time of quickShift==="lunch"?
     ["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:15"]:
     ["20:00","20:30","21:00","21:30","22:00","22:30","23:00"].filter(t=>!specialDate()||t<="22:00")){
@@ -456,7 +496,7 @@
    {label:L("lunch"),slots:[...Array.from({length:7},(_,i)=>formatTime(12*60+i*30)),"15:15"]},
    {label:specialDate()?L("dinner").replace("23:00","22:00"):L("dinner"),slots:Array.from({length:specialDate()?5:7},(_,i)=>formatTime(20*60+i*30))}
   ];
-  for(const group of (holidayDate()?groups.slice(0,1):groups)){
+  for(const group of groups){
    const optgroup=document.createElement("optgroup");optgroup.label=group.label;
    for(const time of group.slots){
     const unavailable=isToday&&time<=currentTime;
@@ -544,7 +584,7 @@
   const f=form.elements,venue=f.venue.value,date=f.service_date.value,time=f.service_time.value,sector=f.sector.value;
   const guests=Number(f.guests.value),serial=++previewRequest;
   slotUnavailable=true;button.disabled=true;
-  if(holidayDinner()){clearAlternatives();clearAutoShift();renderHoliday();button.hidden=true;return;}
+  if(holidayConsultationOnly()){clearAlternatives();clearAutoShift();renderHoliday();button.hidden=true;return;}
   if(isPausedToday()){preview("error","RESERVAS DE HOY CERRADAS","Elegí una fecha posterior para consultar disponibilidad.");clearAlternatives();button.disabled=true;return;}
   if(!venue||!sector||!date||!time||!Number.isInteger(guests)||guests<1||guests>12){idlePreview();clearAlternatives();return}
   preview("loading",L("checking"),L("checkingDetail"));
@@ -624,11 +664,14 @@
    if(field.name==="venue"&&pauseState()?.loaded&&pauseState().pausedVenues.length===1){field.disabled=false;continue;}
    field.disabled=blocked;
   }
-  const specialDinner=holidayDinner();
-   if(specialDinner){++previewRequest;slotUnavailable=true;clearAlternatives();clearAutoShift();timeInput.value="";for(const f of [timeInput,form.elements.guest_name,form.elements.phone,form.elements.notes,form.elements.consent])f.disabled=true;}
-   button.disabled=sending||blocked||specialDinner||slotUnavailable||Boolean(autoShift&&!autoShift.accepted);
-   renderHoliday();
-  button.hidden=blocked||specialDinner;
+  const specialConsultation=holidayConsultationOnly();
+  if(specialConsultation){
+   ++previewRequest;slotUnavailable=true;clearAlternatives();clearAutoShift();timeInput.value="";
+   for(const f of [timeInput,form.elements.guest_name,form.elements.phone,form.elements.notes,form.elements.consent])f.disabled=true;
+  }
+  button.disabled=sending||blocked||specialConsultation||slotUnavailable||Boolean(autoShift&&!autoShift.accepted);
+  renderHoliday();
+  button.hidden=blocked||specialConsultation;
   if(blocked){
    ++previewRequest;
    preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 22 HS":"HOY SIN LUGAR","Para reservar, elegí otra fecha en el calendario. El sistema no admite confirmaciones de hoy.");
@@ -683,7 +726,7 @@
  form.elements.guests.addEventListener("input",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
  form.addEventListener("submit",async event=>{
   event.preventDefault();
-  if(holidayDinner()){updatePauseUI();return;}
+  if(holidayConsultationOnly()){updatePauseUI();return;}
   if(isPausedToday()){updatePauseUI();return;}
   if(specialDate()&&timeInput.value>"22:00"){updateSlots();void checkAvailability();return;}
   if(autoShift&&!autoShift.accepted){notify(L("autoShiftWarning"),true,"error");autoShiftNotice.scrollIntoView({behavior:"smooth",block:"center"});return;}
@@ -708,7 +751,7 @@
     void checkAvailability();
     return;
    }
-   if(isPausedToday()||(["2026-12-24","2026-12-31"].includes(fields.service_date)&&fields.service_time>="20:00")){updatePauseUI();return;}
+   if(isPausedToday()||["2026-12-24","2026-12-31"].includes(fields.service_date)){updatePauseUI();return;}
    const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(fields)});
    const data=await response.json();
    if(response.status===409){if(data.code==="EXISTING_SECTOR"){notify(data.error,true,"error");return;}notify(L("autoShiftCapacity"),true,"error");void checkAvailability();return;}
