@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
+  <script>if(new URLSearchParams(location.search).get('modo')==='facil')document.documentElement.classList.add('easy-order');</script>
+<style>
     :root{--gold:#dfbd81;--cream:#f8eee0;--muted:#c1b4a1;--line:rgba(222,189,129,.28);--panel:#1c1a17}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(ellipse at 70% -20%,#30271d,#101111 62%);color:var(--cream);font:13px/1.65 'Montserrat',Arial,sans-serif}
@@ -150,6 +151,51 @@
 .sushi-extras #sushiCountField[hidden]{display:none}
 @media(max-width:650px){.restaurant-choice{gap:5px}.restaurant-choice button{font-size:10px;padding:10px 4px}.variant-select{min-height:46px}}
 
+
+/* Modo fácil: el mismo carrito, los mismos platos y reglas, con controles ampliados. */
+.easy-order-guide{display:none}
+.easy-catalog-link{display:inline-block;margin-top:10px;font-size:12px;color:#f4deb2;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+html.easy-order{font-size:20px;scroll-behavior:smooth}
+.easy-order body{line-height:1.55}
+.easy-order .easy-order-guide{display:block;max-width:960px;margin:10px auto 22px;padding:20px;border:2px solid #e9ca8f;background:#272b23;border-radius:15px}
+.easy-order-guide h2{margin:10px 0;font:800 1.55rem/1.3 Montserrat,Arial,sans-serif;color:#f5ddb0}
+.easy-order-guide p{font-size:1rem;color:#f2eadc;margin:8px 0 16px;line-height:1.7}
+.easy-order-back{color:#f2d3a1;font-size:.95rem;font-weight:750;text-decoration:underline}
+.easy-size-controls{display:flex;flex-wrap:wrap;gap:8px}
+.easy-size-controls button{border-radius:9px;border:2px solid #e0c18d;background:#343a2e;color:#fff4e2;padding:12px 16px;min-height:3rem;font-size:.9rem;font-weight:800}
+.easy-size-controls button[aria-pressed="true"]{color:#201b11;background:#efce95}
+.easy-order .layout{display:block;max-width:960px}
+.easy-order .header{padding:20px 14px 28px}
+.easy-order .header h1{font:750 2.25rem/1.2 Montserrat,Arial,sans-serif}
+.easy-order .header>p,.easy-order .location-hint{font-size:1rem;max-width:850px;line-height:1.7}
+.easy-order .catalog,.easy-order .basket{padding:clamp(13px,3vw,25px);margin:0 0 18px;border:2px solid #8e7960}
+.easy-order .catalog-head h2,.easy-order .basket h2{font:800 1.65rem/1.25 Montserrat,Arial,sans-serif}
+.easy-order .catalog-subtitle,.easy-order .note,.easy-order .search-help,.easy-order .basket-sub,.easy-order .basket-route,.easy-order .basket-group-title,.easy-order .help{font-size:.85rem;line-height:1.55}
+.easy-order .restaurant-choice{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.easy-order .restaurant-choice button{min-height:3rem;padding:12px 8px;font-size:.87rem;line-height:1.35}
+.easy-order .filter{display:grid;grid-template-columns:1fr}
+.easy-order .search,.easy-order .category-select{font-size:1rem;min-height:3.1rem;padding:12px;border:2px solid #9a8157}
+.easy-order .product-grid{grid-template-columns:1fr;gap:15px}
+.easy-order .product{padding:18px;background:#282821;border:2px solid #6b664d;min-height:0;gap:12px}
+.easy-order .product h3{font:800 1.45rem/1.3 Montserrat,Arial,sans-serif;color:#fff5e6}
+.easy-order .product .cat,.easy-order .brand-tag,.easy-order .price-note{font-size:.78rem;letter-spacing:0;text-transform:none}
+.easy-order .product p,.easy-order .product .portion-note,.easy-order .product-bundle,.easy-order .product .portion-hint{font-size:.92rem;line-height:1.55}
+.easy-order .stepper{gap:12px}
+.easy-order .stepper button,.easy-order .basket-item .stepper button{width:3rem;height:3rem;min-width:3rem;min-height:3rem;border-radius:10px;font-size:1.7rem}
+.easy-order .qty{font-size:1.12rem;min-width:24px}
+.easy-order .product-bottom{gap:12px;flex-wrap:wrap}
+.easy-order .basket{position:static;max-height:none;overflow:visible}
+.easy-order .basket-item{gap:16px;flex-wrap:wrap}
+.easy-order .basket-item-title,.easy-order .sum,.easy-order .basket-group-title{font-size:1rem}
+.easy-order .basket-item small,.easy-order .basket-choice{font-size:.78rem}
+.easy-order .variant-label,.easy-order label{font-size:.92rem;line-height:1.55;letter-spacing:0;text-transform:none}
+.easy-order .variant-select,.easy-order .basket-choice select,.easy-order input[type="text"],.easy-order input[type="number"],.easy-order textarea{min-height:3rem;font-size:1rem}
+.easy-order .checkout-jump,.easy-order .pdf-link,.easy-order .send{font-size:1rem;min-height:3.2rem;padding:13px;line-height:1.4}
+.easy-order .checkout-heading{font:800 1.25rem/1.4 Montserrat,Arial,sans-serif}
+.easy-order .sticky-mobile{font-size:.95rem;min-height:3rem;bottom:8px;right:8px}
+.easy-order .sushi-choice{font-size:.95rem}
+.easy-order :focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media(max-width:500px){.easy-order .restaurant-choice{grid-template-columns:1fr}.easy-order .restaurant-choice button{width:100%}.easy-order .easy-order-guide{margin:0 8px 18px}.easy-order .header h1{font-size:1.9rem}.easy-order .sticky-mobile{left:8px;right:8px}}
 </style>
 </head>
 <body>
@@ -157,6 +203,16 @@
   <a class="brand" href="index.html">La Tasca <span style="color:#947c59">&amp;</span> Santori</a>
   <a class="back" href="index.html">← VOLVER AL INICIO</a>
 </header>
+<section class="easy-order-guide" aria-label="Modo fácil" id="easyOrderGuide">
+ <a href="modo-facil.html" class="easy-order-back">← Volver al Modo fácil</a>
+ <h2>Armemos tu pedido, paso a paso</h2>
+ <p><strong>1.</strong> Elegí La Tasca o Santori. <strong>2.</strong> Tocá <strong>+</strong> en el plato que quieras. <strong>3.</strong> Completá tu nombre y enviá el pedido por WhatsApp.</p>
+ <div class="easy-size-controls" role="group" aria-label="Tamaño de letra">
+  <button type="button" data-easy-size="20">A normal</button>
+  <button type="button" data-easy-size="28">A+ grande</button>
+  <button type="button" data-easy-size="40">A++ muy grande</button>
+ </div>
+</section>
 <section class="header">
   <span class="eyebrow">Villa La Angostura · Pedidos Take Away</span>
   <h1>Armá tu pedido.</h1>
@@ -166,7 +222,7 @@
 <main class="layout">
   <section class="catalog" aria-label="Platos disponibles para solicitar">
     <div class="catalog-head">
-      <div><h2 id="catalogTitle">Elegí tus platos</h2><p class="catalog-subtitle">La Tasca + Santori · Catálogo unificado</p></div>
+      <div><h2 id="catalogTitle">Elegí tus platos</h2><p class="catalog-subtitle">La Tasca + Santori · Catálogo unificado</p><a href="modo-facil.html" class="easy-catalog-link">A+ Modo fácil · Letras grandes</a></div>
       <a class="pdf-link" href="cartas.html" aria-label="Ver cartas completas de La Tasca y Santori">VER CARTAS COMPLETAS ↗</a>
     </div>
     <p class="note">Elegí tus platos y sus opciones. Recibimos el pedido por WhatsApp; disponibilidad y precios a confirmar. No se cobra online.</p>
@@ -215,150 +271,12 @@
   <p class="site-footer__legal">© 2026 La Tasca &amp; Santori · Todos los derechos reservados.</p>
   <div class="site-footer__credit"><span class="site-footer__mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><span class="site-footer__credit-label">Diseño y desarrollo web</span><span class="site-footer__author">CAYETANO <span aria-hidden="true">/</span> WEB DESIGN</span></div>
 </footer>
+<script src="catalogo.js?v=1"></script>
 <script>
 (function(){
 'use strict';
-const catalog={
- tasca:{
-  name:'La Tasca',place:'Planta baja · PB',menu:'cartas.html?restaurante=tasca',
-  products:[
-   ['Entradas','Sopa del día','Consultar variedad'],
-   ['Entradas','Langostinos con alioli',''],
-   ['Entradas','Langostinos al ajillo',''],
-   ['Entradas','Papas al horno','Bravas o alioli'],
-   ['Entradas','Chipirones con alioli',''],
-   ['Entradas','Tostón de trucha curada',''],
-   ['Entradas','Provoleta al orégano',''],
-   ['Entradas','Provoleta La Tasca','Cherry y aceitunas negras'],
-   ['Entradas','Rabas grilladas con alioli',''],
-   ['Entradas','Mix de mariscos con alioli',''],
-   ['Entradas','Tortilla de papa',''],
-   ['Ensaladas','Ensalada patagónica','Trucha gravlax, verdes y semillas'],
-   ['Ensaladas','Ensalada César con pollo',''],
-   ['Ensaladas','Ensalada César con langostinos',''],
-   ['Ensaladas','Ensalada La Tasca','Rúcula, peras, queso azul y nueces'],
-   ['Pescados y mariscos','Filet de trucha',''],
-   ['Pescados y mariscos','Salmón rosado con aceite de coco',''],
-   ['Pescados y mariscos','Arroz con mariscos',''],
-   ['Pescados y mariscos','Tapeo degustación para 1','Consultar presentación'],
-   ['Pescados y mariscos','Tapeo degustación para 2','Consultar presentación'],
-   ['Carnes','Lomo',''],
-   ['Carnes','Ojo de bife',''],
-   ['Carnes','Cordero La Tasca a 120°','Desmenuzado, con papines'],
-   ['Risottos','Risotto de hongos',''],
-   ['Risottos','Risotto de lomo',''],
-   ['Risottos','Risotto de trucha',''],
-   ['Risottos','Risotto de langostinos',''],
-   ['Risottos','Risotto de pollo',''],
-   ['Risottos','Risotto de vegetales',''],
-   ['Risottos','Risotto de frutos de mar',''],
-   ['Pastas','Sorrentinos de jamón y queso','Salsa a confirmar'],
-   ['Pastas','Sorrentinos de verdura','Salsa a confirmar'],
-   ['Pastas','Sorrentinos de trucha','Salsa a confirmar'],
-   ['Pastas','Sorrentinos de cordero','Salsa a confirmar'],
-   ['Pastas','Sorrentinos de ciervo','Salsa a confirmar'],
-   ['Pastas','Spaghetti','Salsa a confirmar'],
-   ['Pastas','Spaghetti con crema de verdeo y langostinos',''],
-   ['Pastas','Tallarines con frutos de mar',''],
-   ['Pastas','Ñoquis','Salsa a confirmar'],
-   ['Guarniciones','Arroz blanco',''],
-   ['Guarniciones','Puré de papas',''],
-   ['Guarniciones','Papas al horno',''],
-   ['Guarniciones','Papines',''],
-   ['Guarniciones','Vegetales grillados',''],
-   ['Infantil','Menú infantil de pollo con puré','Consultar disponibilidad y guarnición'],
-   ['Infantil','Menú infantil de spaghetti fileto / rosa','Consultar disponibilidad']
-  ]
- },
- santori:{
-  name:'Santori',place:'Arriba · En la cabaña',menu:'cartas.html?restaurante=santori',
-  products:[
-   ['Ceviches','Ceviche clásico','Lenguado y leche de tigre'],
-   ['Ceviches','Ceviche Nikkei','Salmón, palta, salsa Nikkei'],
-   ['Ceviches','Ceviche mixto','Pulpo, langostinos y lenguado'],
-    ['Tiraditos · 12 piezas','Tiradito de salmón','Salmón con salsa de maracuyá y crocante de batata'],
-   ['Rolls · 10 piezas','Philadelphia','Salmón, queso Philadelphia y palta'],
-   ['Rolls · 10 piezas','Langostinos','Langostino, queso Philadelphia y palta'],
-   ['Furai · 5 piezas','Furai de langostinos','Langostino, queso Philadelphia y palta'],
-   ['Furai · 5 piezas','Furai de salmón','Salmón, queso Philadelphia y palta'],
-   ['Rolls · 10 piezas','Veggie','Palta, vegetales y emulsión de almendras'],
-   ['Rolls · 10 piezas','Acevichado','Langostino, palta y salsa acevichada'],
-   ['Rolls · 10 piezas','Dos salmones','Tartar de salmón y salsa Nikkei'],
-   ['Rolls · 10 piezas','Tropical','Langostino, mango y maracuyá'],
-   ['Rolls · 10 piezas','Avocado','Langostino, Philadelphia y palta'],
-   ['Rolls · 10 piezas','Parma','Langostino, pesca blanca, vieiras y parmesano'],
-   ['Combinados','Combinado 30 piezas','A elección del sushiman'],
-   ['Combinados','Combinado premium 35 piezas','Rolls, sashimis y nigiris'],
-   ['Combinados','Combinado premium 45 piezas','Rolls, nigiris, tiraditos y sashimis'],
-   ['Combinados','Combinado 50 piezas','A elección del sushiman'],
-   ['Sashimis','Sashimi de langostinos',''],
-   ['Sashimis','Sashimi de salmón',''],
-   ['Sashimis','Sashimi de atún rojo',''],
-   ['Sashimis','Sashimi de pulpo español',''],
-   ['Nigiris · 2 piezas','Nigiri veggie',''],
-   ['Nigiris · 2 piezas','Nigiri parma','Lenguado y parmesano'],
-   ['Nigiris · 2 piezas','Nigiri argento','Lomo y manteca oriental'],
-   ['Nigiris · 2 piezas','Nigiri de langostino',''],
-   ['Nigiris · 2 piezas','Nigiri de salmón',''],
-   ['Nigiris · 2 piezas','Nigiri gunkan','Salmón y huevo de codorniz'],
-   ['Nigiris · 2 piezas','Nigiri de atún rojo',''],
-   ['Nigiris · 2 piezas','Nigiri de pulpo español','']
-  ]
- }
-};
-
- // Catálogo de cocina y bebidas sin alcohol cotejado con las cartas publicadas.
- const replaceProduct=(brand,name,nextName,desc)=>{
-   const p=catalog[brand].products.find(p=>p[1]===name);
-   if(p){p[1]=nextName;if(desc!==undefined)p[2]=desc;}
- };
- replaceProduct('tasca','Filet de trucha','Filet de trucha','Con vegetales grillados');
- replaceProduct('tasca','Cordero La Tasca a 120°','Cordero La Tasca a 120°','Desmenuzado con papines de la chacra y salsa del cordero');
- replaceProduct('tasca','Papas al horno','Papas al horno','Bravas o alioli, a elección');
- replaceProduct('tasca','Menú infantil de pollo con puré','Menú infantil · Milanesa de pollo con puré','Incluye una bebida y una bocha de helado a elección');
- replaceProduct('tasca','Menú infantil de spaghetti fileto / rosa','Menú infantil · Spaghetti','Incluye salsa a elección, bebida y una bocha de helado');
- replaceProduct('santori','Furai de langostinos','Furai de langostinos','5 piezas. Langostinos rebozados en panko, Philadelphia y palta');
- replaceProduct('santori','Furai de salmón','Furai de salmón','5 piezas. Salmón con panko, Philadelphia y palta');
- replaceProduct('santori','Acevichado','Acevichado','Langostino rebozado, palta, pesca blanca, salsa acevichada y furikake');
- replaceProduct('santori','Tropical','Tropical','Langostino rebozado, queso Philadelphia, mango, maracuyá y crocante de batata');
- replaceProduct('santori','Avocado','Avocado','Langostino rebozado, Philadelphia, palta y teriyaki');
- const desserts=[
- ['Postres','Brownie con helado de americana',''],['Postres','Flan con dulce de leche',''],
- ['Postres','Mousse de chocolate Bien Suizo',''],['Postres','Crumble de manzana',''],
- ['Postres','Tiramisú',''],['Postres','Banana split',''],
- ['Postres','Bocha de helado','Elegí el sabor'],['Postres','Cheesecake',''],
- ['Postres','Don Pedro','Helado de americana, nueces y whisky'],
- ['Postres','Don Tasca','Chocolate, Baileys, frutos secos y whisky'],
- ['Postres','Postre de estación','Consultar'],['Postres','Crème brûlée',''],
- ['Postres','Volcán de chocolate','Con helado de americana y frutos rojos']
- ];
- const drinks=[
- ['Bebidas sin alcohol','Agua mineral sin gas',''],
- ['Bebidas sin alcohol','Agua mineral con gas',''],
- ['Bebidas sin alcohol','Agua saborizada','Consultar sabor'],
- ['Bebidas sin alcohol','Gaseosa de la carta','Indicar sabor o marca en observaciones'],
- ['Bebidas sin alcohol','Limonada con menta y jengibre','Vaso o jarra'],
- ['Bebidas sin alcohol','Limonada de frutos rojos','Vaso o jarra'],
- ['Bebidas sin alcohol','Limonada de maracuyá','Vaso o jarra']
- ];
- catalog.tasca.products.push(
- ['Especiales del salón','Langostinos rebozados','Especial informado por salón. Disponibilidad a confirmar'],
- ['Especiales del salón','Rabas panko','Especial informado por salón. Disponibilidad a confirmar'],
- ['Sugerencias del chef','Pulpo','Consultar presentación y disponibilidad'],
- ['Sugerencias del chef','Merluza negra','Consultar presentación y disponibilidad'],
- ...desserts.map(x=>x.slice()),...drinks.map(x=>x.slice())
- );
- catalog.santori.products.push(
- ['Tiraditos · 12 piezas','Tiradito shiromi','Lenguado con salsa nikkei y cilantro'],
- ['Tiraditos · 12 piezas','Tiradito de atún rojo','Salsa nikkei, shiso y ciboulette'],
- ['Tiraditos · 12 piezas','Tiradito de pulpo español','Emulsión de oliva, palta y chalaquita'],
- ...desserts.map(x=>x.slice()),...drinks.map(x=>x.slice())
- );
- const orders={
- tasca:['Entradas','Especiales del salón','Ensaladas','Pescados y mariscos','Carnes','Risottos','Pastas','Guarniciones','Infantil','Sugerencias del chef','Postres','Bebidas sin alcohol'],
- santori:['Entradas','Ceviches','Tiraditos · 12 piezas','Rolls · 10 piezas','Furai · 5 piezas','Combinados','Sashimis','Nigiris · 2 piezas','Postres','Bebidas sin alcohol']
- };
- ['tasca','santori'].forEach(brand=>catalog[brand].products.sort((a,b)=>orders[brand].indexOf(a[0])-orders[brand].indexOf(b[0])));
+const catalog=window.tascaMenuCatalog;
+ if(!catalog)throw new Error('No se pudo cargar el catálogo de productos. Recargá la página.');
  let category='Todos',query='',restaurant='both',lines=[],nextUid=1;
  const draft={};
  const WA='5492944555129';
@@ -550,7 +468,32 @@ const catalog={
  }
  $('goCheckout').addEventListener('click',goCheckout);
  $('openBasket').addEventListener('click',goCheckout);
+ const easyParams=new URLSearchParams(location.search);
+ const easyRestaurant=easyParams.get('restaurante');
+ const easyDish=easyParams.get('plato');
+ if(easyParams.get('modo')==='facil'){
+  if(['tasca','santori'].includes(easyRestaurant)){
+   restaurant=easyRestaurant;
+   document.querySelectorAll('#restaurantChoice button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.restaurant===restaurant)));
+  }
+  if(easyDish){
+   query=easyDish.slice(0,110);
+   $('search').value=query;
+  }
+  document.querySelectorAll('[data-easy-size]').forEach(b=>b.addEventListener('click',()=>{
+   const size=Number(b.dataset.easySize);
+   if(![20,28,40].includes(size))return;
+   document.documentElement.style.fontSize=size+'px';
+   document.querySelectorAll('[data-easy-size]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  }));
+  const defaultButton=document.querySelector('[data-easy-size="20"]');
+  if(defaultButton)defaultButton.setAttribute('aria-pressed','true');
+ }
  renderCategories();renderProducts();renderBasket();
+ if(easyDish&&easyParams.get('modo')==='facil')requestAnimationFrame(()=>{
+  const first=document.querySelector('#products .product');
+  if(first){first.scrollIntoView({block:'center'});first.querySelector('button[data-card-step="1"]')?.focus({preventScroll:true})}
+ });
 
 })();
 </script>
