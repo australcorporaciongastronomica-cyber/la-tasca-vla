@@ -2080,6 +2080,7 @@ body{padding-top:var(--cayelab-credit-height)}
 .cl-scroll-progress{top:var(--cayelab-credit-height)}
 @media(max-width:480px){:root{--cayelab-credit-height:40px}#cayelab-top-credit a{gap:7px;padding:0 8px}#cayelab-top-credit .cl-credit-name{font-size:18px}#cayelab-top-credit .cl-credit-label{font-size:10px;letter-spacing:.01em}}
 </style>
+<style id="cl-dock-takeaway">.cl-dock a.cl-dock-order{background:#315c43;color:#fff4dc;border:1px solid #95bc8c80}.cl-dock a.cl-dock-order svg{color:#d5edbd}@media(max-width:760px){.cl-dock a{font-size:clamp(8px,2.5vw,10px);padding:7px 2px}.cl-dock a.cl-dock-book{flex:1}.cl-dock a.cl-dock-order{flex:1.15}.cl-dock a span{white-space:nowrap}.cl-dock a svg{width:19px;height:19px}}</style>
 </head>
 
 
@@ -3125,8 +3126,9 @@ body{padding-top:var(--cayelab-credit-height)}
 <nav id="cl-dock" class="cl-dock" data-no-translate aria-label="Accesos rápidos" hidden>
 <a class="cl-dock-book" href="reservas.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2 2 5-5"/></svg><span><span data-home-lang="es">Reservar</span><span data-home-lang="en">Book</span><span data-home-lang="pt">Reservar</span></span></a>
 <a href="#en-que-piso"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-3-6-3-10-2v14c4-1 7-1 10 2 3-3 6-3 10-2V5c-4-1-7-1-10 2v14"/></svg><span><span data-home-lang="es">Cartas</span><span data-home-lang="en">Menus</span><span data-home-lang="pt">Cardápios</span></span></a>
+<a class="cl-dock-order" href="pedidos.html" aria-label="Take Away"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span><span data-home-lang="es">Take Away</span><span data-home-lang="en">Take Away</span><span data-home-lang="pt">Take Away</span></span></a>
 <a class="cl-dock-festive" href="#festive-2026" data-holiday hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg><span><span data-home-lang="es">Fiestas</span><span data-home-lang="en">Holidays</span><span data-home-lang="pt">Festas</span></span></a>
-<a href="#ubicacion"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span data-home-lang="es">Llegar</span><span data-home-lang="en">Directions</span><span data-home-lang="pt">Como chegar</span></span></a>
+<a href="#ubicacion"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><span data-home-lang="es">Ubicación</span><span data-home-lang="en">Directions</span><span data-home-lang="pt">Como chegar</span></span></a>
 <a class="cl-dock-contact" href="#contacto"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.4-5a9 9 0 1 1 16.6-4.5Z"/><path d="M8 12h8M8 8h6"/></svg><span><span data-home-lang="es">Contacto</span><span data-home-lang="en">Contact</span><span data-home-lang="pt">Contato</span></span></a>
 <a class="cl-dock-top" href="#inicio"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 13 6-6 6 6M12 7v13"/></svg><span><span data-home-lang="es">Inicio</span><span data-home-lang="en">Top</span><span data-home-lang="pt">Início</span></span></a>
 </nav>
@@ -3135,11 +3137,11 @@ body{padding-top:var(--cayelab-credit-height)}
  const dock=document.getElementById('cl-dock'),nav=document.querySelector('.home-clean-access'),deck=document.querySelector('.summer-deck__photo-wrap');
  if(!dock||!nav)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 761px)');
- dock.hidden=false;document.body.classList.add('cl-has-dock');
+ dock.hidden=false;dock.classList.add("cl-dock-visible");document.body.classList.add('cl-has-dock');
  let frame=0;
  function update(){
   frame=0;
-  const show=nav.getBoundingClientRect().bottom<0;
+  const show=true;
   dock.classList.toggle('cl-dock-visible',show);
   if(!show&&!dock.contains(document.activeElement)){dock.setAttribute('inert','');dock.setAttribute('aria-hidden','true')}else{dock.removeAttribute('inert');dock.removeAttribute('aria-hidden')}
   if(deck){
