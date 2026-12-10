@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ed">
+<meta name="description" content="Modo fácil de La Tasca y Santori: leer platos con letras grandes, escuchar nombres, consultar la carta y armar pedidos Take Away con pasos sencillos.">
+<title>Modo fácil · La Tasca y Santori</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:20px;color:#17201b;background:#f8f5ed;line-height:1.55;--bg:#f8f5ed;--panel:#fffdf8;--ink:#17201b;--sub:#37443b;--line:#9bab9c;--accent:#164c34;--accent-text:#fff;--tag:#e0e9dd;--focus:#ad5900}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-wrap:anywhere}
+body{background:var(--bg);color:var(--ink);margin:0;min-height:100vh}
+body.contraste{--bg:#050505;--panel:#111;--ink:#fff;--sub:#efefef;--line:#fff;--accent:#fff;--accent-text:#000;--tag:#222;--focus:#ffe15d}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+button,select,input{font:inherit}
+button{cursor:pointer}
+button[disabled]{cursor:not-allowed;opacity:.6}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-text);padding:10px}
+.skip:focus{left:6px;z-index:100}
+.wrap{width:min(860px,calc(100% - 28px));margin:0 auto}
+.top{background:var(--panel);border-bottom:2px solid var(--line)}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
+.brand{font-size:.95rem;font-weight:800;text-decoration:none}
+.back{font-size:.85rem;text-underline-offset:4px}
+.hero{padding:36px 0 22px}
+.kicker{font-size:.75rem;color:var(--sub);font-weight:800;letter-spacing:.08em;margin:0 0 8px}
+h1{font-size:2.15rem;line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 16px}
+h3{font-size:1.17rem;line-height:1.32;margin:0}
+.lead{font-size:1.05rem;max-width:34ch;margin:0;color:var(--sub)}
+.controls{background:var(--panel);border:2px solid var(--line);padding:16px;border-radius:15px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 24px}
+.controls strong{font-size:.87rem;flex:1 1 140px}
+.controls-group{display:flex;gap:7px;flex-wrap:wrap}
+.controls button{border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 13px;font-size:.88rem;min-height:2.9rem;font-weight:800}
+.controls button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:15px;padding:20px}
+.card p{font-size:.88rem;color:var(--sub);margin:8px 0 16px;line-height:1.6}
+.action{display:flex;align-items:center;justify-content:center;gap:10px;min-height:3.1rem;padding:12px 15px;border:2px solid var(--accent);border-radius:12px;background:var(--accent);color:var(--accent-text);font-size:.9rem;font-weight:800;line-height:1.4;text-align:center;text-decoration:none}
+.action.secondary{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.action:hover,.card a:hover{filter:brightness(.94)}
+.section{margin-top:36px;scroll-margin-top:15px}
+.section-head{border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:15px}
+.section-head p{font-size:.9rem;color:var(--sub);margin:6px 0}
+.notice{font-size:.84rem;color:var(--sub);padding:14px 16px;background:var(--tag);border-left:5px solid var(--accent);border-radius:7px;line-height:1.6}
+.venue-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.venue-choices button{min-height:3.2rem;padding:13px 10px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:800;font-size:1.03rem}
+.venue-choices button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.field{display:block;margin:12px 0;font-size:.95rem;font-weight:800}
+.field input,.field select{display:block;width:100%;min-width:0;min-height:3.1rem;padding:12px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:10px;margin-top:8px}
+.counter{font-size:.82rem;color:var(--sub);font-weight:700;margin:12px 0}
+.dishes{display:grid;gap:14px}
+.dish{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:18px}
+.dish .tag{display:inline-block;color:var(--sub);font-size:.75rem;font-weight:800;margin:0 0 8px}
+.dish h3{font-weight:850;color:var(--ink)}
+.dish p{color:var(--sub);font-size:.92rem;margin:9px 0 15px}
+.dish-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.dish-actions .action{flex:1 1 210px}
+.listen{flex:0 1 auto;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;min-height:3.1rem;padding:10px 15px;font-size:.88rem;font-weight:750}
+.listen:disabled{display:none}
+.helpers{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.helpers .action{flex:1 1 230px}
+.muted{font-size:.83rem;color:var(--sub);line-height:1.6}
+.foot{margin:42px auto 30px;border-top:2px solid var(--line);padding-top:20px;text-align:center;font-size:.8rem;color:var(--sub)}
+.foot a{font-weight:800}
+#speakStatus{font-size:.8rem;color:var(--sub)}
+[hidden]{display:none!important}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.hero{padding-top:26px}.wrap{width:calc(100% - 22px)}.card{padding:16px}.top-inner{flex-direction:column;align-items:flex-start}.controls{padding:12px}h1{font-size:1.95rem}.section{margin-top:29px}}
+@media(max-width:420px){.venue-choices{grid-template-columns:1fr}.dish-actions{flex-direction:column}.dish-actions .action{flex-basis:auto}.controls-group{width:100%}.controls-group button{flex:1 1 auto}.helpers{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="index.html">LA TASCA · SANTORI</a>
+<a class="back" href="index.html">Volver a la página habitual</a>
+</div></header>
+<main class="wrap" id="contenido">
+<section class="hero" aria-labelledby="titulo">
+<p class="kicker">UNA FORMA MÁS SIMPLE DE EXPLORAR</p>
+<h1 id="titulo">Modo fácil · Letras grandes</h1>
+<p class="lead">Podés leer con tranquilidad, agrandar las letras y pedir ayuda cuando la necesites.</p>
+</section>
+<section class="controls" aria-label="Opciones de lectura">
+<strong>Tamaño de letra</strong>
+<div class="controls-group" role="group" aria-label="Elegir tamaño de letra">
+<button type="button" data-size="20" aria-pressed="true">A Normal</button>
+<button type="button" data-size="28" aria-pressed="false">A+ Grande</button>
+<button type="button" data-size="40" aria-pressed="false">A++ Muy grande</button>
+</div>
+<button type="button" id="contrast" aria-pressed="false">Alto contraste</button>
+</section>
+<h2>¿Qué querés hacer?</h2>
+<div class="cards" aria-label="Elegí una opción">
+<section class="card"><h3>1. Leer la carta</h3><p>Ver platos en letras grandes, por restaurante y categoría.</p><a class="action" href="#carta">Ver platos grandes</a></section>
+<section class="card"><h3>2. Armar un pedido</h3><p>Elegí platos, cantidades y opciones. Después enviá el pedido por WhatsApp.</p><a class="action" href="pedidos.html?modo=facil">Armar mi pedido</a></section>
+<section class="card"><h3>3. Reservar mesa</h3><p>Para almuerzo o cena, elegí fecha y horario. Si preferís, consultanos por teléfono o WhatsApp.</p><a class="action" href="reservas.html">Reservar mesa</a></section>
+<section class="card"><h3>4. Hablar con alguien</h3><p>Si no sabés cómo seguir, escribinos directamente. Te ayudamos a elegir.</p><a class="action" href="#ayuda">Necesito ayuda</a></section>
+</div>
+<section class="section" id="carta" aria-labelledby="cartaTitle">
+<div class="section-head"><h2 id="cartaTitle">Leer los platos en letras grandes</h2>
+<p>Elegí un restaurante y una categoría. También podés escuchar cada plato.</p></div>
+<p class="notice"><strong>Importante:</strong> esta lista es el catálogo del Take Away, sin precios publicados. Para ver la <strong>carta completa con sus precios</strong>, abrí el PDF original que está debajo. Los precios y la disponibilidad del pedido se confirman con el restaurante.</p>
+<div class="venue-choices" role="group" aria-label="Elegir restaurante">
+<button type="button" data-venue="tasca" aria-pressed="true">La Tasca · Planta baja</button>
+<button type="button" data-venue="santori" aria-pressed="false">Santori · Arriba</button>
+</div>
+<div class="helpers"><a id="pdfMenu" class="action secondary" href="MENU%20LA%20TASCA%20%281%29.pdf?v=20261205" target="_blank" rel="noopener">Abrir carta completa en PDF</a>
+<a id="bookMenu" class="action secondary" href="cartas.html?restaurante=tasca">Ver carta original como libro</a></div>
+<label class="field" for="category">¿Qué tipo de platos querés ver?
+<select id="category"><option value="todos">Todos los platos</option></select></label>
+<label class="field" for="search">O escribí el nombre de un plato
+<input id="search" type="search" placeholder="Por ejemplo: trucha, sushi, pasta…" autocomplete="off"></label>
+<p id="count" class="counter" role="status" aria-live="polite"></p>
+<div class="dishes" id="dishes" aria-live="off"></div>
+<p id="loadError" class="notice" hidden>En este momento no pudimos cargar la lista en letras grandes. Podés usar la carta completa en PDF o consultar por WhatsApp.</p>
+<div class="helpers">
+<a id="directOrder" class="action" href="pedidos.html?modo=facil&amp;restaurante=tasca">Ir a armar mi pedido</a>
+<button id="stopSpeech" class="listen" type="button" hidden>Detener lectura en voz alta</button>
+</div>
+<p id="speakStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="section" id="ayuda" aria-labelledby="ayudaTitle"><div class="section-head"><h2 id="ayudaTitle">¿Necesitás que te ayudemos?</h2><p>Elegí el restaurante y abrí WhatsApp. Te responderá nuestro equipo.</p></div>
+<div class="cards">
+<a class="action" href="https://wa.me/5492944788994?text=Hola%2C%20necesito%20ayuda%20para%20ver%20la%20carta%20o%20hacer%20un%20pedido." target="_blank" rel="noopener">WhatsApp · La Tasca</a>
+<a class="action" href="https://wa.me/5492944555129?text=Hola%2C%20necesito%20ayuda%20para%20ver%20la%20carta%20o%20hacer%20un%20pedido." target="_blank" rel="noopener">WhatsApp · Santori</a>
+</div><p class="muted">Ambos restaurantes están en Av. Arrayanes 6155, Villa La Angostura. Santori está arriba; La Tasca, en planta baja.</p>
+</section>
+</main>
+<footer class="wrap foot">La Tasca &amp; Santori · Modo fácil de lectura y pedidos · <a href="index.html">Volver a la página habitual</a></footer>
+<script src="catalogo.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const catalog=window.tascaMenuCatalog;
+let venue='tasca',category='todos',speaking=false;
+const src={tasca:'MENU%20LA%20TASCA%20%281%29.pdf?v=20261205',santori:'MENU%20SANTORI.pdf?v=20261205'};
+const normalize=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const availableSpeech='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function chooseVenue(name){
+ if(!catalog||!catalog[name])return;
+ venue=name;category='todos';
+ document.querySelectorAll('[data-venue]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.venue===name)));
+ $('pdfMenu').href=src[name];$('bookMenu').href='cartas.html?restaurante='+name;
+ $('directOrder').href='pedidos.html?modo=facil&restaurante='+name;
+ const unique=[...new Set(catalog[name].products.map(p=>p[0]))];
+ $('category').replaceChildren(new Option('Todos los platos','todos'),...unique.map(x=>new Option(x,x)));
+ $('search').value='';
+ stopSpeech();renderDishes();
+}
+function stopSpeech(){
+ if(availableSpeech)window.speechSynthesis.cancel();
+ speaking=false;$('stopSpeech').hidden=true;
+ $('speakStatus').textContent='';
+}
+function renderDishes(){
+ const container=$('dishes');container.replaceChildren();
+ if(!catalog||!catalog[venue]){$('loadError').hidden=false;$('count').textContent='';return}
+ $('loadError').hidden=true;
+ const term=normalize($('search').value.trim());
+ const matches=catalog[venue].products.filter(p=>
+  (category==='todos'||p[0]===category)&&(!term||normalize(p.join(' ')).includes(term))
+ );
+ $('count').textContent=matches.length+' platos encontrados en '+catalog[venue].name+'.';
+ if(!matches.length){
+  const empty=document.createElement('p');empty.className='notice';
+  empty.textContent='No encontramos ese plato. Probá otra categoría o consultanos por WhatsApp.';
+  container.append(empty);return;
+ }
+ for(const p of matches){
+  const article=document.createElement('article');article.className='dish';
+  const tag=document.createElement('div');tag.className='tag';tag.textContent=p[0];
+  const h=document.createElement('h3');h.textContent=p[1];
+  const desc=document.createElement('p');desc.textContent=p[2]||'Consultá los detalles con nuestro equipo.';
+  const actions=document.createElement('div');actions.className='dish-actions';
+  const link=document.createElement('a');link.className='action';link.textContent='Elegir este plato para mi pedido';
+  link.href='pedidos.html?modo=facil&restaurante='+venue+'&plato='+encodeURIComponent(p[1]);
+  actions.append(link);
+  if(availableSpeech){
+   const speak=document.createElement('button');speak.className='listen';
+   speak.type='button';speak.textContent='Escuchar plato';
+   speak.setAttribute('aria-label','Escuchar '+p[1]);
+   speak.addEventListener('click',()=>{
+    stopSpeech();
+    const utterance=new SpeechSynthesisUtterance([p[1],p[2]||'', 'Categoría: '+p[0]].join('. '));
+    utterance.lang='es-AR';utterance.rate=.85;
+    utterance.onend=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent=''};
+    utterance.onerror=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent='La lectura en voz alta no está disponible en este dispositivo.'};
+    speaking=true;$('stopSpeech').hidden=false;
+    $('speakStatus').textContent='Leyendo '+p[1];
+    window.speechSynthesis.speak(utterance);
+   });actions.append(speak);
+  }
+  article.append(tag,h,desc,actions);container.append(article);
+ }
+}
+document.querySelectorAll('[data-venue]').forEach(b=>b.addEventListener('click',()=>chooseVenue(b.dataset.venue)));
+$('category').addEventListener('change',()=>{category=$('category').value;stopSpeech();renderDishes()});
+$('search').addEventListener('input',()=>{stopSpeech();renderDishes()});
+$('stopSpeech').addEventListener('click',stopSpeech);
+for(const btn of document.querySelectorAll('[data-size]')){
+ btn.addEventListener('click',()=>{
+  const sz=Number(btn.dataset.size);
+  if(![20,28,40].includes(sz))return;
+  document.documentElement.style.fontSize=sz+'px';
+  document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ });
+}
+$('contrast').addEventListener('click',()=>{
+ const enabled=document.body.classList.toggle('contraste');
+ $('contrast').setAttribute('aria-pressed',String(enabled));
+ $('contrast').textContent=enabled?'Contraste normal':'Alto contraste';
+});
+window.addEventListener('pagehide',stopSpeech);
+if(catalog)chooseVenue('tasca');else{$('loadError').hidden=false;$('count').textContent='Catálogo no disponible.'}
+})();
+</script>
+</body>
+</html>
