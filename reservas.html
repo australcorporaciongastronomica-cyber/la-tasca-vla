@@ -87,6 +87,40 @@
 <style id="booking-banner-visual-hide">.salon-completo-aviso{display:none!important}.cayelab-reservas-credit{text-align:center;margin:20px 0 0;padding:12px 0 4px;font-size:11px;letter-spacing:.025em;color:inherit;opacity:.8}.cayelab-reservas-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
 <style id="cl-reservation-embedded">html.cl-embedded .layout{padding-top:18px;padding-bottom:24px}html.cl-embedded .back{display:none}html.cl-embedded .top h1{font-size:clamp(36px,6vw,56px)}html.cl-embedded .top{margin-bottom:18px}</style>
 <script>if(window.parent!==window&&new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('cl-embedded');</script>
+
+<style id="easy-reservation-styles">
+/* Aplica únicamente cuando el visitante elige ?modo=facil. */
+.easy-reservation{font-size:22px}
+.easy-reservation .layout{max-width:850px;padding:20px 14px 45px}
+.easy-reservation .back{font-size:.9rem;margin-bottom:16px}
+.easy-reservation .top{margin-bottom:17px}
+.easy-reservation .top h1{font:600 2.2rem/1.15 Montserrat,Arial,sans-serif}
+.easy-reservation .top p{font-size:1rem;line-height:1.65}
+.easy-reservation .shell{grid-template-columns:1fr}
+.easy-reservation .panel{padding:clamp(14px,4vw,25px)}
+.easy-reservation .panel h2{font:750 1.45rem/1.3 Montserrat,Arial,sans-serif}
+.easy-reservation .fine,.easy-reservation .help{font-size:.85rem;line-height:1.6}
+.easy-reservation label,.easy-reservation .agree{font-size:.91rem;line-height:1.45;letter-spacing:normal}
+.easy-reservation input,.easy-reservation select,.easy-reservation textarea{min-height:3rem;padding:13px;font-size:1rem}
+.easy-reservation .quick-choice button{min-height:3rem;font-size:1rem;padding:12px}
+.easy-reservation .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}
+.easy-reservation .quick-times button{min-height:3rem;font-size:1rem}
+.easy-reservation .quick-stepper button{min-width:3rem;min-height:3rem;font-size:1.35rem}
+.easy-reservation .availability-box strong{font-size:1rem}
+.easy-reservation .availability-box p{font-size:.85rem}
+.easy-reservation .arrival-time{min-width:140px;min-height:3rem}
+.easy-reservation .arrival-time strong{font-size:1.05rem}
+.easy-reservation .submit{min-height:3.1rem;font-size:1.02rem}
+.easy-reservation .notice,.easy-reservation .booking-punctuality p{font-size:.86rem}
+.easy-reservation .side p,.easy-reservation .side a{font-size:.9rem}
+.easy-reservation :focus-visible{outline:4px solid #f7d7a0;outline-offset:4px}
+.easy-reservation-prompt{display:none}
+.easy-reservation .easy-reservation-prompt{display:block;padding:16px 18px;background:#26392c;border:2px solid #b6d49c;border-radius:12px;margin:0 0 20px}
+.easy-reservation .easy-reservation-prompt h2{font-size:1.1rem}
+.easy-reservation .easy-reservation-prompt p,.easy-reservation .easy-reservation-prompt a{font-size:.88rem;line-height:1.55}
+@media(max-width:550px){.easy-reservation .grid{grid-template-columns:1fr}.easy-reservation .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-reservation .top h1{font-size:1.7rem}}
+</style>
+<script>if(new URLSearchParams(location.search).get('modo')==='facil')document.documentElement.classList.add('easy-reservation');</script>
 </head>
 <body>
 <main class="layout">
@@ -96,6 +130,7 @@
  <p>Elegí restaurante, fecha y horario. Si hay disponibilidad, tu mesa se confirma al instante. Si está completo, podés anotarte en nuestra lista de espera.</p></div>
  <div class="shell">
   <section class="panel" aria-labelledby="formHeading">
+   <div class="easy-reservation-prompt" aria-label="Guía para reservar"><h2>Reserva fácil, paso a paso</h2><p><strong>1.</strong> Elegí restaurante. <strong>2.</strong> Elegí fecha, horario y personas. <strong>3.</strong> Escribí tu nombre y teléfono. <strong>4.</strong> Confirmá y guardá el comprobante.</p><p><a href="modo-facil.html">← Volver al Modo fácil</a></p></div>
    <h2 id="formHeading">Reservá tu mesa en pocos toques</h2>
    <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
