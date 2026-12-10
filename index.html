@@ -2101,6 +2101,23 @@ body{padding-top:var(--cayelab-credit-height)}
  .cl-dock a:active{opacity:.7}
 }
 </style>
+<style id="cl-integrated-reservations">
+.cl-dock a.cl-dock-book,.cl-dock a.cl-dock-book:hover{background:transparent;color:inherit;box-shadow:none;translate:none}
+.cl-dock a.cl-dock-book svg{color:#e0c28a}
+@media(hover:hover) and (pointer:fine){.cl-dock a.cl-dock-book:hover{background:#365548;color:white;translate:0 -2px}}
+.cl-dock a.cl-dock-book:active{opacity:.7}
+#cl-reservation-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #d7b77b80;border-radius:18px;width:min(94vw,950px);max-width:94vw;height:min(90dvh,850px);max-height:90dvh;background:#142921;color:#f6e8cd;overflow:hidden;box-shadow:0 24px 100px #0008}
+#cl-reservation-dialog[open]{display:flex;flex-direction:column}
+#cl-reservation-dialog::backdrop{background:#071710bd;backdrop-filter:blur(5px)}
+.cl-reservation-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 17px;border-bottom:1px solid #d7b77b55;background:#142921}
+.cl-reservation-bar strong{font:500 23px/1.1 "Cormorant Garamond",Georgia,serif}
+.cl-reservation-close{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #d7b77b66;border-radius:50%;background:transparent;color:#f2dfb9;font-size:25px;cursor:pointer}
+.cl-reservation-close:focus-visible{outline:2px solid #e9cd98;outline-offset:2px}
+#cl-reservation-frame{border:0;width:100%;min-height:0;flex:1;background:#0c0d0c}
+html.cl-reservation-open{overflow:hidden}
+@media(max-width:760px){#cl-reservation-dialog{width:calc(100% - 16px);max-width:calc(100% - 16px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:14px}.cl-reservation-bar{padding:6px 11px}.cl-reservation-bar strong{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){#cl-reservation-dialog[open]{animation:clReservationEnter .28s ease-out}@keyframes clReservationEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
 </head>
 
 
@@ -3200,6 +3217,29 @@ body{padding-top:var(--cayelab-credit-height)}
 const names={es:['Pausar paisaje','Reanudar paisaje'],en:['Pause landscape','Resume landscape'],pt:['Pausar paisagem','Retomar paisagem']};
 function sync(){const l=document.documentElement.lang.toLowerCase(),k=l.startsWith('pt')?'pt':l.startsWith('en')?'en':'es';label.textContent=names[k][paused?1:0];button.setAttribute('aria-pressed',String(paused));path.setAttribute('d',paused?'M8 5v14l11-7z':'M7 5h4v14H7z M14 5h4v14h-4z');section.classList.toggle('cl-patagonia-paused',paused);section.classList.toggle('cl-patagonia-live',!reduced.matches);button.hidden=reduced.matches}
 button.addEventListener('click',()=>{paused=!paused;sync()});new IntersectionObserver(entries=>{entries.forEach(e=>section.classList.toggle('cl-patagonia-inview',e.isIntersecting))},{threshold:.04}).observe(section);new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(reduced.addEventListener)reduced.addEventListener('change',sync);sync()})();
+</script>
+<dialog id="cl-reservation-dialog" aria-labelledby="cl-reservation-title">
+<div class="cl-reservation-bar"><strong id="cl-reservation-title">La Tasca &amp; Santori · Reservas</strong><button type="button" class="cl-reservation-close" aria-label="Cerrar reservas" autofocus>×</button></div>
+<iframe id="cl-reservation-frame" title="Formulario de reservas La Tasca y Santori"></iframe>
+</dialog>
+<script id="cl-integrated-reservations-script">
+(function(){
+ const dialog=document.getElementById('cl-reservation-dialog'),frame=document.getElementById('cl-reservation-frame'),close=dialog.querySelector('button');
+ if(typeof dialog.showModal!=='function')return;
+ let trigger=null;
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const url=new URL(a.href,location.href);
+  if(url.origin!==location.origin||!/^\/reservas(?:\.html)?$/.test(url.pathname))return;
+  e.preventDefault();trigger=a;url.searchParams.set('embedded','1');url.searchParams.set('lang',document.documentElement.lang.startsWith('pt')?'pt':document.documentElement.lang==='en'?'en':'es');
+  if(frame.dataset.url!==url.href){frame.src=url.href;frame.dataset.url=url.href}
+  dialog.showModal();document.documentElement.classList.add('cl-reservation-open');
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{document.documentElement.classList.remove('cl-reservation-open');if(trigger)trigger.focus({preventScroll:true})});
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data==='cl-close-reservations'&&dialog.open)dialog.close()});
+})();
 </script>
 </body>
 
