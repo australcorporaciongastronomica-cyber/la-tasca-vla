@@ -150,6 +150,14 @@ let venue='tasca',category='todos',speaking=false;
 const src={tasca:'MENU%20LA%20TASCA%20%281%29.pdf?v=20261205',santori:'MENU%20SANTORI.pdf?v=20261205'};
 const normalize=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const availableSpeech='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+const currentLang=()=>window.siteI18n?.language?.()||new URLSearchParams(location.search).get('lang')||'es';
+const translateDish=value=>window.siteI18n?.translateText?.(value)||value;
+const easyStrings={
+ es:{count:(n,name)=>n+' platos encontrados en '+name+'.',empty:'No encontramos ese plato. Probá otra categoría o consultanos por WhatsApp.',category:'Categoría',read:'Leyendo',error:'La lectura en voz alta no está disponible en este dispositivo.',listen:'Escuchar',select:'Elegir este plato para mi pedido'},
+ en:{count:(n,name)=>n+' dishes found at '+name+'.',empty:"We couldn't find that dish. Try another category or contact us on WhatsApp.",category:'Category',read:'Reading',error:'Read-aloud is not available on this device.',listen:'Listen to',select:'Choose this dish for my order'},
+ pt:{count:(n,name)=>n+' pratos encontrados em '+name+'.',empty:'Não encontramos esse prato. Tente outra categoria ou fale conosco pelo WhatsApp.',category:'Categoria',read:'Lendo',error:'A leitura em voz alta não está disponível neste dispositivo.',listen:'Ouvir',select:'Escolher este prato para o meu pedido'}
+};
+const easyWord=()=>easyStrings[currentLang()]||easyStrings.es;
 function chooseVenue(name){
  if(!catalog||!catalog[name])return;
  venue=name;category='todos';
@@ -174,10 +182,10 @@ function renderDishes(){
  const matches=catalog[venue].products.filter(p=>
   (category==='todos'||p[0]===category)&&(!term||normalize(p.join(' ')).includes(term))
  );
- $('count').textContent=matches.length+' platos encontrados en '+catalog[venue].name+'.';
+ $('count').textContent=easyWord().count(matches.length,catalog[venue].name);
  if(!matches.length){
   const empty=document.createElement('p');empty.className='notice';
-  empty.textContent='No encontramos ese plato. Probá otra categoría o consultanos por WhatsApp.';
+  empty.textContent=easyWord().empty;
   container.append(empty);return;
  }
  for(const p of matches){
@@ -186,21 +194,21 @@ function renderDishes(){
   const h=document.createElement('h3');h.textContent=p[1];
   const desc=document.createElement('p');desc.textContent=p[2]||'Consultá los detalles con nuestro equipo.';
   const actions=document.createElement('div');actions.className='dish-actions';
-  const link=document.createElement('a');link.className='action';link.textContent='Elegir este plato para mi pedido';
+  const link=document.createElement('a');link.className='action';link.textContent=easyWord().select;
   link.href='pedidos.html?modo=facil&restaurante='+venue+'&plato='+encodeURIComponent(p[1]);
   actions.append(link);
   if(availableSpeech){
    const speak=document.createElement('button');speak.className='listen';
-   speak.type='button';speak.textContent='Escuchar plato';
-   speak.setAttribute('aria-label','Escuchar '+p[1]);
+   speak.type='button';speak.textContent=currentLang()==='es'?'Escuchar plato':currentLang()==='en'?'Listen to dish':'Ouvir prato';
+   speak.setAttribute('aria-label',easyWord().listen+' '+translateDish(p[1]));
    speak.addEventListener('click',()=>{
     stopSpeech();
-    const utterance=new SpeechSynthesisUtterance([p[1],p[2]||'', 'Categoría: '+p[0]].join('. '));
-    utterance.lang='es-AR';utterance.rate=.85;
+    const utterance=new SpeechSynthesisUtterance([translateDish(p[1]),translateDish(p[2]||''),easyWord().category+': '+translateDish(p[0])].join('. '));
+    utterance.lang=currentLang()==='en'?'en-US':currentLang()==='pt'?'pt-BR':'es-AR';utterance.rate=.85;
     utterance.onend=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent=''};
-    utterance.onerror=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent='La lectura en voz alta no está disponible en este dispositivo.'};
+    utterance.onerror=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent=easyWord().error};
     speaking=true;$('stopSpeech').hidden=false;
-    $('speakStatus').textContent='Leyendo '+p[1];
+    $('speakStatus').textContent=easyWord().read+' '+translateDish(p[1]);
     window.speechSynthesis.speak(utterance);
    });actions.append(speak);
   }
@@ -224,6 +232,7 @@ $('contrast').addEventListener('click',()=>{
  $('contrast').setAttribute('aria-pressed',String(enabled));
  $('contrast').textContent=enabled?'Contraste normal':'Alto contraste';
 });
+window.addEventListener('site:languagechange',()=>{stopSpeech();renderDishes()});
 window.addEventListener('pagehide',stopSpeech);
 if(catalog)chooseVenue('tasca');else{$('loadError').hidden=false;$('count').textContent='Catálogo no disponible.'}
 })();
