@@ -70,12 +70,21 @@ h3{font-size:1.17rem;line-height:1.32;margin:0}
 @media(max-width:680px){.cards{grid-template-columns:1fr}.hero{padding-top:26px}.wrap{width:calc(100% - 22px)}.card{padding:16px}.top-inner{flex-direction:column;align-items:flex-start}.controls{padding:12px}h1{font-size:1.95rem}.section{margin-top:29px}}
 @media(max-width:420px){.venue-choices{grid-template-columns:1fr}.dish-actions{flex-direction:column}.dish-actions .action{flex-basis:auto}.controls-group{width:100%}.controls-group button{flex:1 1 auto}.helpers{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.easy-language-host{display:flex;align-items:center;justify-content:center;min-height:42px}
+.easy-language-host .site-language{box-shadow:none;background:#1e3126;border:2px solid #a68550}
+.easy-language-host .site-language button{min-height:43px;min-width:48px;font-size:16px}
+.easy-language-host .site-language button:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+body.contraste .easy-language-host .site-language{background:#111;border-color:#fff}
+body.contraste .easy-language-host .site-language button{color:#fff}
+body.contraste .easy-language-host .site-language button[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:700px){.easy-language-host{width:100%;order:3;justify-content:flex-start}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top"><div class="wrap top-inner">
 <a class="brand" href="index.html">LA TASCA · SANTORI</a>
+<div class="easy-language-host" data-language-host aria-label="Elegir idioma de la página"></div>
 <a class="back" href="index.html">Volver a la página habitual</a>
 </div></header>
 <main class="wrap" id="contenido">
@@ -219,5 +228,6 @@ window.addEventListener('pagehide',stopSpeech);
 if(catalog)chooseVenue('tasca');else{$('loadError').hidden=false;$('count').textContent='Catálogo no disponible.'}
 })();
 </script>
+<script src="i18n.js?v=12" defer></script>
 </body>
 </html>
