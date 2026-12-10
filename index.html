@@ -1553,7 +1553,7 @@
 .winery-marquee::before,.winery-marquee::after{content:"";position:absolute;top:0;bottom:0;width:min(12vw,110px);z-index:2;pointer-events:none}
 .winery-marquee::before{left:0;background:linear-gradient(90deg,#140f11,transparent)}
 .winery-marquee::after{right:0;background:linear-gradient(270deg,#130e10,transparent)}
-.winery-marquee__track{display:flex;align-items:center;width:max-content;animation:winery-marquee 80s linear infinite;will-change:transform}
+.winery-marquee__track{display:flex;align-items:center;width:max-content;animation:winery-marquee 110s linear infinite;will-change:transform}
 .winery-marquee__group{display:flex;flex:none;align-items:center;gap:0}
 .winery-marquee__item{display:inline-flex;align-items:center;gap:30px;padding:0 22px;white-space:nowrap;font:500 clamp(23px,2.25vw,31px)/1.35 'Cormorant Garamond',Georgia,serif;color:#e9d7c1;letter-spacing:.15px}
 .winery-marquee__star{font:400 11px/1 Montserrat,Arial,sans-serif;color:#ad7e4f;flex:none}
@@ -1621,7 +1621,7 @@
 .payment-methods__marquee::before,.payment-methods__marquee::after{content:"";pointer-events:none;position:absolute;z-index:2;top:0;bottom:0;width:min(11vw,125px)}
 .payment-methods__marquee::before{left:0;background:linear-gradient(90deg,#100e0e,transparent)}
 .payment-methods__marquee::after{right:0;background:linear-gradient(270deg,#0d0c0d,transparent)}
-.payment-methods__track{display:flex;align-items:stretch;width:max-content;animation:payment-methods-scroll 45s linear infinite;will-change:transform}
+.payment-methods__track{display:flex;align-items:stretch;width:max-content;animation:payment-methods-scroll 70s linear infinite;will-change:transform}
 .payment-methods__group{display:flex;flex:none;align-items:stretch}
 .payment-methods__item{display:flex;align-items:center;justify-content:center;flex:none;width:178px;height:83px;margin-right:14px;padding:10px;border:1px solid rgba(219,185,132,.23);border-radius:13px;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));box-shadow:inset 0 1px rgba(255,255,255,.045)}
 .pay-brand{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-width:0;color:#f3ebdf;font-family:Montserrat,Arial,sans-serif;font-weight:700}
@@ -1767,10 +1767,10 @@ html:not([lang=en]):not([lang^=pt]) [data-holiday] [data-festive-lang=es],html[l
 .holiday-divider{display:flex;justify-content:center;align-items:center;overflow:hidden;min-height:50px;background:radial-gradient(ellipse at center,#25372a,#111713 70%);border-block:1px solid rgba(201,169,107,.27);padding:5px 16px}
 .holiday-divider{min-height:0;padding:10px 20px;background:radial-gradient(ellipse at 50% 60%,#243c2c 0%,#14241b 46%,#131411 87%);border-block:1px solid #725c3c}
 .holiday-divider .holiday-swag{display:block;width:min(720px,100%);height:auto;aspect-ratio:760/120;overflow:visible;filter:drop-shadow(0 3px 5px #0006)}
-.holiday-divider .holiday-light{animation:tascaHolidayGlow 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.holiday-divider .holiday-bell{animation:tascaHolidaySway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
-@keyframes tascaHolidayGlow{0%,100%{opacity:.65}50%{opacity:1;filter:drop-shadow(0 0 4px #ffdb94)}}
-@keyframes tascaHolidaySway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.holiday-divider .holiday-light{animation:tascaHolidayGlow 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.holiday-divider .holiday-bell{animation:tascaHolidaySway 8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+@keyframes tascaHolidayGlow{0%,100%{opacity:.82}50%{opacity:1;filter:drop-shadow(0 0 1px #ffdb94)}}
+@keyframes tascaHolidaySway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
 @media(max-width:600px){.holiday-divider .holiday-swag{width:min(100%,460px)}.holiday-divider{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){.holiday-divider .holiday-light,.holiday-divider .holiday-bell{animation:none!important}}
 #fiestas-programa{padding:clamp(35px,5vw,68px) 18px}
@@ -1977,24 +1977,24 @@ body{background:var(--bg);color:var(--text)}
 #fiestas-detalle.fi26-program-static{background:#20372d;border-color:#d7b77b55}
 #fi26-top .fi26-top-cta,#festive-2026 .fi26-program-cta,#festive-2026 .fi26-book,.wineries__link{min-height:48px;transition:transform .2s,box-shadow .2s}
 #fi26-top .fi26-top-cta:hover,#festive-2026 .fi26-book:hover,.wineries__link:hover{transform:translateY(-2px);box-shadow:0 7px 22px #0004}
-@keyframes patagonia-entry{from{opacity:.65;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.home-clean-hero .hero-caption,.home-action-grid{animation:patagonia-entry .65s ease-out both}
+@keyframes patagonia-entry{from{opacity:.9;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.home-clean-hero .hero-caption,.home-action-grid{animation:patagonia-entry .4s ease-out both}
 @media(max-width:760px){.home-clean-hero .hero-logos{padding:48px 12px 8px;gap:12px}.home-clean-hero .hero-logo-wrap{width:44%;height:75px}.home-clean-hero .hero-cabin{order:1}.home-clean-hero .hero-caption{order:2;padding:20px 14px}.home-clean-hero .home-clean-access{order:3;padding:12px 0}.home-clean-hero .home-explore{order:4}.home-action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-action-grid>a.home-primary-action{grid-column:1/-1}.home-action-grid>a{min-height:52px;font-size:12px;padding:10px 6px}.home-explore{gap:7px;padding:10px 12px}.home-explore>a{font-size:11px;padding:8px 11px}.home-clean-hero .hero-subtitle{font-size:clamp(29px,7vw,40px)}.home-clean-hero .hero-location{font-size:9px;letter-spacing:1.8px}.home-clean-access .container{width:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.home-clean-hero .hero-caption,.home-action-grid{animation:none}.home-action-grid>a,.home-explore>a{transition:none}}
 </style>
 <style id="cayelab-motion-2026">
 /* CayeLab · Editorial motion system. Progressive enhancement, no dependencies. */
 :root{--cl-ease:cubic-bezier(.22,1,.36,1);--cl-gold:#e0c28a}
-.cl-scroll-progress{position:fixed;inset:0 0 auto;z-index:999;pointer-events:none;height:3px;background:linear-gradient(90deg,#8f7849,#f1d8a3 65%,#fff0cc);transform:scaleX(0);transform-origin:0 50%;opacity:.88;box-shadow:0 0 9px #d7b77b66}
-.cl-motion-ready .cl-reveal{transition:opacity .8s var(--cl-ease),translate .9s var(--cl-ease);transition-delay:var(--cl-delay,0ms)}
-.cl-motion-ready .cl-reveal:not(.cl-visible){opacity:0;translate:0 27px}
-.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible){translate:-23px 12px}
-.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){translate:23px 12px}
+.cl-scroll-progress{position:fixed;inset:0 0 auto;z-index:999;pointer-events:none;height:3px;background:linear-gradient(90deg,#8f7849,#f1d8a3 65%,#fff0cc);transform:scaleX(0);transform-origin:0 50%;opacity:.48;box-shadow:none}
+.cl-motion-ready .cl-reveal{transition:opacity .45s var(--cl-ease),translate .5s var(--cl-ease);transition-delay:var(--cl-delay,0ms)}
+.cl-motion-ready .cl-reveal:not(.cl-visible){opacity:.82;translate:0 8px}
+.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible){translate:-4px 4px}
+.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){translate:4px 4px}
 .cl-motion-ready .cl-reveal.cl-visible,.cl-motion-ready .cl-reveal:focus-within{opacity:1;translate:none}
 .home-clean-hero .hero-logos{position:relative;isolation:isolate}
 .home-clean-hero .hero-logos::after{content:"";position:absolute;inset:auto 12% 0;height:1px;background:linear-gradient(90deg,transparent,#d7b77b99,transparent);pointer-events:none}
-.home-clean-hero .hero-cabin{animation:cl-hero-light 1.1s var(--cl-ease) both}
-@keyframes cl-hero-light{from{opacity:.65;filter:brightness(.88)}to{opacity:1;filter:brightness(1)}}
+.home-clean-hero .hero-cabin{animation:cl-hero-light .45s var(--cl-ease) both}
+@keyframes cl-hero-light{from{opacity:.93;filter:brightness(.98)}to{opacity:1;filter:brightness(1)}}
 .home-action-grid>a,.home-explore>a{position:relative;overflow:hidden}
 .home-action-grid>a.home-primary-action::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,#fff7da66 49%,transparent 67%);transform:translateX(-125%);transition:transform .85s var(--cl-ease)}
 .home-action-grid>a.home-primary-action:hover::after,.home-action-grid>a.home-primary-action:focus-visible::after{transform:translateX(125%)}
@@ -2007,7 +2007,7 @@ body{background:var(--bg);color:var(--text)}
 .cl-carousel-toggle:hover,.cl-carousel-toggle:focus-visible{background:#365548;border-color:#e0c28a;outline:2px solid #e0c28a;outline-offset:2px}
 .cl-carousel-toggle svg{width:14px;height:14px;flex:none}
 .cl-carousel-paused{animation-play-state:paused!important}
-@media(max-width:760px){.cl-motion-ready .cl-reveal:not(.cl-visible){translate:0 18px}.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible),.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){translate:0 18px}}
+@media(max-width:760px){.cl-motion-ready .cl-reveal:not(.cl-visible){translate:0 5px}.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible),.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){translate:0 5px}}
 @media(prefers-reduced-motion:reduce){.cl-scroll-progress{display:none}.cl-motion-ready .cl-reveal,.cl-motion-ready .cl-reveal:not(.cl-visible){opacity:1!important;translate:none!important;transition:none!important}.home-clean-hero .hero-cabin{animation:none}.home-action-grid>a.home-primary-action::after{display:none}.cl-carousel-control{display:none}}
 </style>
 <style id="cayelab-signature-2026">
@@ -2030,7 +2030,7 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
 #fiestas-programa .holiday-show{max-width:850px;padding:22px 18px;background:radial-gradient(ellipse at 50% 0,#36534455,transparent 72%);border-block:1px solid #d7b77b55}
 #fiestas-programa .holiday-timeline li{transition:background .35s,box-shadow .35s,transform .35s}
 @media(hover:hover){#fiestas-programa .holiday-timeline li:hover{transform:translateY(-4px);box-shadow:0 8px 20px #0004;border-color:#e0c28a}.fi26-poster-card:hover .fi26-poster-link img{filter:brightness(1.035)}}
-.cl-deck-depth .summer-deck__photo{transform:scale(1.065) translateY(var(--cl-depth,0px));transform-origin:center;will-change:transform}
+.cl-deck-depth .summer-deck__photo{transform:scale(1.025) translateY(var(--cl-depth,0px));transform-origin:center;will-change:transform}
 #fi26-top .fi26-top-cta{box-shadow:0 3px 20px #d7b77b22}
 .cl-reveal.cl-visible .section-label{color:#e0c28a}
 @media(max-width:760px){.cl-dock{bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);max-width:480px;gap:3px;padding:5px;border-radius:13px}.cl-dock a{flex:1;flex-direction:column;gap:4px;min-width:0;min-height:54px;padding:7px 3px;font-size:9px;letter-spacing:0}.cl-dock a svg{width:20px;height:20px}.cl-dock .cl-dock-top{display:none}.cl-dock a.cl-dock-book{flex:1.17}.cl-dock a.cl-dock-festive{border:none}.cl-dock a.cl-dock-contact{display:none}body.cl-has-dock{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}#fiestas-programa .holiday-show{padding:16px 9px}}
@@ -2052,7 +2052,7 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
 .home-explore>a:active{transform:scale(.98)}
 .home-explore>a:focus-visible{outline:2px solid #f4d9a5;outline-offset:3px}
 .cl-explore-ready>a{transition:opacity .65s var(--cl-ease),translate .7s var(--cl-ease),transform .35s var(--cl-ease),box-shadow .35s,border-color .35s,background .35s,color .35s}
-.cl-explore-ready:not(.cl-explore-in)>a{opacity:0;translate:0 14px}
+.cl-explore-ready:not(.cl-explore-in)>a{opacity:.85;translate:0 5px}
 .cl-explore-ready.cl-explore-in>a{opacity:1;translate:none}
 .cl-explore-ready:not(.cl-explore-in)>a:focus-visible{opacity:1;translate:none}
 .cl-explore-ready.cl-explore-in>a{transition-delay:var(--cl-explore-delay,0ms),var(--cl-explore-delay,0ms),0ms,0ms,0ms,0ms,0ms}
@@ -2070,9 +2070,9 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
 .cl-patagonia-cinema .scenic-content{position:relative;z-index:1;padding:clamp(65px,9vw,130px) 0 68px}
 .cl-patagonia-cinema .scenic-title{font-size:clamp(39px,5.5vw,82px);text-shadow:0 4px 20px #071610cc}
 .cl-patagonia-cinema .section-label{color:#f0d39c}
-.cl-patagonia-cinema.cl-patagonia-live .cl-patagonia-image{animation:cl-patagonia-pan 18s ease-in-out infinite alternate;animation-play-state:paused}
+.cl-patagonia-cinema.cl-patagonia-live .cl-patagonia-image{animation:cl-patagonia-pan 25s ease-in-out infinite alternate;animation-play-state:paused}
 .cl-patagonia-cinema.cl-patagonia-inview:not(.cl-patagonia-paused) .cl-patagonia-image{animation-play-state:running;will-change:transform}
-@keyframes cl-patagonia-pan{0%{transform:scale(1.025) translate3d(0,0,0)}100%{transform:scale(1.115) translate3d(-1.1%,.7%,0)}}
+@keyframes cl-patagonia-pan{0%{transform:scale(1.025) translate3d(0,0,0)}100%{transform:scale(1.075) translate3d(-.6%,.4%,0)}}
 .cl-patagonia-caption{position:absolute;left:16px;bottom:12px;z-index:2;font-size:10px;color:#f1e8d9;opacity:.9}
 .cl-patagonia-toggle[hidden]{display:none!important}
 .cl-patagonia-toggle{position:absolute;right:17px;top:17px;z-index:3;display:flex;align-items:center;gap:7px;padding:10px 13px;min-height:44px;border:1px solid #d7b77b85;border-radius:30px;background:#172b24c9;color:#fff2d8;font:600 11px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(7px)}
@@ -2132,6 +2132,19 @@ body{padding-top:var(--cayelab-credit-height)}
 html.cl-reservation-open{overflow:hidden}
 @media(max-width:760px){#cl-reservation-dialog{width:calc(100% - 16px);max-width:calc(100% - 16px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:14px}.cl-reservation-bar{padding:6px 11px}.cl-reservation-bar strong{font-size:21px}}
 @media(prefers-reduced-motion:no-preference){#cl-reservation-dialog[open]{animation:clReservationEnter .28s ease-out}@keyframes clReservationEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+<style id="cl-motion-refinement">
+/* A calmer editorial finish; retain gentle motion and accessible controls. */
+.home-action-grid>a.home-primary-action::after,.home-explore>a::before{display:none}
+.home-explore>a:hover,.home-explore>a:focus-visible{transform:translateY(-1px)}
+.home-explore>a:hover .cl-explore-icon,.home-explore>a:focus-visible .cl-explore-icon{transform:scale(1.025);filter:none}
+.cl-explore-ready>a{transition-duration:.35s,.4s,.2s,.2s,.2s,.2s,.2s}
+.cl-dock{transform:translateY(7px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px #07181050}
+.cl-dock.cl-dock-visible,.cl-dock:focus-within{transform:none}
+.cl-dock a.cl-dock-festive svg{filter:none}
+@media(hover:hover) and (pointer:fine){#fiestas-programa .holiday-timeline li:hover{transform:translateY(-1px);box-shadow:none}}
+@media(max-width:760px){.cl-motion-ready .cl-reveal:not(.cl-visible),.cl-motion-ready .cl-reveal.cl-from-left:not(.cl-visible),.cl-motion-ready .cl-reveal.cl-from-right:not(.cl-visible){opacity:.93;translate:0 3px}}
+@media(prefers-reduced-motion:reduce){.cl-motion-ready .cl-reveal:not(.cl-visible),.cl-explore-ready:not(.cl-explore-in)>a{opacity:1!important;translate:none!important}.cl-dock{transition:none}}
 </style>
 </head>
 
@@ -3131,7 +3144,7 @@ html.cl-reservation-open{overflow:hidden}
         if(targets.has(el))return;targets.add(el);
         el.classList.add('cl-reveal');
         if(stagger){
-          el.style.setProperty('--cl-delay',String(Math.min(i,3)*75)+'ms');
+          el.style.setProperty('--cl-delay',String(Math.min(i,3)*25)+'ms');
           if(el.matches('.brand-card,.summer-deck__photo-wrap,.summer-deck__inner,.visit-box,.visit-map'))el.classList.add(i%2?'cl-from-right':'cl-from-left');
         }
         const rect=el.getBoundingClientRect();
@@ -3199,7 +3212,7 @@ html.cl-reservation-open{overflow:hidden}
   if(deck){
    const rect=deck.getBoundingClientRect(),active=!reduced.matches&&wide.matches&&rect.bottom>0&&rect.top<innerHeight;
    deck.classList.toggle('cl-deck-depth',active);
-   if(active){const position=(rect.top+rect.height/2-innerHeight/2)/innerHeight;deck.style.setProperty('--cl-depth',Math.max(-12,Math.min(12,position*-20)).toFixed(1)+'px')}
+   if(active){const position=(rect.top+rect.height/2-innerHeight/2)/innerHeight;deck.style.setProperty('--cl-depth',Math.max(-4,Math.min(4,position*-7)).toFixed(1)+'px')}
   }
  }
  function queue(){if(!frame)frame=requestAnimationFrame(update)}
@@ -3221,7 +3234,7 @@ html.cl-reservation-open{overflow:hidden}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if('IntersectionObserver' in window&&!reduced.matches){
   const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){nav.classList.add('cl-explore-in');observer.disconnect()}},{threshold:.08});
-  links.forEach((a,i)=>a.style.setProperty('--cl-explore-delay',String(i*65)+'ms'));
+  links.forEach((a,i)=>a.style.setProperty('--cl-explore-delay',String(i*20)+'ms'));
   nav.classList.add('cl-explore-ready');observer.observe(nav);
   nav.addEventListener('focusin',()=>{nav.classList.add('cl-explore-in');observer.disconnect()},{once:true});
  }
