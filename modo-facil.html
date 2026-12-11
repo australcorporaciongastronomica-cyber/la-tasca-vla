@@ -172,10 +172,11 @@ function chooseVenue(name){
 }
 const synth=availableSpeech?window.speechSynthesis:null;
 let activeUtterance=null,activeButton=null,activeStatus=null,speechTimer=null,speechRun=0;
+let audioCtx=null,audioSource=null,worker=null,workerReady=null,workerSeq=0,workerPending=new Map(),preferBackup=false;
 const speechCopy={
- es:{start:'Preparando audio…',playing:'Escuchando…',stop:'Detener',done:'Lectura finalizada.',fail:'No pudimos reproducir el audio. Revisá el volumen multimedia y activá una voz en español en los ajustes de texto a voz de tu dispositivo. También podés probar Chrome o Safari.',unavailable:'Este navegador no permite leer en voz alta. Probá abrir la página en Chrome o Safari.',ready:'Escuchar plato'},
- en:{start:'Preparing audio…',playing:'Reading aloud…',stop:'Stop',done:'Reading finished.',fail:'Audio could not play. Check media volume and enable a text-to-speech voice, or try Chrome or Safari.',unavailable:'This browser cannot read aloud. Try Chrome or Safari.',ready:'Listen to dish'},
- pt:{start:'Preparando áudio…',playing:'Lendo em voz alta…',stop:'Parar',done:'Leitura concluída.',fail:'Não foi possível reproduzir o áudio. Confira o volume e habilite uma voz de texto para fala, ou tente Chrome ou Safari.',unavailable:'Este navegador não permite leitura em voz alta. Tente Chrome ou Safari.',ready:'Ouvir prato'}
+ es:{start:'Preparando audio…',playing:'Escuchando…',stop:'Detener',done:'Lectura finalizada.',fail:'No pudimos reproducir el audio. Tocá Escuchar plato para reintentar o consultanos por WhatsApp.',unavailable:'Este navegador no permite leer en voz alta. Probá abrir la página en Chrome o Safari.',ready:'Escuchar plato'},
+ en:{start:'Preparing audio…',playing:'Reading aloud…',stop:'Stop',done:'Reading finished.',fail:'Audio could not play. Tap Listen to dish to retry or contact us on WhatsApp.',unavailable:'This browser cannot read aloud. Try Chrome or Safari.',ready:'Listen to dish'},
+ pt:{start:'Preparando áudio…',playing:'Lendo em voz alta…',stop:'Parar',done:'Leitura concluída.',fail:'Não foi possível reproduzir o áudio. Toque em Ouvir prato para tentar novamente ou fale conosco pelo WhatsApp.',unavailable:'Este navegador não permite leitura em voz alta. Tente Chrome ou Safari.',ready:'Ouvir prato'}
 };
 const voiceWords=()=>speechCopy[currentLang()]||speechCopy.es;
 function voicesFor(lang){
@@ -188,11 +189,48 @@ function voicesFor(lang){
  voices.find(v=>normalizeLang(v.lang).split('-')[0]===base)||null;
 }
 if(synth){try{synth.getVoices();synth.addEventListener?.('voiceschanged',()=>synth.getVoices());}catch(_){}}
+
+function disposeWorker(reason){
+ const w=worker;worker=null;workerReady=null;if(w)w.terminate();
+ for(const p of workerPending.values())p.reject(reason||new Error('Motor reiniciado'));
+ workerPending.clear();
+}
+function initWorker(){
+ if(workerReady)return workerReady;
+ workerReady=new Promise((resolve,reject)=>{
+  let w;
+  try{w=new Worker('voz-respaldo-worker.js?v=1')}catch(e){reject(e);return}
+  worker=w;
+  const timer=setTimeout(()=>{reject(new Error('Motor de voz: tiempo agotado'));disposeWorker()},20000);
+  w.onmessage=e=>{
+   if(e.data==='ready'){clearTimeout(timer);resolve(w);return}
+   const m=e.data,p=workerPending.get(m.callback);if(!p)return;
+   if(!m.done&&m.result?.[0] instanceof ArrayBuffer)p.chunks.push(new Float32Array(m.result[0]));
+   if(m.done){workerPending.delete(m.callback);p.resolve(p.chunks.length?p.chunks:m.result?.[0])}
+  };
+  w.onerror=()=>{clearTimeout(timer);reject(new Error('Motor de voz no disponible'));disposeWorker()};
+ });
+ workerReady.catch(()=>{workerReady=null});
+ return workerReady;
+}
+function rpc(w,method,args=[]){
+ return new Promise((resolve,reject)=>{
+  const callback='voice_'+(++workerSeq);
+  workerPending.set(callback,{resolve,reject,chunks:[]});
+  try{w.postMessage({method,args,callback})}catch(e){workerPending.delete(callback);reject(e)}
+ });
+}
+function unlockAudio(){
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return null;
+ try{if(!audioCtx||audioCtx.state==='closed')audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx}catch(_){return null}
+}
 function stopSpeech(message=''){
  speechRun++;
  clearTimeout(speechTimer);speechTimer=null;
  if(activeButton){activeButton.textContent=voiceWords().ready;activeButton.setAttribute('aria-pressed','false')}
  if(activeStatus)activeStatus.textContent=message;
+ if(audioSource){audioSource.onended=null;try{audioSource.stop()}catch(_){}audioSource=null}
  if(synth&&(activeUtterance||synth.speaking||synth.pending)){try{synth.cancel()}catch(_){}}
  activeUtterance=null;activeButton=null;activeStatus=null;
  speaking=false;$('stopSpeech').hidden=true;
@@ -201,30 +239,55 @@ function stopSpeech(message=''){
 function readDish(p,button,status){
  if(activeButton===button){stopSpeech();return}
  stopSpeech();
- const copy=voiceWords();
- if(!synth){status.textContent=copy.unavailable;return}
+ const copy=voiceWords(),ctx=unlockAudio();
  const lang=currentLang()==='en'?'en-US':currentLang()==='pt'?'pt-BR':'es-AR';
  const sentence=[translateDish(p[1]),translateDish(p[2]||''),easyWord().category+': '+translateDish(p[0])].filter(Boolean).join('. ');
  const run=++speechRun;
- activeButton=button;activeStatus=status;
- let started=false;
- function fail(){if(run!==speechRun)return;stopSpeech(copy.fail)}
+ activeButton=button;activeStatus=status;let backupStarted=false;
+ function show(msg){if(run===speechRun){status.textContent=msg;$('speakStatus').textContent=msg}}
+ function fail(){if(run===speechRun)stopSpeech(copy.fail)}
+ function playing(){if(run!==speechRun)return;clearTimeout(speechTimer);show(copy.playing);speechTimer=setTimeout(fail,60000)}
+ async function backup(){
+  if(run!==speechRun||backupStarted)return;backupStarted=true;preferBackup=true;
+  clearTimeout(speechTimer);
+  if(activeUtterance){activeUtterance.onstart=activeUtterance.onend=activeUtterance.onerror=null;activeUtterance=null;try{synth.cancel()}catch(_){}}
+  if(!ctx){fail();return}
+  show(copy.start);speechTimer=setTimeout(fail,35000);
+  try{
+   const w=await initWorker();if(run!==speechRun)return;
+   const voice=lang==='en-US'?'en':lang==='pt-BR'?'pt':'es';
+   await rpc(w,'set_voice',[voice]);if(run!==speechRun)return;
+   await rpc(w,'set_rate',[155]);if(run!==speechRun)return;
+   await rpc(w,'set_pitch',[50]);if(run!==speechRun)return;
+   const rate=await rpc(w,'get_samplerate');
+   const chunks=await rpc(w,'synthesize',[sentence]);if(run!==speechRun)return;
+   if(!Array.isArray(chunks)||!chunks.length)throw Error('Audio vacío');
+   // Este worker entrega cada muestra PCM dos veces (estéreo duplicado).
+   const length=chunks.reduce((sum,c)=>sum+Math.floor(c.length/2),0);
+   if(!length)throw Error('Audio vacío');
+   const buffer=ctx.createBuffer(1,length,Number(rate)||22050),samples=buffer.getChannelData(0);
+   let offset=0;for(const c of chunks){for(let i=0;i+1<c.length;i+=2)samples[offset++]=c[i]}
+   if(ctx.state==='suspended')await ctx.resume();if(run!==speechRun)return;
+   const source=ctx.createBufferSource();audioSource=source;source.buffer=buffer;source.connect(ctx.destination);
+   source.onended=()=>{if(run===speechRun){audioSource=null;stopSpeech(copy.done)}};
+   source.start();playing();
+  }catch(_){fail()}
+ }
+ speaking=true;button.textContent=copy.stop;button.setAttribute('aria-pressed','true');$('stopSpeech').hidden=false;show(copy.start);
+ if(!synth||preferBackup){backup();return}
  try{
   const utterance=new window.SpeechSynthesisUtterance(sentence);
   activeUtterance=utterance;
   const voice=voicesFor(lang);
   if(voice){utterance.voice=voice;utterance.lang=voice.lang}else{utterance.lang=lang}
   utterance.rate=.88;utterance.pitch=1;utterance.volume=1;
-  utterance.onstart=()=>{if(run!==speechRun)return;started=true;clearTimeout(speechTimer);speechTimer=setTimeout(fail,60000);status.textContent=copy.playing;$('speakStatus').textContent=copy.playing+' '+translateDish(p[1])};
-  utterance.onend=()=>{if(run!==speechRun)return;stopSpeech(copy.done)};
-  utterance.onerror=()=>fail();
-  speaking=true;button.textContent=copy.stop;button.setAttribute('aria-pressed','true');$('stopSpeech').hidden=false;
-  status.textContent=copy.start;$('speakStatus').textContent=copy.start;
-  speechTimer=setTimeout(()=>{if(run===speechRun&&!started)fail()},8000);
-  // Keep the utterance alive and start synchronously from the user's tap.
+  utterance.onstart=()=>{if(!backupStarted)playing()};
+  utterance.onend=()=>{if(run===speechRun&&!backupStarted)stopSpeech(copy.done)};
+  utterance.onerror=()=>backup();
+  speechTimer=setTimeout(backup,4500);
   if(synth.paused)synth.resume();
   synth.speak(utterance);
- }catch(_){fail()}
+ }catch(_){backup()}
 }
 function renderDishes(){
  const container=$('dishes');container.replaceChildren();
