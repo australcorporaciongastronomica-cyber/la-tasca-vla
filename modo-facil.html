@@ -172,7 +172,9 @@ function chooseVenue(name){
 }
 const synth=availableSpeech?window.speechSynthesis:null;
 let activeUtterance=null,activeButton=null,activeStatus=null,speechTimer=null,speechRun=0;
-let audioCtx=null,audioSource=null,worker=null,workerReady=null,workerSeq=0,workerPending=new Map(),preferBackup=false;
+let audioCtx=null,audioSource=null,worker=null,workerReady=null,workerSeq=0,workerPending=new Map(),audioRequest=null;
+let naturalManifest=null;
+fetch('audio-menu/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Sin audios');return r.json()}).then(m=>{if(m&&typeof m==='object'&&!Array.isArray(m))naturalManifest=m}).catch(()=>{});
 const speechCopy={
  es:{start:'Preparando audio…',playing:'Escuchando…',stop:'Detener',done:'Lectura finalizada.',fail:'No pudimos reproducir el audio. Tocá Escuchar plato para reintentar o consultanos por WhatsApp.',unavailable:'Este navegador no permite leer en voz alta. Probá abrir la página en Chrome o Safari.',ready:'Escuchar plato'},
  en:{start:'Preparing audio…',playing:'Reading aloud…',stop:'Stop',done:'Reading finished.',fail:'Audio could not play. Tap Listen to dish to retry or contact us on WhatsApp.',unavailable:'This browser cannot read aloud. Try Chrome or Safari.',ready:'Listen to dish'},
@@ -183,10 +185,15 @@ function voicesFor(lang){
  const voices=synth?.getVoices()||[];
  const normalizeLang=x=>String(x||'').toLowerCase().replace(/_/g,'-');
  const exact=normalizeLang(lang),base=exact.split('-')[0];
- return voices.find(v=>normalizeLang(v.lang)===exact&&v.localService)||
- voices.find(v=>normalizeLang(v.lang)===exact)||
- voices.find(v=>normalizeLang(v.lang).split('-')[0]===base&&v.localService)||
- voices.find(v=>normalizeLang(v.lang).split('-')[0]===base)||null;
+ const matching=voices.filter(v=>normalizeLang(v.lang).split('-')[0]===base);
+ const score=v=>{
+  const name=(v.name+' '+v.voiceURI).toLowerCase(),locale=normalizeLang(v.lang);
+  return (locale===exact?40:0)+(base==='es'&&/^es-(419|mx|us|co|cl|pe|uy)$/.test(locale)?22:0)
+   +(/natural|neural|premium|enhanced|mejorad|alta calidad|online|wavenet/.test(name)?100:0)
+   +(/google|siri|microsoft/.test(name)?20:0)+(v.default?3:0)
+   -(/espeak|festival|compact|basic|básic|robot/.test(name)?100:0);
+ };
+ return matching.sort((a,b)=>score(b)-score(a))[0]||null;
 }
 if(synth){try{synth.getVoices();synth.addEventListener?.('voiceschanged',()=>synth.getVoices());}catch(_){}}
 
@@ -230,6 +237,7 @@ function stopSpeech(message=''){
  clearTimeout(speechTimer);speechTimer=null;
  if(activeButton){activeButton.textContent=voiceWords().ready;activeButton.setAttribute('aria-pressed','false')}
  if(activeStatus)activeStatus.textContent=message;
+ if(audioRequest){audioRequest.abort();audioRequest=null}
  if(audioSource){audioSource.onended=null;try{audioSource.stop()}catch(_){}audioSource=null}
  if(synth&&(activeUtterance||synth.speaking||synth.pending)){try{synth.cancel()}catch(_){}}
  activeUtterance=null;activeButton=null;activeStatus=null;
@@ -241,14 +249,14 @@ function readDish(p,button,status){
  stopSpeech();
  const copy=voiceWords(),ctx=unlockAudio();
  const lang=currentLang()==='en'?'en-US':currentLang()==='pt'?'pt-BR':'es-AR';
- const sentence=[translateDish(p[1]),translateDish(p[2]||''),easyWord().category+': '+translateDish(p[0])].filter(Boolean).join('. ');
+ const sentence=[translateDish(p[1]),translateDish(p[2]||''),easyWord().category+': '+translateDish(p[0])].filter(Boolean).map(s=>s.trim().replace(/[.]+$/,'')).join('. ')+'.';
  const run=++speechRun;
- activeButton=button;activeStatus=status;let backupStarted=false;
+ activeButton=button;activeStatus=status;let backupStarted=false,nativeStarted=false,neuralPending=false;
  function show(msg){if(run===speechRun){status.textContent=msg;$('speakStatus').textContent=msg}}
  function fail(){if(run===speechRun)stopSpeech(copy.fail)}
  function playing(){if(run!==speechRun)return;clearTimeout(speechTimer);show(copy.playing);speechTimer=setTimeout(fail,60000)}
  async function backup(){
-  if(run!==speechRun||backupStarted)return;backupStarted=true;preferBackup=true;
+  if(run!==speechRun||backupStarted)return;backupStarted=true;
   clearTimeout(speechTimer);
   if(activeUtterance){activeUtterance.onstart=activeUtterance.onend=activeUtterance.onerror=null;activeUtterance=null;try{synth.cancel()}catch(_){}}
   if(!ctx){fail();return}
@@ -257,7 +265,7 @@ function readDish(p,button,status){
    const w=await initWorker();if(run!==speechRun)return;
    const voice=lang==='en-US'?'en':lang==='pt-BR'?'pt':'es';
    await rpc(w,'set_voice',[voice]);if(run!==speechRun)return;
-   await rpc(w,'set_rate',[155]);if(run!==speechRun)return;
+   await rpc(w,'set_rate',[145]);if(run!==speechRun)return;
    await rpc(w,'set_pitch',[50]);if(run!==speechRun)return;
    const rate=await rpc(w,'get_samplerate');
    const chunks=await rpc(w,'synthesize',[sentence]);if(run!==speechRun)return;
@@ -274,20 +282,48 @@ function readDish(p,button,status){
   }catch(_){fail()}
  }
  speaking=true;button.textContent=copy.stop;button.setAttribute('aria-pressed','true');$('stopSpeech').hidden=false;show(copy.start);
- if(!synth||preferBackup){backup();return}
+ function native(){
+ if(run!==speechRun||nativeStarted)return;
+ nativeStarted=true;clearTimeout(speechTimer);
+ if(!synth){backup();return}
  try{
   const utterance=new window.SpeechSynthesisUtterance(sentence);
   activeUtterance=utterance;
   const voice=voicesFor(lang);
   if(voice){utterance.voice=voice;utterance.lang=voice.lang}else{utterance.lang=lang}
-  utterance.rate=.88;utterance.pitch=1;utterance.volume=1;
+  utterance.rate=.92;utterance.pitch=1;utterance.volume=1;
   utterance.onstart=()=>{if(!backupStarted)playing()};
   utterance.onend=()=>{if(run===speechRun&&!backupStarted)stopSpeech(copy.done)};
   utterance.onerror=()=>backup();
-  speechTimer=setTimeout(backup,4500);
+  speechTimer=setTimeout(backup,6500);
   if(synth.paused)synth.resume();
   synth.speak(utterance);
  }catch(_){backup()}
+ }
+ // Spanish neural recordings are generated from the exact catalog entry.
+ // Other languages, missing files and failed downloads keep the native/PCM fallback.
+ const recording=lang==='es-AR'&&naturalManifest?.[JSON.stringify(p)];
+ if(!ctx||typeof recording!=='string'||!/^([a-f0-9]{32})\.mp3$/.test(recording)){native();return}
+ neuralPending=true;
+ const request=new AbortController();audioRequest=request;
+ function fallbackNatural(){
+  if(run!==speechRun||!neuralPending)return;
+  neuralPending=false;request.abort();if(audioRequest===request)audioRequest=null;native();
+ }
+ speechTimer=setTimeout(fallbackNatural,8000);
+ (async()=>{
+  try{
+   const response=await fetch('audio-menu/'+recording,{signal:request.signal});
+   if(!response.ok)throw Error('Audio no disponible');
+   const buffer=await ctx.decodeAudioData(await response.arrayBuffer());
+   if(run!==speechRun||!neuralPending)return;
+   if(ctx.state==='suspended')await ctx.resume();
+   if(run!==speechRun||!neuralPending)return;
+   const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);
+   source.onended=()=>{if(run===speechRun){audioSource=null;stopSpeech(copy.done)}};
+   source.start();audioSource=source;neuralPending=false;audioRequest=null;playing();
+  }catch(_){fallbackNatural()}
+ })();
 }
 function renderDishes(){
  const container=$('dishes');container.replaceChildren();
