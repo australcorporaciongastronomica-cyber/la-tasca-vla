@@ -1,0 +1,69 @@
+name: Generar voz natural de la carta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - catalogo.js
+      - .github/workflows/voz-carta.yml
+permissions:
+  contents: write
+concurrency:
+  group: voz-carta-main
+  cancel-in-progress: true
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar sintetizador y descargar voz argentina
+        run: |
+          python -m pip install piper-tts==1.3.0
+          python -m piper.download_voices es_AR-daniela-high --data-dir /tmp/voz-carta
+          curl --fail --location --retry 3 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/MODEL_CARD' -o /tmp/voz-carta/MODEL_CARD
+      - name: Generar audios solamente de platos nuevos o modificados
+        run: |
+          node -e "const fs=require('fs'),vm=require('vm');const s={window:{}};vm.runInNewContext(fs.readFileSync('catalogo.js','utf8'),s);console.log(JSON.stringify(s.window.tascaMenuCatalog))" > /tmp/catalogo.json
+          python - <<'PY'
+          import hashlib,json,subprocess,tempfile,wave
+          from pathlib import Path
+          from piper import PiperVoice,SynthesisConfig
+          folder=Path('audio-menu')
+          folder.mkdir(exist_ok=True)
+          voice=PiperVoice.load('/tmp/voz-carta/es_AR-daniela-high.onnx')
+          cfg=SynthesisConfig(length_scale=1.10,volume=1.0)
+          manifest={}
+          for venue,data in json.loads(Path('/tmp/catalogo.json').read_text()).items():
+              for dish in data['products']:
+                  cat,name,desc=dish[:3]
+                  key=json.dumps(dish,ensure_ascii=False,separators=(',',':'))
+                  sentence='. '.join(x.strip().rstrip('.') for x in (name,desc,'Categoría: '+cat) if x and x.strip())+'.'
+                  sentence=sentence.replace('·',', ').replace('120°','120 grados')
+                  digest=hashlib.sha256(('daniela-v1:'+sentence).encode()).hexdigest()[:32]
+                  target=folder/(digest+'.mp3')
+                  if not target.exists():
+                      with tempfile.TemporaryDirectory() as tmp:
+                          wav=Path(tmp)/'voz.wav'
+                          with wave.open(str(wav),'wb') as f:
+                              voice.synthesize_wav(sentence,f,syn_config=cfg)
+                          subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(wav),'-ac','1','-codec:a','libmp3lame','-b:a','64k',str(target)],check=True)
+                  if target.stat().st_size < 1000:
+                      raise RuntimeError('Audio incompleto: '+name)
+                  manifest[key]=target.name
+          (folder/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,sort_keys=True,indent=2)+'\n',encoding='utf-8')
+          (folder/'CREDITOS.txt').write_text('Voz sintética Daniela (es_AR), Piper / rhasspy/piper-voices. Dataset OpenSLR 61: https://www.openslr.org/61/ . Atribución y licencia CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ . Los audios se ofrecen bajo la misma licencia; textos de carta sujetos a sus derechos respectivos. Ficha original:\n'+Path('/tmp/voz-carta/MODEL_CARD').read_text(),encoding='utf-8')
+          print('Audios verificados:',len(manifest))
+          PY
+      - name: Publicar audios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio-menu
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Modo fácil: actualizar audios neuronales de la carta"
+          git pull --rebase origin main
+          git push origin HEAD:main
