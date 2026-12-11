@@ -174,7 +174,7 @@ const synth=availableSpeech?window.speechSynthesis:null;
 let activeUtterance=null,activeButton=null,activeStatus=null,speechTimer=null,speechRun=0;
 let audioCtx=null,audioSource=null,worker=null,workerReady=null,workerSeq=0,workerPending=new Map(),audioRequest=null;
 let naturalManifest=null;
-fetch('audio-menu/manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Sin audios');return r.json()}).then(m=>{if(m&&typeof m==='object'&&!Array.isArray(m))naturalManifest=m}).catch(()=>{});
+fetch('audio-menu/manifest-v2.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Sin audios');return r.json()}).then(m=>{if(m&&typeof m==='object'&&!Array.isArray(m))naturalManifest=m}).catch(()=>{});
 const speechCopy={
  es:{start:'Preparando audio…',playing:'Escuchando…',stop:'Detener',done:'Lectura finalizada.',fail:'No pudimos reproducir el audio. Tocá Escuchar plato para reintentar o consultanos por WhatsApp.',unavailable:'Este navegador no permite leer en voz alta. Probá abrir la página en Chrome o Safari.',ready:'Escuchar plato'},
  en:{start:'Preparing audio…',playing:'Reading aloud…',stop:'Stop',done:'Reading finished.',fail:'Audio could not play. Tap Listen to dish to retry or contact us on WhatsApp.',unavailable:'This browser cannot read aloud. Try Chrome or Safari.',ready:'Listen to dish'},
@@ -300,9 +300,9 @@ function readDish(p,button,status){
   synth.speak(utterance);
  }catch(_){backup()}
  }
- // Spanish neural recordings are generated from the exact catalog entry.
- // Other languages, missing files and failed downloads keep the native/PCM fallback.
- const recording=lang==='es-AR'&&naturalManifest?.[JSON.stringify(p)];
+ // Neural recordings follow the selected language and exact catalog entry.
+ // Missing files and failed downloads retain the native/PCM fallback.
+ const recording=naturalManifest?.[currentLang()]?.[JSON.stringify(p)];
  if(!ctx||typeof recording!=='string'||!/^([a-f0-9]{32})\.mp3$/.test(recording)){native();return}
  neuralPending=true;
  const request=new AbortController();audioRequest=request;
@@ -380,6 +380,6 @@ window.addEventListener('pagehide',()=>stopSpeech());
 if(catalog)chooseVenue('tasca');else{$('loadError').hidden=false;$('count').textContent='Catálogo no disponible.'}
 })();
 </script>
-<script src="i18n.js?v=12" defer></script>
+<script src="i18n.js?v=13" defer></script>
 </body>
 </html>
