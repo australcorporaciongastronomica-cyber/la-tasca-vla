@@ -79,6 +79,7 @@ body.contraste .easy-language-host .site-language button{color:#fff}
 body.contraste .easy-language-host .site-language button[aria-pressed=true]{background:#fff;color:#000}
 @media(max-width:700px){.easy-language-host{width:100%;order:3;justify-content:flex-start}}
 </style>
+<style>.dish-speech-status{font-size:.85rem!important;line-height:1.5;margin:.45rem 0 0!important;color:var(--sub)}.dish-speech-status:empty{display:none}.listen[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:3px}</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -169,10 +170,61 @@ function chooseVenue(name){
  $('search').value='';
  stopSpeech();renderDishes();
 }
-function stopSpeech(){
- if(availableSpeech)window.speechSynthesis.cancel();
+const synth=availableSpeech?window.speechSynthesis:null;
+let activeUtterance=null,activeButton=null,activeStatus=null,speechTimer=null,speechRun=0;
+const speechCopy={
+ es:{start:'Preparando audio…',playing:'Escuchando…',stop:'Detener',done:'Lectura finalizada.',fail:'No pudimos reproducir el audio. Revisá el volumen multimedia y activá una voz en español en los ajustes de texto a voz de tu dispositivo. También podés probar Chrome o Safari.',unavailable:'Este navegador no permite leer en voz alta. Probá abrir la página en Chrome o Safari.',ready:'Escuchar plato'},
+ en:{start:'Preparing audio…',playing:'Reading aloud…',stop:'Stop',done:'Reading finished.',fail:'Audio could not play. Check media volume and enable a text-to-speech voice, or try Chrome or Safari.',unavailable:'This browser cannot read aloud. Try Chrome or Safari.',ready:'Listen to dish'},
+ pt:{start:'Preparando áudio…',playing:'Lendo em voz alta…',stop:'Parar',done:'Leitura concluída.',fail:'Não foi possível reproduzir o áudio. Confira o volume e habilite uma voz de texto para fala, ou tente Chrome ou Safari.',unavailable:'Este navegador não permite leitura em voz alta. Tente Chrome ou Safari.',ready:'Ouvir prato'}
+};
+const voiceWords=()=>speechCopy[currentLang()]||speechCopy.es;
+function voicesFor(lang){
+ const voices=synth?.getVoices()||[];
+ const normalizeLang=x=>String(x||'').toLowerCase().replace(/_/g,'-');
+ const exact=normalizeLang(lang),base=exact.split('-')[0];
+ return voices.find(v=>normalizeLang(v.lang)===exact&&v.localService)||
+ voices.find(v=>normalizeLang(v.lang)===exact)||
+ voices.find(v=>normalizeLang(v.lang).split('-')[0]===base&&v.localService)||
+ voices.find(v=>normalizeLang(v.lang).split('-')[0]===base)||null;
+}
+if(synth){try{synth.getVoices();synth.addEventListener?.('voiceschanged',()=>synth.getVoices());}catch(_){}}
+function stopSpeech(message=''){
+ speechRun++;
+ clearTimeout(speechTimer);speechTimer=null;
+ if(activeButton){activeButton.textContent=voiceWords().ready;activeButton.setAttribute('aria-pressed','false')}
+ if(activeStatus)activeStatus.textContent=message;
+ if(synth&&(activeUtterance||synth.speaking||synth.pending)){try{synth.cancel()}catch(_){}}
+ activeUtterance=null;activeButton=null;activeStatus=null;
  speaking=false;$('stopSpeech').hidden=true;
- $('speakStatus').textContent='';
+ $('speakStatus').textContent=message;
+}
+function readDish(p,button,status){
+ if(activeButton===button){stopSpeech();return}
+ stopSpeech();
+ const copy=voiceWords();
+ if(!synth){status.textContent=copy.unavailable;return}
+ const lang=currentLang()==='en'?'en-US':currentLang()==='pt'?'pt-BR':'es-AR';
+ const sentence=[translateDish(p[1]),translateDish(p[2]||''),easyWord().category+': '+translateDish(p[0])].filter(Boolean).join('. ');
+ const run=++speechRun;
+ activeButton=button;activeStatus=status;
+ let started=false;
+ function fail(){if(run!==speechRun)return;stopSpeech(copy.fail)}
+ try{
+  const utterance=new window.SpeechSynthesisUtterance(sentence);
+  activeUtterance=utterance;
+  const voice=voicesFor(lang);
+  if(voice){utterance.voice=voice;utterance.lang=voice.lang}else{utterance.lang=lang}
+  utterance.rate=.88;utterance.pitch=1;utterance.volume=1;
+  utterance.onstart=()=>{if(run!==speechRun)return;started=true;clearTimeout(speechTimer);speechTimer=setTimeout(fail,60000);status.textContent=copy.playing;$('speakStatus').textContent=copy.playing+' '+translateDish(p[1])};
+  utterance.onend=()=>{if(run!==speechRun)return;stopSpeech(copy.done)};
+  utterance.onerror=()=>fail();
+  speaking=true;button.textContent=copy.stop;button.setAttribute('aria-pressed','true');$('stopSpeech').hidden=false;
+  status.textContent=copy.start;$('speakStatus').textContent=copy.start;
+  speechTimer=setTimeout(()=>{if(run===speechRun&&!started)fail()},8000);
+  // Keep the utterance alive and start synchronously from the user's tap.
+  if(synth.paused)synth.resume();
+  synth.speak(utterance);
+ }catch(_){fail()}
 }
 function renderDishes(){
  const container=$('dishes');container.replaceChildren();
@@ -197,28 +249,20 @@ function renderDishes(){
   const link=document.createElement('a');link.className='action';link.textContent=easyWord().select;
   link.href='pedidos.html?modo=facil&restaurante='+venue+'&plato='+encodeURIComponent(p[1]);
   actions.append(link);
-  if(availableSpeech){
-   const speak=document.createElement('button');speak.className='listen';
-   speak.type='button';speak.textContent=currentLang()==='es'?'Escuchar plato':currentLang()==='en'?'Listen to dish':'Ouvir prato';
-   speak.setAttribute('aria-label',easyWord().listen+' '+translateDish(p[1]));
-   speak.addEventListener('click',()=>{
-    stopSpeech();
-    const utterance=new SpeechSynthesisUtterance([translateDish(p[1]),translateDish(p[2]||''),easyWord().category+': '+translateDish(p[0])].join('. '));
-    utterance.lang=currentLang()==='en'?'en-US':currentLang()==='pt'?'pt-BR':'es-AR';utterance.rate=.85;
-    utterance.onend=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent=''};
-    utterance.onerror=()=>{speaking=false;$('stopSpeech').hidden=true;$('speakStatus').textContent=easyWord().error};
-    speaking=true;$('stopSpeech').hidden=false;
-    $('speakStatus').textContent=easyWord().read+' '+translateDish(p[1]);
-    window.speechSynthesis.speak(utterance);
-   });actions.append(speak);
-  }
-  article.append(tag,h,desc,actions);container.append(article);
+  const speak=document.createElement('button');speak.className='listen';
+  speak.type='button';speak.textContent=voiceWords().ready;
+  speak.setAttribute('aria-label',easyWord().listen+' '+translateDish(p[1]));
+  speak.setAttribute('aria-pressed','false');
+  const speechStatus=document.createElement('p');speechStatus.className='dish-speech-status';speechStatus.setAttribute('role','status');speechStatus.setAttribute('aria-live','polite');
+  speak.addEventListener('click',()=>readDish(p,speak,speechStatus));
+  actions.append(speak);
+  article.append(tag,h,desc,actions,speechStatus);container.append(article);
  }
 }
 document.querySelectorAll('[data-venue]').forEach(b=>b.addEventListener('click',()=>chooseVenue(b.dataset.venue)));
 $('category').addEventListener('change',()=>{category=$('category').value;stopSpeech();renderDishes()});
 $('search').addEventListener('input',()=>{stopSpeech();renderDishes()});
-$('stopSpeech').addEventListener('click',stopSpeech);
+$('stopSpeech').addEventListener('click',()=>stopSpeech());
 for(const btn of document.querySelectorAll('[data-size]')){
  btn.addEventListener('click',()=>{
   const sz=Number(btn.dataset.size);
@@ -233,7 +277,7 @@ $('contrast').addEventListener('click',()=>{
  $('contrast').textContent=enabled?'Contraste normal':'Alto contraste';
 });
 window.addEventListener('site:languagechange',()=>{stopSpeech();renderDishes()});
-window.addEventListener('pagehide',stopSpeech);
+window.addEventListener('pagehide',()=>stopSpeech());
 if(catalog)chooseVenue('tasca');else{$('loadError').hidden=false;$('count').textContent='Catálogo no disponible.'}
 })();
 </script>
