@@ -1,17 +1,1 @@
-Voz sintética Daniela (es_AR), Piper / rhasspy/piper-voices. Dataset OpenSLR 61: https://www.openslr.org/61/ . Atribución y licencia CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ . Los audios se ofrecen bajo la misma licencia; textos de carta sujetos a sus derechos respectivos. Ficha original:
-# Model card for daniela (high)
-
-* Language: es_AR (Spanish, Argentina)
-* Speakers: 1
-* Quality: high
-* Samplerate: 22,050Hz
-
-## Dataset
-
-* URL: https://www.openslr.org/61/
-* License: Attribution-ShareAlike 4.0 International
-
-## Training
-
-Trained by: https://huggingface.co/larcanio/piper-voices
-Finetuned from U.S. English lessac voice (high quality).
+Audios sintéticos generados con Kokoro-82M de hexgrad (Apache 2.0). Voces ef_dora, af_heart y pf_dora. https://huggingface.co/hexgrad/Kokoro-82M . Licencia del modelo: https://www.apache.org/licenses/LICENSE-2.0 . Los textos de la carta conservan sus derechos.
