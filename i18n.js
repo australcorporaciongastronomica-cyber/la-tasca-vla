@@ -1216,6 +1216,131 @@
     DICTIONARY_PT.set(normalize(es),pt);
   }
 
+  // Complete menu narration translations.
+  for(const [es,en,pt] of [
+  [
+    "Entradas",
+    "Starters",
+    "Entradas"
+  ],
+  [
+    "Carnes",
+    "Meat dishes",
+    "Carnes"
+  ],
+  [
+    "Infantil",
+    "Kids' menu",
+    "Menu infantil"
+  ],
+  [
+    "Bravas o alioli, a elección",
+    "Choice of spicy bravas sauce or aioli",
+    "Molho bravas ou aioli, à escolha"
+  ],
+  [
+    "Con vegetales grillados",
+    "With grilled vegetables",
+    "Com legumes grelhados"
+  ],
+  [
+    "Desmenuzado con papines de la chacra y salsa del cordero",
+    "Shredded lamb with farm baby potatoes and lamb sauce",
+    "Cordeiro desfiado com batatinhas da fazenda e molho de cordeiro"
+  ],
+  [
+    "Elegí el sabor",
+    "Choose your flavour",
+    "Escolha o sabor"
+  ],
+  [
+    "Helado de americana, nueces y whisky",
+    "Vanilla cream ice cream, walnuts and whisky",
+    "Sorvete de creme, nozes e uísque"
+  ],
+  [
+    "Chocolate, Baileys, frutos secos y whisky",
+    "Chocolate, Baileys, nuts and whisky",
+    "Chocolate, Baileys, frutas secas e uísque"
+  ],
+  [
+    "Consultar",
+    "Ask our team",
+    "Consulte nossa equipe"
+  ],
+  [
+    "Con helado de americana y frutos rojos",
+    "With vanilla cream ice cream and red berries",
+    "Com sorvete de creme e frutas vermelhas"
+  ],
+  [
+    "Consultar sabor",
+    "Ask about available flavours",
+    "Consulte os sabores disponíveis"
+  ],
+  [
+    "Indicar sabor o marca en observaciones",
+    "Specify flavour or brand in the notes",
+    "Indique o sabor ou a marca nas observações"
+  ],
+  [
+    "Vaso o jarra",
+    "Glass or pitcher",
+    "Copo ou jarra"
+  ],
+  [
+    "Lenguado con salsa nikkei y cilantro",
+    "Flounder with Nikkei sauce and coriander",
+    "Linguado com molho nikkei e coentro"
+  ],
+  [
+    "Salsa nikkei, shiso y ciboulette",
+    "Nikkei sauce, shiso and chives",
+    "Molho nikkei, shiso e cebolinha"
+  ],
+  [
+    "Emulsión de oliva, palta y chalaquita",
+    "Olive emulsion, avocado and chalaquita",
+    "Emulsão de azeite, abacate e chalaquita"
+  ],
+  [
+    "Langostino rebozado, palta, pesca blanca, salsa acevichada y furikake",
+    "Breaded prawn, avocado, white fish, ceviche-style sauce and furikake",
+    "Camarão empanado, abacate, peixe branco, molho acevichado e furikake"
+  ],
+  [
+    "Langostino rebozado, queso Philadelphia, mango, maracuyá y crocante de batata",
+    "Breaded prawn, Philadelphia cream cheese, mango, passion fruit and crispy sweet potato",
+    "Camarão empanado, cream cheese Philadelphia, manga, maracujá e crocante de batata-doce"
+  ],
+  [
+    "Langostino rebozado, Philadelphia, palta y teriyaki",
+    "Breaded prawn, Philadelphia cream cheese, avocado and teriyaki",
+    "Camarão empanado, cream cheese Philadelphia, abacate e teriyaki"
+  ],
+  [
+    "5 piezas. Langostinos rebozados en panko, Philadelphia y palta",
+    "5 pieces. Panko-breaded prawns, Philadelphia cream cheese and avocado",
+    "5 peças. Camarões empanados em panko, cream cheese Philadelphia e abacate"
+  ],
+  [
+    "5 piezas. Salmón con panko, Philadelphia y palta",
+    "5 pieces. Salmon with panko, Philadelphia cream cheese and avocado",
+    "5 peças. Salmão com panko, cream cheese Philadelphia e abacate"
+  ],
+  [
+    "Combinados",
+    "Sushi platters",
+    "Combinados"
+  ],
+  [
+    "Sashimis",
+    "Sashimi",
+    "Sashimis"
+  ]
+]){
+    dictionary.set(normalize(es),en); DICTIONARY_PT.set(normalize(es),pt);
+  }
   // update replaces a translated node. This makes PT → EN → ES switching reliable.
   const spanishByTranslatedText=new Map();
   for(const [es,en] of dictionary){
