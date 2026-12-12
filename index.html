@@ -2246,34 +2246,26 @@ html.cl-reservation-open{overflow:hidden}
 
 
 
-  <!-- Evento del 28/11/2026: se oculta al terminar el día en Argentina -->
+  <!-- Evento del 12/12/2026: se oculta al terminar el día en Argentina -->
   <section id="live-music-nov28" hidden data-no-translate>
     <div class="live-card">
-      <img class="live-photo" src="assets/maru-la-rusa-el-ruso-show.svg" alt="La Rusa &amp; El Ruso" width="400" height="400" decoding="async">
       <div class="live-copy">
-        <div class="live-kicker"><span data-event-lang="es">SÁBADO 28 DE NOVIEMBRE · LA TASCA &amp; SANTORI</span><span data-event-lang="en">SATURDAY, NOVEMBER 28 · LA TASCA &amp; SANTORI</span><span data-event-lang="pt">SÁBADO, 28 DE NOVEMBRO · LA TASCA &amp; SANTORI</span></div>
-        <p class="live-show"><span data-event-lang="es">SHOW EN VIVO · 22:00 HS</span><span data-event-lang="en">LIVE MUSIC · 10:00 PM</span><span data-event-lang="pt">SHOW AO VIVO · 22H</span></p>
-        <h2>La Rusa &amp; El Ruso</h2>
+        <div class="live-kicker"><span data-event-lang="es">HOY · SÁBADO 12 DE DICIEMBRE · LA TASCA &amp; SANTORI</span><span data-event-lang="en">TODAY · SATURDAY, DECEMBER 12 · LA TASCA &amp; SANTORI</span><span data-event-lang="pt">HOJE · SÁBADO, 12 DE DEZEMBRO · LA TASCA &amp; SANTORI</span></div>
+        <h2><span data-event-lang="es">Música en vivo</span><span data-event-lang="en">Live music</span><span data-event-lang="pt">Música ao vivo</span></h2>
+        <p class="live-show"><span data-event-lang="es">HOY A LAS 22:00 HS</span><span data-event-lang="en">TONIGHT AT 10:00 PM</span><span data-event-lang="pt">HOJE ÀS 22H</span></p>
         <p data-event-lang="es">Una noche para disfrutar de nuestra gastronomía y buena música en Puerto Manzano.</p><p data-event-lang="en">Enjoy an evening of great food and live music in Puerto Manzano.</p><p data-event-lang="pt">Uma noite de boa gastronomia e música ao vivo em Puerto Manzano.</p>
-        <p class="live-last"><span data-event-lang="es">¡Últimos lugares!</span><span data-event-lang="en">Last tables available!</span><span data-event-lang="pt">Últimos lugares!</span></p>
       </div>
       <div class="live-actions">
-        <div id="live-music-offer" class="live-offer" hidden>
-          <strong>25% <span>OFF</span></strong>
-          <span class="offer-deadline" data-event-lang="es">Reservá antes de las 19:00 hs</span><span class="offer-deadline" data-event-lang="en">Book before 7:00 PM</span><span class="offer-deadline" data-event-lang="pt">Reserve antes das 19h</span>
-          <span class="offer-payment" data-event-lang="es">Exclusivamente pagando en efectivo</span><span class="offer-payment" data-event-lang="en">Cash payments only</span><span class="offer-payment" data-event-lang="pt">Somente pagamento em dinheiro</span>
-        </div>
-        <a class="live-cta" href="reservas.html?fecha=2026-11-28&amp;turno=cena"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
-        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20reservar%20para%20el%20show%20de%20La%20Rusa%20y%20El%20Ruso%20de%20hoy%20a%20las%2022%20hs." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
+        <a class="live-cta" href="reservas.html?fecha=2026-12-12&amp;turno=cena"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
+        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20consultar%20por%20el%20show%20de%20musica%20en%20vivo%20de%20hoy%20a%20las%2022%20hs." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
       </div>
     </div>
   </section>
   <script>
   (function(){
     var section=document.getElementById("live-music-nov28");
-    var start=Date.parse("2026-11-28T00:00:00-03:00"), end=Date.parse("2026-11-29T00:00:00-03:00");
-    var offer=document.getElementById("live-music-offer"), cutoff=Date.parse("2026-11-28T19:00:00-03:00");
-    function update(){var now=Date.now();section.hidden=now<start||now>=end;offer.hidden=now<start||now>=cutoff;section.querySelector(".live-actions").hidden=now>=Date.parse("2026-11-28T22:00:00-03:00");section.querySelector(".live-last").hidden=now>=Date.parse("2026-11-28T22:00:00-03:00");}
+    var start=Date.parse("2026-12-12T00:00:00-03:00"), end=Date.parse("2026-12-13T00:00:00-03:00");
+    function update(){var now=Date.now();section.hidden=now<start||now>=end;section.querySelector(".live-actions").hidden=now>=Date.parse("2026-12-12T22:00:00-03:00");}
     update(); setInterval(update,1000);
   })();
   </script>
