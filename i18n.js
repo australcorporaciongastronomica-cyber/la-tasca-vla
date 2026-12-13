@@ -1341,6 +1341,11 @@
 ]){
     dictionary.set(normalize(es),en); DICTIONARY_PT.set(normalize(es),pt);
   }
+  // Galería: títulos editoriales sin inventar nombres de platos.
+  for(const [es,en,pt] of [["La pesca, con sello propio","Our signature fish dishes","A pesca com nosso toque"],["Sushi Nikkei, sello Santori","Nikkei sushi, Santori style","Sushi Nikkei, estilo Santori"],["Carnes con el sello de La Tasca","La Tasca's signature meat dishes","Carnes com o estilo La Tasca"],["Palta, frescura y texturas","Avocado, freshness and texture","Abacate, frescor e texturas"],["Pesca blanca, en su punto","White fish, perfectly prepared","Peixe branco no ponto certo"],["Frutos rojos, dulce final","Red berries, a sweet finale","Frutas vermelhas, um final doce"],["Historias alrededor de la mesa","Stories around the table","Histórias ao redor da mesa"],["Noches con música en vivo","Evenings with live music","Noites com música ao vivo"],["Flan mixto, un clásico","Mixed flan, a classic","Pudim misto, um clássico"]]){
+    dictionary.set(normalize(es),en);
+    DICTIONARY_PT.set(normalize(es),pt);
+  }
   // update replaces a translated node. This makes PT → EN → ES switching reliable.
   const spanishByTranslatedText=new Map();
   for(const [es,en] of dictionary){
