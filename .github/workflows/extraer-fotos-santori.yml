@@ -1,0 +1,31 @@
+name: Extraer fotos Santori Salmon Salad
+on:
+  push:
+    paths:
+      - ".github/workflows/extraer-fotos-santori.yml"
+  workflow_dispatch:
+jobs:
+  imagenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar fotografias desde el CDN publico de Instagram
+        env:
+          FOTO_1: "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/950734796_17979866325170669_7228201613320361266_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MTM1MzU0NzY5NzUyMDk1OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=1ViCLpyUEtgQ7kNvwG4-Rwy&_nc_oc=AdpI8fsQvA1_C4qdQhdn7IW5KHyCNpIAMeMTqS_3goLqiSiJx7SoJssIN3H9rxwiWY0&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=EiIvbwFPZNzgvwSzLuzbrA&_nc_ss=7bb8c&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQW_J_2Hh5jpFrzZZy_H8Z0-usoOI_u-olxmTXrB5h1vrQ&oe=6B24AD50"
+          FOTO_2: "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/958220314_17979866322170669_4898646415153162264_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MTM1MzU0OTE5MDU2NjI4MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=KbDeD28pUUUQ7kNvwEjHCDo&_nc_oc=Adp8GOepsS5mivS9JAJzd969UNkghfcpxok_m4JKLeweBNTEJ-DCf8t_Wv2osj6JPAE&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=EiIvbwFPZNzgvwSzLuzbrA&_nc_ss=7bb8c&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQUnZQ_g04db3uxcoqJ8F3BdqraIx1DBuZ0_Cd4oZMfx7A&oe=6B24C796"
+        run: |
+          set -euo pipefail
+          mkdir -p santori
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 90 -A 'Mozilla/5.0' "$FOTO_1" -o santori/santori-salmon-salad-01.jpg
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 90 -A 'Mozilla/5.0' "$FOTO_2" -o santori/santori-salmon-salad-02.jpg
+          for f in santori/*.jpg; do
+            file "$f"
+            test "$(file -b --mime-type "$f")" = "image/jpeg"
+            test "$(stat -c%s "$f")" -gt 12000
+          done
+      - name: Guardar ambas fotos como archivo descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: santori-salmon-salad-2-fotos
+          path: santori/*.jpg
+          retention-days: 7
