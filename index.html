@@ -2246,29 +2246,32 @@ html.cl-reservation-open{overflow:hidden}
 
 
 
-  <!-- Evento del 12/12/2026: se oculta al terminar el día en Argentina -->
-  <section id="live-music-nov28" hidden data-no-translate>
+  <!-- Cena show recurrente durante la temporada; sin fecha de finalización definida -->
+  <section id="live-music-nov28" data-no-translate aria-labelledby="live-season-title">
+    <style>
+      #live-music-nov28{padding:14px 16px;background:transparent}
+      #live-music-nov28 .live-card{padding:clamp(16px,2.4vw,26px);border:1px solid #b99a6059;border-radius:12px;background:linear-gradient(120deg,#203a2d,#15271e);box-shadow:none}
+      #live-music-nov28 h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,4vw,42px);margin:0 0 5px}
+      #live-music-nov28 .live-kicker{font-size:10px;margin:0 0 5px;letter-spacing:1.4px}
+      #live-music-nov28 .live-show{font-size:clamp(14px,1.9vw,19px);margin:0 0 5px}
+      #live-music-nov28 .live-copy>p:last-child{font-size:13px;margin:0}
+      #live-music-nov28 .live-cta{padding:12px 15px}
+      #live-music-nov28 .live-actions{gap:8px}
+      @media(max-width:820px){#live-music-nov28 .live-card{gap:12px}#live-music-nov28 .live-actions{max-width:320px}}
+    </style>
     <div class="live-card">
       <div class="live-copy">
-        <div class="live-kicker"><span data-event-lang="es">HOY · SÁBADO 12 DE DICIEMBRE · LA TASCA &amp; SANTORI</span><span data-event-lang="en">TODAY · SATURDAY, DECEMBER 12 · LA TASCA &amp; SANTORI</span><span data-event-lang="pt">HOJE · SÁBADO, 12 DE DEZEMBRO · LA TASCA &amp; SANTORI</span></div>
-        <h2><span data-event-lang="es">Música en vivo</span><span data-event-lang="en">Live music</span><span data-event-lang="pt">Música ao vivo</span></h2>
-        <p class="live-show"><span data-event-lang="es">HOY A LAS 22:00 HS</span><span data-event-lang="en">TONIGHT AT 10:00 PM</span><span data-event-lang="pt">HOJE ÀS 22H</span></p>
-        <p data-event-lang="es">Una noche para disfrutar de nuestra gastronomía y buena música en Puerto Manzano.</p><p data-event-lang="en">Enjoy an evening of great food and live music in Puerto Manzano.</p><p data-event-lang="pt">Uma noite de boa gastronomia e música ao vivo em Puerto Manzano.</p>
+        <div class="live-kicker"><span data-event-lang="es">LA TASCA &amp; SANTORI · TEMPORADA</span><span data-event-lang="en">LA TASCA &amp; SANTORI · SEASON</span><span data-event-lang="pt">LA TASCA &amp; SANTORI · TEMPORADA</span></div>
+        <h2 id="live-season-title"><span data-event-lang="es">Cena Show</span><span data-event-lang="en">Dinner &amp; Live Music</span><span data-event-lang="pt">Jantar Show</span></h2>
+        <p class="live-show"><span data-event-lang="es">Todos los sábados de temporada · Desde las 22:00 hs</span><span data-event-lang="en">Every Saturday during the season · From 10:00 PM</span><span data-event-lang="pt">Todos os sábados da temporada · A partir das 22h</span></p>
+        <p data-event-lang="es">Disfrutá de nuestra gastronomía y música en vivo en Puerto Manzano.</p><p data-event-lang="en">Enjoy our cuisine and live music in Puerto Manzano.</p><p data-event-lang="pt">Desfrute da nossa gastronomia e música ao vivo em Puerto Manzano.</p>
       </div>
       <div class="live-actions">
-        <a class="live-cta" href="reservas.html?fecha=2026-12-12&amp;turno=cena"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
-        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20consultar%20por%20el%20show%20de%20musica%20en%20vivo%20de%20hoy%20a%20las%2022%20hs." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
+        <a class="live-cta" href="reservas.html?turno=cena"><span data-event-lang="es">RESERVÁ TU MESA ↗</span><span data-event-lang="en">BOOK YOUR TABLE ↗</span><span data-event-lang="pt">RESERVE SUA MESA ↗</span></a>
+        <a class="live-secondary" href="https://wa.me/5492944788994?text=Hola%2C%20quisiera%20consultar%20por%20la%20cena%20show%20del%20s%C3%A1bado." target="_blank" rel="noopener noreferrer"><span data-event-lang="es">Consultar por WhatsApp</span><span data-event-lang="en">Ask on WhatsApp</span><span data-event-lang="pt">Consultar pelo WhatsApp</span></a>
       </div>
     </div>
   </section>
-  <script>
-  (function(){
-    var section=document.getElementById("live-music-nov28");
-    var start=Date.parse("2026-12-12T00:00:00-03:00"), end=Date.parse("2026-12-13T00:00:00-03:00");
-    function update(){var now=Date.now();section.hidden=now<start||now>=end;section.querySelector(".live-actions").hidden=now>=Date.parse("2026-12-12T22:00:00-03:00");}
-    update(); setInterval(update,1000);
-  })();
-  </script>
 
   <!-- ACCESOS FUERA DE LA FOTO: HERO DESPEJADO -->
   <section id="festive-2026" data-holiday hidden data-no-translate aria-labelledby="festive-2026-title"><div class="fi26-poster-wrap"><div class="cl-festive-heading"><div id="cl-holiday-baubles" aria-hidden="true"><svg viewBox="0 0 180 205" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs>
