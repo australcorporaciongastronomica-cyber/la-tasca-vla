@@ -121,6 +121,46 @@
 @media(max-width:550px){.easy-reservation .grid{grid-template-columns:1fr}.easy-reservation .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-reservation .top h1{font-size:1.7rem}}
 </style>
 <script>if(new URLSearchParams(location.search).get('modo')==='facil')document.documentElement.classList.add('easy-reservation');</script>
+<style id="booking-fast-ux-20261214">
+[data-book-fast-lang]{display:none}
+html:not([lang^="en"]):not([lang^="pt"]) [data-book-fast-lang="es"],html[lang^="en"] [data-book-fast-lang="en"],html[lang^="pt"] [data-book-fast-lang="pt"]{display:inline}
+html:not(.easy-reservation) .layout{max-width:760px;padding:18px 14px 100px}
+html:not(.easy-reservation) .shell{grid-template-columns:minmax(0,1fr);gap:14px}
+html:not(.easy-reservation) .top{margin-bottom:12px}
+html:not(.easy-reservation) .top h1{font-size:clamp(31px,5vw,45px);margin:5px 0 8px}
+html:not(.easy-reservation) .top p{font-size:12px;line-height:1.5}
+html:not(.easy-reservation) .back{margin-bottom:12px}
+html:not(.easy-reservation) .panel{padding:clamp(14px,3vw,24px);background:#1a2c23;border-color:#526348}
+html:not(.easy-reservation) .panel h2{font-size:clamp(25px,4vw,34px);margin-bottom:5px}
+html:not(.easy-reservation) .fine{margin:0 0 12px;font-size:12px}
+#requestForm{gap:10px;grid-template-columns:minmax(0,1fr)}
+#requestForm .wide{grid-column:1/-1}
+.book-fast-heading{font-size:14px;font-weight:750;line-height:1.3;color:#f0d8a9;margin:7px 0 0}
+#quickVenueButtons button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 8px;min-width:0}
+#quickVenueButtons strong{font-size:20px;line-height:1.1}
+#quickVenueButtons small{font-size:11px;line-height:1.35;font-weight:500;white-space:normal}
+.book-fast-ready .book-fast-native,.book-fast-ready .book-fast-time-label select,.book-fast-ready #bookingSectorLabel select{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;border:0!important}
+.book-fast-ready .book-fast-native:focus-within,.book-fast-ready .book-fast-time-label select:focus,.book-fast-ready #bookingSectorLabel select:focus{position:static!important;width:100%!important;height:auto!important;min-height:48px!important;padding:8px!important;margin:0!important;overflow:visible!important;clip-path:none;white-space:normal;border:1px solid #b99b66!important}
+.book-fast-ready #bookingSectorLabel:has(#bookingSectorHint:empty) #bookingSectorHint{display:none}
+.book-fast-ready #bookingSectorLabel{gap:0}
+#bookFastSector[hidden],#bookFastContact[hidden]{display:none!important}
+.book-fast-sector{flex-wrap:wrap;gap:7px}
+.book-fast-sector button{flex:1 1 90px;font-size:12px;min-height:45px;padding:8px}
+.book-fast-date{display:flex;flex-direction:row;align-items:center;gap:9px}
+.book-fast-date input{flex:1;min-width:0;max-width:260px;margin-left:auto}
+#requestForm .quick-guests{display:flex;align-items:center;gap:8px}
+#requestForm .quick-guests label{display:flex;flex-direction:row;align-items:center;gap:9px;flex:1;min-width:0}
+#requestForm .quick-guests input{max-width:96px;margin-left:auto}
+#requestForm .quick-dates,#requestForm .quick-shifts{margin:0}
+#requestForm .quick-times{margin:0;gap:7px}
+#requestForm .quick-times button{min-height:49px}
+html:not(.easy-reservation) #requestForm .availability-box{padding:12px 14px}
+html:not(.easy-reservation) #requestForm .booking-punctuality{padding:11px 13px;gap:4px}
+html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;line-height:1.5}
+#requestForm .submit{font-size:16px;min-height:56px}
+#requestForm button:focus-visible{outline:3px solid #fff4d3;outline-offset:2px}
+@media(max-width:480px){#quickVenueButtons strong{font-size:18px}#quickVenueButtons small{font-size:10px}.book-fast-date{font-size:11px}.book-fast-date input{max-width:57%}#requestForm .quick-times{grid-template-columns:repeat(4,minmax(0,1fr))}#requestForm .quick-times button{font-size:14px}.easy-reservation #requestForm .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-reservation .book-fast-heading{font-size:1rem}.easy-reservation #quickVenueButtons strong{font-size:1rem}.easy-reservation #quickVenueButtons small{font-size:.75rem}}
+</style>
 </head>
 <body>
 <main class="layout">
@@ -136,34 +176,23 @@
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
    <div id="todayCloseNotice" class="pause-form-warning" hidden role="status"><strong>Hoy no contamos con más lugares.</strong><p>Las reservas online para esta fecha están cerradas. Podés elegir mañana u otra fecha desde el calendario.</p><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
     <form id="requestForm" class="grid">
-    <div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
-      <button type="button" data-quick-venue="La Tasca">La Tasca</button>
-      <button type="button" data-quick-venue="Santori">Santori</button>
+    <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
+      <button type="button" data-quick-venue="La Tasca" data-no-translate><strong>La Tasca</strong><small><span data-book-fast-lang="es">Cocina de producto · Planta baja</span><span data-book-fast-lang="en">Ingredient-led cuisine · Ground floor</span><span data-book-fast-lang="pt">Cozinha de produto · Térreo</span></small></button>
+      <button type="button" data-quick-venue="Santori" data-no-translate><strong>Santori</strong><small><span data-book-fast-lang="es">Sushi Nikkei · Planta alta</span><span data-book-fast-lang="en">Nikkei sushi · Upstairs</span><span data-book-fast-lang="pt">Sushi Nikkei · Andar superior</span></small></button>
     </div>
-    <label>Restaurante
+    <label class="book-fast-native">Restaurante
      <select name="venue" required><option value="" disabled selected>Elegí La Tasca o Santori</option><option value="La Tasca">La Tasca</option><option value="Santori">Santori</option></select>
     </label>
-    <label id="bookingSectorLabel" data-no-translate><span id="bookingSectorTitle">Sector preferido</span>
+    <label id="bookingSectorLabel" class="wide" data-no-translate><span id="bookingSectorTitle">Sector preferido</span>
       <select name="sector" id="bookingSector" required><option value="">Elegí restaurante primero</option></select>
       <span id="bookingSectorHint" style="font-size:11px;color:#b9ad9b;font-weight:400"></span>
-     </label>
-     <label>Fecha <input type="date" name="service_date" id="date" required></label>
+     </label><div class="quick-choice wide book-fast-sector" id="bookFastSector" role="group" aria-label="Sector" data-no-translate hidden></div>
+     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">2. ¿Cuándo venís?</span><span data-book-fast-lang="en">2. When are you coming?</span><span data-book-fast-lang="pt">2. Quando você vem?</span></div>
     <div class="quick-choice wide quick-dates" id="quickDayButtons" role="group" aria-label="Elegí día">
       <button type="button" data-quick-day="0">Hoy</button>
       <button type="button" data-quick-day="1">Mañana</button>
     </div>
-    <div class="quick-choice wide quick-shifts" id="quickShiftButtons" role="group" aria-label="Elegí turno">
-      <button type="button" data-quick-shift="lunch">Almuerzo</button>
-      <button type="button" data-quick-shift="dinner">Cena</button>
-    </div>
-    <section id="holidayBooking" class="wide" hidden data-no-translate style="border:1px solid #b99a64;border-radius:14px;padding:18px;background:linear-gradient(135deg,#202d23,#38251f);color:#f7e8d1;line-height:1.5"><strong id="holidayBookingTitle" style="font-size:19px"></strong><p id="holidayBookingDetail"></p><p id="holidayBookingSchedule" style="font-size:13px"></p><div id="holidayBookingLinks" style="display:flex;gap:10px;flex-wrap:wrap"></div><p id="holidayBookingFoot" style="font-size:12px"></p></section>
-<label>Horario
-      <select name="service_time" id="time" required><option value="">Elegí el horario</option></select>
-      <span id="serviceHoursHint" data-no-translate style="font-size:11px;color:#b9ad9b;font-weight:400">Almuerzo: 12:00 a 15:15 · Cena: 20:00 a 23:00</span>
-      <span id="timeHelp" aria-live="polite" style="font-size:11px;color:#d9b982;font-weight:400"></span>
-    </label>
-    <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div>
-    <div class="quick-guests">
+    <label class="book-fast-date wide" data-no-translate><span data-book-fast-lang="es">Otra fecha / calendario</span><span data-book-fast-lang="en">Another date / calendar</span><span data-book-fast-lang="pt">Outra data / calendário</span> <input type="date" name="service_date" id="date" required></label><div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">3. ¿Cuántas personas?</span><span data-book-fast-lang="en">3. How many guests?</span><span data-book-fast-lang="pt">3. Quantas pessoas?</span></div><div class="quick-guests wide">
       <label>Personas
        <input type="number" name="guests" id="quickGuestCount" min="1" max="12" value="2" inputmode="numeric" required>
       </label>
@@ -171,7 +200,17 @@
        <button type="button" id="quickMinus" aria-label="Una persona menos">−</button>
        <button type="button" id="quickPlus" aria-label="Una persona más">＋</button>
       </div>
+    </div><div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">4. Elegí el turno</span><span data-book-fast-lang="en">4. Choose a service</span><span data-book-fast-lang="pt">4. Escolha o turno</span></div><div class="quick-choice wide quick-shifts" id="quickShiftButtons" role="group" aria-label="Elegí turno">
+      <button type="button" data-quick-shift="lunch">Almuerzo</button>
+      <button type="button" data-quick-shift="dinner">Cena</button>
     </div>
+    <section id="holidayBooking" class="wide" hidden data-no-translate style="border:1px solid #b99a64;border-radius:14px;padding:18px;background:linear-gradient(135deg,#202d23,#38251f);color:#f7e8d1;line-height:1.5"><strong id="holidayBookingTitle" style="font-size:19px"></strong><p id="holidayBookingDetail"></p><p id="holidayBookingSchedule" style="font-size:13px"></p><div id="holidayBookingLinks" style="display:flex;gap:10px;flex-wrap:wrap"></div><p id="holidayBookingFoot" style="font-size:12px"></p></section>
+<label class="book-fast-time-label wide">Horario
+      <select name="service_time" id="time" required><option value="">Elegí el horario</option></select>
+      <span id="serviceHoursHint" data-no-translate style="font-size:11px;color:#b9ad9b;font-weight:400">Almuerzo: 12:00 a 15:15 · Cena: 20:00 a 23:00</span>
+      <span id="timeHelp" aria-live="polite" style="font-size:11px;color:#d9b982;font-weight:400"></span>
+    </label>
+    <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div>
     <div id="availabilityBox" class="wide availability-box" aria-live="polite">
      <strong>Disponibilidad en tiempo real</strong>
      <p>Elegí restaurante, fecha, horario y personas para consultar lugares disponibles.</p>
@@ -182,7 +221,7 @@
      <p id="autoShiftText"></p>
      <button id="acceptAutoShift" type="button">Aceptar el horario sugerido</button>
     </section>
-    <label class="wide">Nombre y apellido
+    <div id="bookFastContact" class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">5. Tus datos y listo</span><span data-book-fast-lang="en">5. Your details and you're done</span><span data-book-fast-lang="pt">5. Seus dados e pronto</span></div><label class="wide">Nombre y apellido
       <input name="guest_name" type="text" maxlength="100" autocomplete="name" required placeholder="Tu nombre">
     </label>
     <label class="wide">WhatsApp o teléfono con código de país
@@ -837,4 +876,51 @@
 <script src="booking-pause-banner.js?v=2" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=1" defer></script>
+<script id="booking-fast-ux-script">
+(function(){
+ "use strict";
+ const f=document.getElementById("requestForm"),group=document.getElementById("bookFastSector"),contact=document.getElementById("bookFastContact"),holiday=document.getElementById("holidayBooking");
+ if(!f||!group||!contact||!holiday)return;
+ const venue=f.elements.venue,sector=f.elements.sector,time=f.elements.service_time,times=document.getElementById("quickTimeButtons");
+ if(!venue||!sector||!time||!times)return;
+ const labels={es:"Sector preferido",en:"Preferred seating area",pt:"Setor de preferência"};
+ let queued=false;
+ function lang(){const l=document.documentElement.lang||"es";return l.startsWith("pt")?"pt":l.startsWith("en")?"en":"es"}
+ function sync(){
+  queued=false;
+  group.setAttribute("aria-label",labels[lang()]);
+  const opts=Array.from(sector.options).filter(o=>o.value);
+  const signature=JSON.stringify(opts.map(o=>[o.value,o.textContent,o.disabled]));
+  if(group.dataset.signature!==signature){
+   group.dataset.signature=signature;
+   group.replaceChildren(...opts.map(o=>{
+    const b=document.createElement("button");b.type="button";b.dataset.sectorValue=o.value;b.textContent=o.textContent;return b;
+   }));
+  }
+  for(const b of group.querySelectorAll("button")){
+   b.disabled=sector.disabled||!!opts.find(o=>o.value===b.dataset.sectorValue)?.disabled;
+   b.setAttribute("aria-pressed",String(sector.value===b.dataset.sectorValue));
+  }
+  group.hidden=!venue.value||!opts.length;
+  contact.hidden=!holiday.hidden;
+  for(const b of times.querySelectorAll("button"))b.setAttribute("aria-pressed",String(time.value===b.textContent.trim()));
+ }
+ function schedule(){if(!queued){queued=true;queueMicrotask(sync)}}
+ group.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-sector-value]");
+  if(!b||b.disabled||sector.disabled||sector.value===b.dataset.sectorValue)return;
+  sector.value=b.dataset.sectorValue;sector.dispatchEvent(new Event("change",{bubbles:true}));schedule();
+ });
+ f.addEventListener("change",schedule);f.addEventListener("input",schedule);f.addEventListener("reset",schedule);
+ window.addEventListener("site:languagechange",schedule);window.addEventListener("reservations:pausechange",schedule);
+ const observer=new MutationObserver(schedule);
+ observer.observe(sector,{childList:true,subtree:true,attributes:true,characterData:true});
+ observer.observe(times,{childList:true});
+ observer.observe(holiday,{attributes:true,attributeFilter:["hidden"]});
+ observer.observe(document.getElementById("autoShiftNotice"),{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true});
+ observer.observe(document.getElementById("availabilityBox"),{childList:true,subtree:true});
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ document.documentElement.classList.add("book-fast-ready");sync();
+})();
+</script>
 </body></html>
