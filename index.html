@@ -2294,10 +2294,19 @@ html{scroll-padding-top:92px;scroll-padding-bottom:100px}
 .home-hospitality a:focus-visible{outline:3px solid white;outline-offset:3px}
 @media(max-width:760px){.hero.home-clean-hero .home-reputation{margin:12px auto 0;align-items:center;padding:10px 12px;gap:5px}.home-reputation-main>span{max-width:205px}.home-hospitality-grid{grid-template-columns:1fr;gap:8px}.home-hospitality-grid article{padding:14px}.home-hospitality-grid h3{font-size:22px}}
 </style>
+<style id="cl-back-to-top-style">
+#cl-back-to-top[hidden]{display:none!important}
+#cl-back-to-top{position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:920;display:grid;place-items:center;gap:2px;min-width:52px;min-height:52px;padding:6px 9px;border:1px solid #e4cfa2;border-radius:12px;background:#18362a;color:#fff5e1;box-shadow:0 5px 18px #0005;text-decoration:none;font:650 10px/1.1 Montserrat,sans-serif;text-align:center}
+#cl-back-to-top svg{width:21px;height:21px}
+#cl-back-to-top:focus-visible{outline:3px solid white;outline-offset:3px}
+#cl-back-to-top:hover{background:#2e5542}
+body:has(dialog[open]) #cl-back-to-top{display:none!important}
+@media(max-width:760px){#cl-back-to-top{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(94px + env(safe-area-inset-bottom,0px))}}
+</style>
 </head>
 
 
-<body>
+<body id="page-start" tabindex="-1">
 <div id="cayelab-top-credit" data-no-translate aria-label="Créditos de diseño y desarrollo web">
  <a href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Diseño y desarrollo por CayeLab, abre en otra pestaña">
   <span class="cl-credit-label">Diseño y desarrollo web</span><strong class="cl-credit-name">CAYELAB</strong><span class="cl-credit-arrow" aria-hidden="true">↗</span>
@@ -3492,6 +3501,19 @@ button.addEventListener('click',()=>{paused=!paused;sync()});new IntersectionObs
 </script>
 <script>(function(){const t=document.getElementById('cl-holiday-tree');if(!t)return;if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>t.classList.toggle('cl-tree-visible',e.isIntersecting)),{threshold:.1}).observe(t);else t.classList.add('cl-tree-visible')})();</script>
 <script src="modo-facil-flotante.js?v=1" defer></script>
+<a id="cl-back-to-top" href="#page-start" data-no-translate hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5m-7 7 7-7 7 7"/></svg><span data-home-lang="es">Inicio</span><span data-home-lang="en">Top</span><span data-home-lang="pt">Início</span></a>
+<script id="cl-back-to-top-script">
+(function(){
+ const button=document.getElementById('cl-back-to-top'),start=document.getElementById('page-start');
+ if(!button||!start)return;
+ let pending=false;
+ function update(){pending=false;button.hidden=window.scrollY<Math.min(500,Math.max(250,window.innerHeight/2));}
+ function queue(){if(!pending){pending=true;requestAnimationFrame(update)}}
+ window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});window.addEventListener('pageshow',queue);
+ button.addEventListener('click',function(e){if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();start.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+ queue();
+})();
+</script>
 </body>
 
 </html>
