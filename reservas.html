@@ -161,6 +161,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 #requestForm button:focus-visible{outline:3px solid #fff4d3;outline-offset:2px}
 @media(max-width:480px){#quickVenueButtons strong{font-size:18px}#quickVenueButtons small{font-size:10px}.book-fast-date{font-size:11px}.book-fast-date input{max-width:57%}#requestForm .quick-times{grid-template-columns:repeat(4,minmax(0,1fr))}#requestForm .quick-times button{font-size:14px}.easy-reservation #requestForm .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-reservation .book-fast-heading{font-size:1rem}.easy-reservation #quickVenueButtons strong{font-size:1rem}.easy-reservation #quickVenueButtons small{font-size:.75rem}}
 </style>
+<style id="venue-pause-ux">#chooseOtherVenue[hidden]{display:none!important}#chooseOtherVenue{display:block;background:#e4c18a;color:#1b2d23;text-decoration:none;font-weight:700;padding:13px;border-radius:8px;text-align:center}#quickVenueButtons button[data-paused-today=true]::after{content:"Completo hoy";font-size:10px;font-weight:700;color:#f8d19c}html[lang^=en] #quickVenueButtons button[data-paused-today=true]::after{content:"Fully booked today"}html[lang^=pt] #quickVenueButtons button[data-paused-today=true]::after{content:"Completo hoje"}#quickVenueButtons button[data-paused-today=true][aria-pressed=true]::after{color:#583b13}</style>
 </head>
 <body>
 <main class="layout">
@@ -174,7 +175,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
    <h2 id="formHeading">Reservá tu mesa en pocos toques</h2>
    <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
-   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status"><strong>Hoy no contamos con más lugares.</strong><p>Las reservas online para esta fecha están cerradas. Podés elegir mañana u otra fecha desde el calendario.</p><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
+   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
     <form id="requestForm" class="grid">
     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
       <button type="button" data-quick-venue="La Tasca" data-no-translate><strong>La Tasca</strong><small><span data-book-fast-lang="es">Cocina de producto · Planta baja</span><span data-book-fast-lang="en">Ingredient-led cuisine · Ground floor</span><span data-book-fast-lang="pt">Cozinha de produto · Térreo</span></small></button>
@@ -663,7 +664,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
   const guests=Number(f.guests.value),serial=++previewRequest;
   slotUnavailable=true;button.disabled=true;
   if(holidayConsultationOnly()){clearAlternatives();clearAutoShift();renderHoliday();button.hidden=true;return;}
-  if(isPausedToday()){preview("error","RESERVAS DE HOY CERRADAS","Elegí una fecha posterior para consultar disponibilidad.");clearAlternatives();button.disabled=true;return;}
+  if(isPausedToday()){updatePauseUI();clearAlternatives();button.disabled=true;return;}
   if(!venue||!sector||!date||!time||!Number.isInteger(guests)||guests<1||guests>12){idlePreview();clearAlternatives();return}
   preview("loading",L("checking"),L("checkingDetail"));
   try{
@@ -735,7 +736,23 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
  const updatePauseUI=()=>{
   updateSpecialNotice();
   const blocked=isPausedToday(),notice=document.querySelector("#todayCloseNotice");
-  notice.hidden=!blocked||specialCutoff();
+  const ps=pauseState(),closed=ps?.date===today()?[...new Set(ps.pausedVenues||[])]:[],other=closed.length===1?(closed[0]==="Santori"?"La Tasca":"Santori"):"";
+  const words={
+   es:{loading:"Consultando disponibilidad…",one:v=>v+" · Reservas completas por hoy",all:"Reservas completas por hoy",detail:v=>"Podés consultar disponibilidad en "+v+" o elegir otra fecha.",full:"Elegí mañana u otra fecha.",wait:"Estamos verificando el estado de las reservas.",switch:v=>"Consultar disponibilidad en "+v,dates:"Consultar disponibilidad para mañana"},
+   en:{loading:"Checking availability…",one:v=>v+" · Fully booked today",all:"Fully booked today",detail:v=>"Check availability at "+v+" or choose another date.",full:"Choose tomorrow or another date.",wait:"We are checking booking status.",switch:v=>"Check availability at "+v,dates:"Check tomorrow"},
+   pt:{loading:"Consultando disponibilidade…",one:v=>v+" · Reservas completas hoje",all:"Reservas completas hoje",detail:v=>"Consulte a disponibilidade no "+v+" ou escolha outra data.",full:"Escolha amanhã ou outra data.",wait:"Estamos verificando as reservas.",switch:v=>"Consultar disponibilidade no "+v,dates:"Consultar amanhã"}
+  }[getLang()]||{};
+  notice.hidden=!blocked||specialCutoff()||holidayConsultationOnly();
+  const switchLink=document.querySelector("#chooseOtherVenue");
+  document.querySelector("#pauseVenueTitle").textContent=!ps?.loaded?words.loading:other?words.one(closed[0]):words.all;
+  document.querySelector("#pauseVenueDetail").textContent=!ps?.loaded?words.wait:other?words.detail(other):words.full;
+  document.querySelector("#chooseTomorrow").textContent=words.dates;
+  switchLink.hidden=!other||!ps?.loaded;switchLink.dataset.venue=other;switchLink.textContent=other?words.switch(other):"";
+  for(const control of document.querySelectorAll("[data-quick-venue]")){
+   const paused=dateInput.value===today()&&closed.includes(control.dataset.quickVenue);
+   control.dataset.pausedToday=String(paused);
+   control.setAttribute("aria-label",control.dataset.quickVenue+(paused?" · "+words.one(control.dataset.quickVenue).split(" · ")[1]:""));
+  }
   document.querySelector(".panel[aria-labelledby='formHeading']").classList.toggle("request-paused",blocked);
   for(const field of form.querySelectorAll("input,select,textarea")){
    if(field===dateInput||field.name==="website")continue;
@@ -752,11 +769,19 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
   button.hidden=blocked||specialConsultation;
   if(blocked){
    ++previewRequest;
-   preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 22 HS":"HOY SIN LUGAR","Para reservar, elegí otra fecha en el calendario. El sistema no admite confirmaciones de hoy.");
+   preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 22 HS":!ps?.loaded?words.loading:other?words.one(closed[0]):words.all,!ps?.loaded?words.wait:other?words.detail(other):words.full);
    button.textContent=pauseState()?.loaded?"RESERVAS DE HOY CERRADAS":"VERIFICANDO ESTADO DE RESERVAS…";
    clearAlternatives();
   }else if(!sending){button.textContent=L("confirmBtn");}
  };
+ document.querySelector("#chooseOtherVenue").addEventListener("click",event=>{
+  event.preventDefault();
+  const venue=event.currentTarget.dataset.venue;
+  if(!["La Tasca","Santori"].includes(venue)||pauseState()?.pausedVenues?.includes(venue))return;
+  form.elements.venue.value=venue;
+  form.elements.venue.dispatchEvent(new Event("change",{bubbles:true}));
+  document.querySelectorAll("[data-quick-venue]").forEach(b=>{if(b.dataset.quickVenue===venue)b.focus()});
+ });
  document.querySelector("#chooseTomorrow").addEventListener("click",event=>{
   event.preventDefault();
   const d=new Date(today()+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+1);
@@ -873,7 +898,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 })();
 </script>
 <script src="booking-receipt.js?v=2"></script>
-<script src="booking-pause-banner.js?v=2" defer></script>
+<script src="booking-pause-banner.js?v=3" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=1" defer></script>
 <script id="booking-fast-ux-script">
