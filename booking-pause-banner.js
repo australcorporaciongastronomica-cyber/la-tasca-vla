@@ -35,7 +35,7 @@
  document.head.append(style);document.body.prepend(banner);
  let state={date:localDay(),pausedVenues:[],loaded:false};
  const render=()=>{
-  const closed=state.pausedVenues, both=closed.length===2, open=closed[0]==="Santori"?"La Tasca":"Santori";
+  const closed=state.date===localDay()?state.pausedVenues:[], both=closed.length===2, open=closed[0]==="Santori"?"La Tasca":"Santori";
   const raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es";
   const copy={
    es:{all:"Reservas completas por hoy",one:v=>"Reservá hoy en "+v,partial:(v,closed)=>closed+" completó sus reservas online de hoy. "+v+" sigue recibiendo reservas, sujetas a disponibilidad.",full:"Elegí mañana u otra fecha. Gracias por elegirnos.",book:v=>"Reservar en "+v,dates:"Ver próximas fechas",cancel:"Consultar cancelaciones",foot:"Aviso actualizado automáticamente · Solo por hoy"},
@@ -60,25 +60,37 @@
  };
  window.addEventListener("site:languagechange",render);
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ const expirePreviousDay=()=>{
+  const day=localDay();
+  if(state.date===day)return false;
+  state={date:day,pausedVenues:[],loaded:false};
+  window.reservationsPause=state;render();
+  window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}));
+  return true;
+ };
  let busy=false;
  const refresh=async()=>{
+  expirePreviousDay();
   if(busy)return;busy=true;
+  const requestedDay=localDay();
   try{
    const resp=await fetch(endpoint,{method:"POST",headers:{"apikey":key,"authorization":"Bearer "+key,"content-type":"application/json"},body:"{}",cache:"no-store"});
    if(!resp.ok)throw new Error("Error de estado");
    const rows=await resp.json();
    if(!Array.isArray(rows))throw new Error("Estado inválido");
+   if(requestedDay!==localDay()){expirePreviousDay();return;}
    update(rows);
   }catch(e){console.warn("No se pudo consultar el estado anónimo de reservas.");}
-  finally{busy=false}
+  finally{busy=false;if(requestedDay!==localDay())void refresh()}
  };
  window.refreshReservationsPause=refresh;
  refresh();
  setInterval(refresh,10000);
  // El aviso se retira exactamente cuando cambia la fecha argentina, sin depender de una recarga.
  setInterval(()=>{
-  const day=localDay();
-  if(state.date!==day){update([]);refresh();}
+  if(expirePreviousDay())void refresh();
  },1000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+ window.addEventListener("pageshow",refresh);
+ window.addEventListener("focus",refresh);
 })();
