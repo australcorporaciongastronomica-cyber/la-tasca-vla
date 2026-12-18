@@ -2083,18 +2083,15 @@ body:has(dialog[open]) .cl-dock{visibility:hidden;opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.cl-patagonia-cinema .cl-patagonia-image{animation:none!important;transform:none;will-change:auto}.cl-patagonia-toggle{display:none!important}}
 </style>
 <style id="cayelab-top-credit-style">
-:root{--cayelab-credit-height:44px}
-html{scroll-padding-top:calc(var(--cayelab-credit-height) + 12px)}
-body{padding-top:var(--cayelab-credit-height)}
-#cayelab-top-credit{position:fixed;top:0;left:0;right:0;height:var(--cayelab-credit-height);z-index:998;background:#142921;color:#f7e8cf;border-bottom:1px solid #bd9a61;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px #0003;box-sizing:border-box}
-#cayelab-top-credit a{height:100%;max-width:100%;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:10px;color:inherit;text-decoration:none;white-space:nowrap}
-#cayelab-top-credit .cl-credit-label{font-size:11px;letter-spacing:.09em;color:#e3cda7}
-#cayelab-top-credit .cl-credit-name{font-size:21px;letter-spacing:.12em;font-weight:800;line-height:1;color:#ffdfaa}
-#cayelab-top-credit .cl-credit-arrow{font-size:16px;color:#e3cda7}
-#cayelab-top-credit a:hover .cl-credit-name{text-decoration:underline;text-underline-offset:4px}
-#cayelab-top-credit a:focus-visible{outline:2px solid #fff0cc;outline-offset:-4px}
-.cl-scroll-progress{top:var(--cayelab-credit-height)}
-@media(max-width:480px){:root{--cayelab-credit-height:40px}#cayelab-top-credit a{gap:7px;padding:0 8px}#cayelab-top-credit .cl-credit-name{font-size:18px}#cayelab-top-credit .cl-credit-label{font-size:10px;letter-spacing:.01em}}
+:root{--cayelab-credit-height:32px}
+#cayelab-top-credit{position:fixed;inset:0 0 auto;height:var(--cayelab-credit-height);z-index:998;background:#142921;color:#dbcaad;border-bottom:1px solid #d5b98845;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#cayelab-top-credit a{height:100%;max-width:100%;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:7px;color:inherit;text-decoration:none;white-space:nowrap}
+#cayelab-top-credit .cl-credit-label{font:400 10px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.055em;color:#cabb9f}
+#cayelab-top-credit .cl-credit-name{font:650 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.055em;color:#f4dfb5}
+#cayelab-top-credit .cl-credit-arrow{font-size:11px;color:#d5b988}
+#cayelab-top-credit a:hover .cl-credit-name{text-decoration:underline;text-underline-offset:3px}
+#cayelab-top-credit a:focus-visible{outline:2px solid #f5dfb5;outline-offset:-2px}
+@media(max-width:480px){:root{--cayelab-credit-height:30px}#cayelab-top-credit .cl-credit-label{font-size:10px}#cayelab-top-credit .cl-credit-name{font-size:12px}}
 </style>
 <style id="cl-dock-takeaway">
 /* Restore the original editorial navigation rhythm and correct the five-card grid. */
@@ -2352,10 +2349,10 @@ body:has(dialog[open]) #cl-back-to-top{display:none!important}
 </style>
 <style id="premium-editorial-20261217">
 /* Refined editorial design. Scope: public home visual presentation, no booking or order logic. */
-:root{--cayelab-credit-height:0px;--premium-forest:#10251e;--premium-ivory:#f4efe5;--premium-gold:#d5b988;--premium-ink:#24392e}
-body{padding-top:0;background:var(--premium-forest)}
-html{scroll-padding-top:20px}
-.cl-scroll-progress{top:0}
+:root{--premium-forest:#10251e;--premium-ivory:#f4efe5;--premium-gold:#d5b988;--premium-ink:#24392e}
+body{padding-top:var(--cayelab-credit-height);background:var(--premium-forest)}
+html{scroll-padding-top:calc(var(--cayelab-credit-height) + 16px)}
+.cl-scroll-progress{top:var(--cayelab-credit-height)}
 .premium-header{background:#10251e;border-bottom:1px solid #d5b98838;color:#f4efe5}
 .premium-header-inner{max-width:1440px;margin:0 auto;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .premium-header .hero-logos{display:flex;flex-wrap:nowrap;align-items:center;gap:22px;width:auto;max-width:none;margin:0;padding:0;flex:0 0 auto}
@@ -2454,8 +2451,13 @@ html{scroll-padding-top:20px}
 .home-value-photo,.home-hospitality-grid article,.gallery-card,.trip-card{border-radius:2px;box-shadow:none}
 .home-hospitality-grid article{background:transparent;border-top:1px solid #d5b98865}
 .home-value-book,.icon-btn,.contact-choice,.site-footer__credit{border-radius:2px}
-.site-footer__credit{padding:4px 0;margin:0}
-.site-footer__credit-label{font-size:10px!important;text-transform:none!important;letter-spacing:.035em!important;color:#b5ad9d}
+.site-footer__credit{width:min(100%,310px);margin:24px auto 0;padding:17px 24px;border:1px solid #d5b98865;border-radius:3px;background:linear-gradient(125deg,#d5b98812,#d5b98803);box-shadow:none;text-align:center;gap:0}
+.site-footer__credit a.site-footer__credit-label{display:flex;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:500 11px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.09em;text-transform:none;color:#d4bf9a;text-decoration:none}
+.site-footer__credit .cl-footer-name{font:600 clamp(25px,3vw,32px)/1.15 'Cormorant Garamond',Georgia,serif;letter-spacing:.045em;color:#f0dbb5}
+.site-footer__credit .cl-footer-arrow{font:400 13px/1 Montserrat,Arial,sans-serif;vertical-align:middle;color:#d5b988}
+.site-footer__credit a:hover .cl-footer-name,.site-footer__credit a:focus-visible .cl-footer-name{color:#fff3d7;text-decoration:underline;text-underline-offset:5px}
+.site-footer__credit a:focus-visible{outline:2px solid #f5dfb5;outline-offset:5px}
+@media(max-width:480px){.site-footer__credit{width:min(100%,285px);margin:22px auto 0;padding:15px 18px}}
 @media(max-width:1000px){.premium-header-inner{gap:15px}.premium-header .hero-logo-wrap{width:110px;height:47px}.premium-header .hero-logo-wrap+.hero-logo-wrap{width:120px;padding-left:12px}.premium-header .hero-logos{gap:12px}.premium-nav{gap:12px;font-size:10px}.hero.home-clean-hero .hero-subtitle{font-size:clamp(50px,7vw,75px)}.hero.home-clean-hero .home-editorial-media{min-height:510px}.hero.home-clean-hero .home-editorial-media .premium-wine-photo{margin-top:40px}}
 @media(max-width:760px){
 .premium-header-inner{padding:10px 4%;gap:10px;flex-wrap:nowrap}.premium-nav{display:none}.premium-header .hero-logos{flex:1;min-width:0;justify-content:flex-start;gap:10px}.premium-header .hero-logo-wrap{width:min(105px,43%);height:46px;flex:none}.premium-header .hero-logo-wrap+.hero-logo-wrap{width:min(115px,48%);padding-left:10px}.premium-header .home-language-host .site-language button{min-width:31px;min-height:33px;font-size:10px}.premium-header .home-language-host .site-language{padding:2px}
@@ -2593,6 +2595,7 @@ html{scroll-padding-top:20px}
 
 
 <body id="page-start" tabindex="-1">
+<div id="cayelab-top-credit" data-no-translate><a href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer"><span class="cl-credit-label"><span data-home-lang="es">Diseñado por</span><span data-home-lang="en">Designed by</span><span data-home-lang="pt">Design por</span></span><strong class="cl-credit-name">CayeLab</strong><span class="cl-credit-arrow" aria-hidden="true">↗</span></a></div>
 <header class="premium-header"><div class="premium-header-inner"><div class="hero-logos">
 
         <div class="hero-logo-wrap">
@@ -3649,8 +3652,8 @@ html{scroll-padding-top:20px}
   <div class="site-footer__place">La Tasca <span aria-hidden="true">✦</span> Santori <span aria-hidden="true">✦</span> Villa La Angostura</div>
   <div class="site-footer__divider" aria-hidden="true"></div>
   <p class="site-footer__legal">© 2026 La Tasca &amp; Santori · Todos los derechos reservados.</p>
-  <div class="site-footer__credit" aria-label="Crédito de diseño y desarrollo web">
-    <a class="site-footer__credit-label" href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer">Diseñado por CayeLab</a>
+  <div class="site-footer__credit" aria-label="Crédito de diseño y desarrollo web" data-no-translate>
+    <a class="site-footer__credit-label" href="https://cayelab-web.pages.dev/" target="_blank" rel="noopener noreferrer"><span><span data-home-lang="es">Diseñado por</span><span data-home-lang="en">Designed by</span><span data-home-lang="pt">Design por</span></span><strong class="cl-footer-name">CayeLab <span class="cl-footer-arrow" aria-hidden="true">↗</span></strong></a>
   </div>
 </footer>
 
