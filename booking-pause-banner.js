@@ -10,7 +10,7 @@
  const clock=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Argentina/Buenos_Aires",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
  const beforeCutoff=()=>clock.format(new Date())<"22:30";
  const highDemand=()=>localDay()===serviceNoticeDay&&beforeCutoff();
- const orderPage=location.pathname.endsWith("/pedidos.html");
+ const orderPage=/\/pedidos(?:\.html)?\/?$/.test(location.pathname);
  const banner=document.createElement("aside");
  banner.id="salonCompletoAviso";banner.hidden=true;
  banner.setAttribute("role","status");banner.setAttribute("aria-live","polite");
