@@ -52,7 +52,9 @@
   }[lang];
   const demand=highDemand();
   banner.dataset.demand=String(demand);
-  banner.hidden=!beforeCutoff()||(!closed.length&&!demand)||(orderPage&&!demand);
+  // Ocultamiento manual del aviso de salón del 17/12: hay mesas disponibles. El estado de reservas y el aviso exclusivo de pedidos siguen independientes.
+  const salonNoticeDismissed=!orderPage&&localDay()===serviceNoticeDay;
+  banner.hidden=salonNoticeDismissed||!beforeCutoff()||(!closed.length&&!demand)||(orderPage&&!demand);
   banner.dataset.partial=String(closed.length===1||demand);
   if(banner.hidden)return;
   const promo={
