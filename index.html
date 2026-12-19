@@ -2505,10 +2505,11 @@ html{scroll-padding-top:calc(var(--cayelab-credit-height) + 16px)}
 .home-dish-train-top.premium-dish-carousel .home-dish-group[aria-hidden=true]{display:flex!important}
 .home-dish-train-top.premium-dish-carousel .home-dish-item{color:#f6e9d3!important;font:500 clamp(23px,2.15vw,31px)/1.08 'Cormorant Garamond',Georgia,serif;display:inline-flex;gap:24px;white-space:nowrap;align-items:center;padding:0 13px;letter-spacing:.015em}
 .home-dish-train-top.premium-dish-carousel .home-dish-star,.home-dish-train-top.premium-dish-carousel .home-dish-item:last-child .home-dish-star{display:inline;color:#d5b988!important;font-size:11px}
-.home-dish-train-top.premium-dish-carousel .home-dish-window:hover .home-dish-track{animation-play-state:paused!important}
-.home-dish-train-top.premium-dish-carousel .home-dish-window:focus .home-dish-track,.premium-dish-carousel:has(.premium-dish-pause:checked) .home-dish-track{animation:none!important}
-.home-dish-train-top.premium-dish-carousel .home-dish-window:focus,.premium-dish-carousel:has(.premium-dish-pause:checked) .home-dish-window{overflow-x:auto;mask-image:none;scrollbar-width:thin;scrollbar-color:#c7a875 #142c23}
-.home-dish-train-top.premium-dish-carousel .home-dish-window:focus .home-dish-group[aria-hidden=true],.premium-dish-carousel:has(.premium-dish-pause:checked) .home-dish-group[aria-hidden=true]{display:none!important}
+/* El toque o el puntero no detienen el carrusel. Pausa explícita y foco de teclado accesible. */
+.home-dish-train-top.premium-dish-carousel .home-dish-track{animation-play-state:running!important}
+.home-dish-train-top.premium-dish-carousel .home-dish-window:focus-visible .home-dish-track,.premium-dish-carousel:has(.premium-dish-pause:checked) .home-dish-track{animation:none!important}
+.home-dish-train-top.premium-dish-carousel .home-dish-window:focus-visible,.premium-dish-carousel:has(.premium-dish-pause:checked) .home-dish-window{overflow-x:auto;mask-image:none;scrollbar-width:thin;scrollbar-color:#c7a875 #142c23}
+.home-dish-train-top.premium-dish-carousel .home-dish-window:focus-visible .home-dish-group[aria-hidden=true],.premium-dish-carousel:has(.premium-dish-pause:checked) .home-dish-group[aria-hidden=true]{display:none!important}
 .home-dish-train-top.premium-dish-carousel .home-dish-window:focus-visible,.home-dish-train-top.premium-dish-carousel .home-dish-brand-name:focus-visible{outline:2px solid #f2dab1;outline-offset:-2px}
 .hero.home-clean-hero .hero-content{padding-top:clamp(24px,3.5vw,48px)}
 .hero.home-clean-hero .hero-subtitle{font-size:clamp(54px,5.8vw,88px);margin-bottom:17px}
