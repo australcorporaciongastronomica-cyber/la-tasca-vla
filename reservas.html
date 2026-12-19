@@ -173,6 +173,14 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 @media(max-width:450px){#saturday-booking-show{padding:12px;gap:9px}#saturday-booking-show h3{font-size:26px}#saturday-booking-choose{max-width:112px}}
 @media(max-width:330px){#saturday-booking-show{grid-template-columns:1fr}#saturday-booking-choose{max-width:none;justify-self:start}}
 </style>
+<style id="deck-weather-notice-style">
+#deck-weather-notice[hidden]{display:none!important}
+#deck-weather-notice{display:flex;align-items:flex-start;gap:11px;background:linear-gradient(125deg,#373022,#2b3024);border:1px solid #bfa472;border-radius:9px;padding:13px 14px;color:#f4e1ba;margin:0}
+#deck-weather-notice .deck-weather-icon{flex:none;display:grid;place-items:center;width:39px;height:39px;border:1px solid #c6a97280;border-radius:50%;background:#c6a97216;color:#f2d7a2;font-size:23px;line-height:1}
+#deck-weather-notice strong{display:block;color:#f3d9a4;font-size:13px;line-height:1.35;font-weight:700;margin:0 0 4px}
+#deck-weather-notice p{font-size:12px;line-height:1.55;color:#eee4d0;margin:0}
+.easy-reservation #deck-weather-notice strong{font-size:1rem}.easy-reservation #deck-weather-notice p{font-size:.9rem}
+</style>
 </head>
 <body>
 <main class="layout">
@@ -200,6 +208,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
       <select name="sector" id="bookingSector" required><option value="">Elegí restaurante primero</option></select>
       <span id="bookingSectorHint" style="font-size:11px;color:#b9ad9b;font-weight:400"></span>
      </label><div class="quick-choice wide book-fast-sector" id="bookFastSector" role="group" aria-label="Sector" data-no-translate hidden></div>
+    <div id="deck-weather-notice" class="wide" hidden role="status" aria-live="polite" data-no-translate><span class="deck-weather-icon" aria-hidden="true">🌦️</span><div><strong><span data-book-fast-lang="es">Deck sujeto a condiciones climáticas</span><span data-book-fast-lang="en">Outdoor deck subject to weather conditions</span><span data-book-fast-lang="pt">Deck sujeito às condições climáticas</span></strong><p><span data-book-fast-lang="es">Si el clima no permite el servicio al aire libre, una eventual reubicación en el salón dependerá de la disponibilidad.</span><span data-book-fast-lang="en">If weather prevents outdoor service, any move to the indoor dining room is subject to availability.</span><span data-book-fast-lang="pt">Se o clima impedir o serviço ao ar livre, uma eventual transferência para o salão dependerá da disponibilidade.</span></p></div></div>
      <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">2. ¿Cuándo venís?</span><span data-book-fast-lang="en">2. When are you coming?</span><span data-book-fast-lang="pt">2. Quando você vem?</span></div>
     <div class="quick-choice wide quick-dates" id="quickDayButtons" role="group" aria-label="Elegí día">
       <button type="button" data-quick-day="0">Hoy</button>
@@ -372,7 +381,10 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
    select.replaceChildren(...choices.map(([v,label])=>new Option(label,v)));
    if(choices.some(([v])=>v===old))select.value=old;
    document.querySelector("#bookingSectorTitle").textContent=w.title;
-   document.querySelector("#bookingSectorHint").textContent=select.value.startsWith("deck-")?w.hint:"";
+   const deckSelected=venue==="La Tasca"&&select.value.startsWith("deck-");
+   document.querySelector("#bookingSectorHint").textContent=deckSelected?w.hint:"";
+   document.getElementById("deck-weather-notice").hidden=!deckSelected;
+   if(deckSelected)select.setAttribute("aria-describedby","deck-weather-notice");else select.removeAttribute("aria-describedby");
   };
   const messages={
   es:{
@@ -947,7 +959,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
   if(group.dataset.signature!==signature){
    group.dataset.signature=signature;
    group.replaceChildren(...opts.map(o=>{
-    const b=document.createElement("button");b.type="button";b.dataset.sectorValue=o.value;b.textContent=o.textContent;return b;
+    const b=document.createElement("button");b.type="button";b.dataset.sectorValue=o.value;b.textContent=o.textContent;if(o.value.startsWith("deck-"))b.setAttribute("aria-describedby","deck-weather-notice");return b;
    }));
   }
   for(const b of group.querySelectorAll("button")){
