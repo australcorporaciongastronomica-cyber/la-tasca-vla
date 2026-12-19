@@ -165,7 +165,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 <style id="weekly-saturday-booking-style">
 #saturday-booking-show[hidden],#saturday-booking-choose[hidden]{display:none!important}
 #saturday-booking-show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #c6ab75;border-radius:10px;margin:0 0 16px;padding:14px 15px;background:linear-gradient(90deg,#183328 0%,#183328ed 60%,#183328ad),url('assets/galeria/cm-0004.webp') center/cover;color:#fff3da}
-#saturday-booking-show .saturday-booking-kicker{font-size:10px;line-height:1.3;font-weight:700;color:#efd19b;text-transform:uppercase;letter-spacing:.12em;margin:0 0 4px}
+#saturday-booking-show .saturday-booking-kicker{font-size:12px;line-height:1.4;font-weight:700;color:#efd19b;text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
 #saturday-booking-show h3{font:600 clamp(25px,4vw,32px)/1.05 'Cormorant Garamond',Georgia,serif;margin:0;color:#fff3da}
 #saturday-booking-show .saturday-booking-detail{font-size:12px;line-height:1.5;color:#f3e3c7;margin:5px 0 0}
 #saturday-booking-choose{border:1px solid #e8cea0;background:#e8cea0;color:#183025;border-radius:6px;min-height:44px;padding:9px 13px;font-weight:700;font-size:11px;cursor:pointer;text-align:center}
@@ -187,7 +187,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
    <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
    <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
-<section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es">LA TASCA · SÁBADOS</span><span data-book-fast-lang="en">LA TASCA · SATURDAYS</span><span data-book-fast-lang="pt">LA TASCA · SÁBADOS</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical desde las <strong>22:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 PM</strong></span><span data-book-fast-lang="pt">Show musical a partir das <strong>22h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
+<section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es" data-saturday-date="es">SÁBADO · LA TASCA</span><span data-book-fast-lang="en" data-saturday-date="en">SATURDAY · LA TASCA</span><span data-book-fast-lang="pt" data-saturday-date="pt">SÁBADO · LA TASCA</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical desde las <strong>22:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 PM</strong></span><span data-book-fast-lang="pt">Show musical a partir das <strong>22h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
     <form id="requestForm" class="grid">
     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
       <button type="button" data-quick-venue="La Tasca" data-no-translate><strong>La Tasca</strong><small><span data-book-fast-lang="es">Cocina de producto · Planta baja</span><span data-book-fast-lang="en">Ingredient-led cuisine · Ground floor</span><span data-book-fast-lang="pt">Cozinha de produto · Térreo</span></small></button>
@@ -541,11 +541,14 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
   const d=new Date(date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+count);
   return d.toISOString().slice(0,10);
  };
+ const locales={es:"es-AR",en:"en-US",pt:"pt-BR"};function showDateLabel(date,lang,isToday){const fmt=new Intl.DateTimeFormat(locales[lang],{timeZone:"America/Argentina/Buenos_Aires",weekday:"long",day:"numeric",month:"long"});const label=fmt.format(date).replace(/^sábado,\s*/i,"sábado ");const prefix=isToday?(lang==="es"?"¡Hoy, ":lang==="en"?"Today, ":"Hoje, "):"";return prefix+label+(isToday?"!":"")+" · La Tasca";}
  function renderSaturdayShow(){
   const chosenDate=dateInput.value,venue=form.elements.venue.value;
   const saturday=/^\d{4}-\d{2}-\d{2}$/.test(chosenDate)&&new Date(chosenDate+"T12:00:00Z").getUTCDay()===6;
   const active=saturday&&venue!=="Santori";
-  document.getElementById("saturday-booking-show").hidden=!active;
+  const card=document.getElementById("saturday-booking-show");
+  card.hidden=!active;
+  if(active){const date=new Date(chosenDate+"T12:00:00Z");for(const el of card.querySelectorAll("[data-saturday-date]")){const label=showDateLabel(date,el.dataset.saturdayDate,chosenDate===today());if(el.textContent!==label)el.textContent=label;}}
   document.getElementById("saturday-booking-choose").hidden=!active||(venue==="La Tasca"&&quickShift==="dinner");
  }
  document.getElementById("saturday-booking-choose").addEventListener("click",()=>{
