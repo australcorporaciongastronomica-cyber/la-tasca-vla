@@ -162,6 +162,15 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 @media(max-width:480px){#quickVenueButtons strong{font-size:18px}#quickVenueButtons small{font-size:10px}.book-fast-date{font-size:11px}.book-fast-date input{max-width:57%}#requestForm .quick-times{grid-template-columns:repeat(4,minmax(0,1fr))}#requestForm .quick-times button{font-size:14px}.easy-reservation #requestForm .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-reservation .book-fast-heading{font-size:1rem}.easy-reservation #quickVenueButtons strong{font-size:1rem}.easy-reservation #quickVenueButtons small{font-size:.75rem}}
 </style>
 <style id="venue-pause-ux">#chooseOtherVenue[hidden]{display:none!important}#chooseOtherVenue{display:block;background:#e4c18a;color:#1b2d23;text-decoration:none;font-weight:700;padding:13px;border-radius:8px;text-align:center}#quickVenueButtons button[data-paused-today=true]::after{content:"Completo hoy";font-size:10px;font-weight:700;color:#f8d19c}html[lang^=en] #quickVenueButtons button[data-paused-today=true]::after{content:"Fully booked today"}html[lang^=pt] #quickVenueButtons button[data-paused-today=true]::after{content:"Completo hoje"}#quickVenueButtons button[data-paused-today=true][aria-pressed=true]::after{color:#583b13}</style>
+<style id="kitchen-hours-style">
+#kitchen-hours-notice[hidden]{display:none!important}
+#kitchen-hours-notice{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #8f835f;border-radius:9px;background:#22372b;color:#f1e7d5}
+#kitchen-hours-notice svg{width:22px;height:22px;flex:none;color:#e8c990;margin-top:1px}
+#kitchen-hours-notice strong{display:block;color:#f0d7a7;font-size:13px;line-height:1.4}
+#kitchen-hours-notice p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#e7ddc9}
+#kitchen-hours-notice[data-late="true"]{border-color:#d9b982;border-left:4px solid #d9b982;background:#302c21}
+.easy-reservation #kitchen-hours-notice strong,.easy-reservation #kitchen-hours-notice p{font-size:.9rem}
+</style>
 <style id="weekly-saturday-booking-style">
 #saturday-booking-show[hidden],#saturday-booking-choose[hidden]{display:none!important}
 #saturday-booking-show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid #c6ab75;border-radius:10px;margin:0 0 16px;padding:14px 15px;background:linear-gradient(90deg,#183328 0%,#183328ed 60%,#183328ad),url('assets/galeria/cm-0004.webp') center/cover;color:#fff3da}
@@ -234,6 +243,10 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
       <span id="timeHelp" aria-live="polite" style="font-size:11px;color:#d9b982;font-weight:400"></span>
     </label>
     <div class="quick-times wide" id="quickTimeButtons" role="group" aria-label="Horarios del turno"></div>
+    <aside id="kitchen-hours-notice" class="wide" role="status" aria-live="polite" aria-atomic="true" data-no-translate>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><strong id="kitchenHoursTitle">Horario de cocina · Almuerzo hasta las 15:30 hs</strong><p id="kitchenHoursDetail">Para disfrutar tu experiencia, te pedimos realizar tu pedido antes del cierre de cocina.</p></div>
+    </aside>
     <div id="availabilityBox" class="wide availability-box" aria-live="polite">
      <strong>Disponibilidad en tiempo real</strong>
      <p>Elegí restaurante, fecha, horario y personas para consultar lugares disponibles.</p>
@@ -570,7 +583,25 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
   if(quickShift!=="dinner")document.querySelector('[data-quick-shift="dinner"]').click();
   document.getElementById("quickShiftButtons").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"center"});
  });
+ const kitchenHoursCopy={
+  es:{title:(d,t)=>"Horario de cocina · "+(d?"Cena":"Almuerzo")+" hasta las "+t+" hs",detail:"Para disfrutar tu experiencia, te pedimos realizar tu pedido antes del cierre de cocina.",lateTitle:t=>"Tu reserva es a las "+t+" hs",late:t=>"Te esperamos a horario para poder atenderte como merecés. La cocina recibe pedidos hasta las "+t+" hs. La tolerancia de llegada no modifica el horario de cocina."},
+  en:{title:(d,t)=>"Kitchen hours · "+(d?"Dinner":"Lunch")+" until "+t,detail:"To enjoy your experience, please place your order before the kitchen closes.",lateTitle:t=>"Your reservation is at "+t,late:t=>"We look forward to welcoming you on time. The kitchen accepts orders until "+t+". The arrival grace period does not extend kitchen hours."},
+  pt:{title:(d,t)=>"Horário da cozinha · "+(d?"Jantar":"Almoço")+" até "+t,detail:"Para aproveitar sua experiência, pedimos que faça seu pedido antes do fechamento da cozinha.",lateTitle:t=>"Sua reserva é às "+t,late:t=>"Esperamos você no horário reservado para atendê-lo da melhor forma. A cozinha recebe pedidos até "+t+". A tolerância de chegada não altera o horário da cozinha."}
+ };
+ function renderKitchenHours(){
+  const notice=document.getElementById("kitchen-hours-notice"),time=timeInput.value;
+  const dinner=time?time>="17:00":quickShift==="dinner",close=dinner?"23:30":"15:30";
+  const late=Boolean(time&&(dinner?time>="23:00":time>="15:00"));
+  const copy=kitchenHoursCopy[getLang()]||kitchenHoursCopy.es;
+  notice.hidden=holidayConsultationOnly();
+  notice.dataset.late=String(late);
+  const heading=late?copy.lateTitle(time):copy.title(dinner,close);
+  const detail=late?copy.late(close):copy.detail;
+  if(document.getElementById("kitchenHoursTitle").textContent!==heading)document.getElementById("kitchenHoursTitle").textContent=heading;
+  if(document.getElementById("kitchenHoursDetail").textContent!==detail)document.getElementById("kitchenHoursDetail").textContent=detail;
+ }
  function renderQuickControls(){
+   renderKitchenHours();
    syncBookingSector();
    renderSaturdayShow();
   const lang=getLang(),word=quickLabels[lang]||quickLabels.es;
@@ -704,6 +735,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
  const checkAvailability=async()=>{
   const f=form.elements,venue=f.venue.value,date=f.service_date.value,time=f.service_time.value,sector=f.sector.value;
   const guests=Number(f.guests.value),serial=++previewRequest;
+  renderKitchenHours();
   slotUnavailable=true;button.disabled=true;
   if(holidayConsultationOnly()){clearAlternatives();clearAutoShift();renderHoliday();button.hidden=true;return;}
   if(isPausedToday()){updatePauseUI();clearAlternatives();button.disabled=true;return;}
@@ -808,6 +840,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
   }
   button.disabled=sending||blocked||specialConsultation||slotUnavailable||Boolean(autoShift&&!autoShift.accepted);
   renderHoliday();
+  renderKitchenHours();
   button.hidden=blocked||specialConsultation;
   if(blocked){
    ++previewRequest;
@@ -941,7 +974,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
  });
 })();
 </script>
-<script src="booking-receipt.js?v=2"></script>
+<script src="booking-receipt.js?v=3"></script>
 <script src="booking-pause-banner.js?v=8" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=1" defer></script>

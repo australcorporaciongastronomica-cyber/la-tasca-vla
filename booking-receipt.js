@@ -64,11 +64,19 @@
   return new Intl.DateTimeFormat({es:"es-AR",en:"en-US",pt:"pt-BR"}[language()],
    {timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(Date.UTC(y,m-1,d,12)));
  };
+ const kitchenNote=r=>{
+  const time=r.service_time||"",dinner=time>="17:00",close=dinner?"23:30":"15:30",late=Boolean(time&&(dinner?time>="23:00":time>="15:00"));
+  return {
+   es:"Horario de cocina: hasta las "+close+" hs. "+(late?"Te pedimos llegar puntualmente y realizar tu pedido antes del cierre. La tolerancia de llegada no modifica el horario de cocina.":"Realizá tu pedido antes del cierre de cocina."),
+   en:"Kitchen closes at "+close+". "+(late?"Please arrive on time and place your order before closing. The arrival grace period does not extend kitchen hours.":"Please place your order before the kitchen closes."),
+   pt:"A cozinha fecha às "+close+". "+(late?"Pedimos que chegue pontualmente e faça seu pedido antes do fechamento. A tolerância de chegada não altera o horário da cozinha.":"Faça seu pedido antes do fechamento da cozinha.")
+  }[language()];
+ };
  const message=()=>{
   if(!saved)return "";
   const w=word(),r=saved;
   return [w.subject,"",w.name+": "+r.guest_name,w.venue+": "+r.venue,w.date+": "+dateText(r.service_date),
-   w.time+": "+r.service_time+" hs",w.guests+": "+r.guests,w.phone+": "+r.phone,"",w.location].join("\n");
+   w.time+": "+r.service_time+" hs",w.guests+": "+r.guests,w.phone+": "+r.phone,"",w.location,kitchenNote(r)].join("\n");
  };
  const render=()=>{
   if(!saved)return;
@@ -79,6 +87,7 @@
     ["receiptCopy","copy"],["receiptPrint","print"],["receiptFoot","foot"],["receiptNew","newBooking"]])el(id).textContent=w[k];
   for(const [id,v] of [["receiptName",r.guest_name],["receiptVenue",r.venue],["receiptDate",dateText(r.service_date)],
     ["receiptTime",r.service_time+" hs"],["receiptGuests",String(r.guests)],["receiptPhone",r.phone]])el(id).textContent=v;
+  el("receiptLocation").textContent=w.location+" "+kitchenNote(r);
   box.hidden=false;
   panel.classList.add("receipt-complete");
  };
