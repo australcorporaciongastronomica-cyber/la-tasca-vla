@@ -1554,7 +1554,7 @@
 .winery-marquee::before,.winery-marquee::after{content:"";position:absolute;top:0;bottom:0;width:min(12vw,110px);z-index:2;pointer-events:none}
 .winery-marquee::before{left:0;background:linear-gradient(90deg,#140f11,transparent)}
 .winery-marquee::after{right:0;background:linear-gradient(270deg,#130e10,transparent)}
-.winery-marquee__track{display:flex;align-items:center;width:max-content;animation:winery-marquee 110s linear infinite;will-change:transform}
+.winery-marquee__track{display:flex;align-items:center;width:max-content;animation:winery-marquee 154s linear infinite;will-change:transform}
 .winery-marquee__group{display:flex;flex:none;align-items:center;gap:0}
 .winery-marquee__item{display:inline-flex;align-items:center;gap:30px;padding:0 22px;white-space:nowrap;font:500 clamp(23px,2.25vw,31px)/1.35 'Cormorant Garamond',Georgia,serif;color:#e9d7c1;letter-spacing:.15px}
 .winery-marquee__star{font:400 11px/1 Montserrat,Arial,sans-serif;color:#ad7e4f;flex:none}
@@ -1564,7 +1564,7 @@
 .wineries__link{display:inline-flex;gap:14px;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;color:#e7c28c;border-bottom:1px solid rgba(231,194,140,.65);font-size:12px;font-weight:600;letter-spacing:.65px}
 .wineries__link:hover{color:white;border-bottom-color:white}
 .wineries__link:focus-visible{outline:3px solid #e7c28c;outline-offset:5px}
-@media(max-width:760px){.wineries{padding:52px 0 45px}.wineries__head{padding:0 18px}.wineries__eyebrow{font-size:9px;letter-spacing:1.6px}.wineries h2{font-size:clamp(43px,10vw,59px)}.wineries__description{font-size:12px;line-height:1.85}.winery-marquee{margin:28px 0 14px;padding:18px 0}.winery-marquee__item{font-size:25px;gap:20px;padding:0 14px}.winery-marquee::before,.winery-marquee::after{width:20px}.winery-marquee__track{animation-duration:80s}.wineries__link{font-size:12px}}
+@media(max-width:760px){.wineries{padding:52px 0 45px}.wineries__head{padding:0 18px}.wineries__eyebrow{font-size:9px;letter-spacing:1.6px}.wineries h2{font-size:clamp(43px,10vw,59px)}.wineries__description{font-size:12px;line-height:1.85}.winery-marquee{margin:28px 0 14px;padding:18px 0}.winery-marquee__item{font-size:25px;gap:20px;padding:0 14px}.winery-marquee::before,.winery-marquee::after{width:20px}.winery-marquee__track{animation-duration:112s}.wineries__link{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.winery-marquee{overflow-x:auto;scrollbar-width:thin}.winery-marquee__track{animation:none;will-change:auto}}
 
 
@@ -3449,6 +3449,15 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
     <div class="winery-marquee" aria-label="Etiquetas presentes en nuestra carta">
       <div class="winery-marquee__track">
       <div class="winery-marquee__group" role="list">
+        <span class="winery-marquee__item" role="listitem">Mara Semillón<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Mara Malbec<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Jardín Enchanté Extra Brut<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Alma Negra Blanco<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Alma Negra Tinto<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Alma Negra Blanc de Blancs<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Anaia Sauvignon Blanc<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Gran Anaia Sauvignon Blanc<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item" role="listitem">Gran Anaia Viognier<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Malma La Papay<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">D.V. Catena<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Zuccardi Q<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
@@ -3459,7 +3468,6 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
         <span class="winery-marquee__item" role="listitem">Angélica Zapata<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Pequeñas Producciones<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Desierto Pampa<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
-        <span class="winery-marquee__item" role="listitem">Alma Negra<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Atamisque Assemblage<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Cuvelier Los Andes Grand Vin<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item" role="listitem">Casa Boher Gran Corte<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
@@ -3479,6 +3487,15 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
         <span class="winery-marquee__item" role="listitem">Rosell Boher<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
       </div>
       <div class="winery-marquee__group" aria-hidden="true">
+        <span class="winery-marquee__item">Mara Semillón<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Mara Malbec<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Jardín Enchanté Extra Brut<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Alma Negra Blanco<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Alma Negra Tinto<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Alma Negra Blanc de Blancs<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Anaia Sauvignon Blanc<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Gran Anaia Sauvignon Blanc<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
+        <span class="winery-marquee__item">Gran Anaia Viognier<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Malma La Papay<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">D.V. Catena<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Zuccardi Q<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
@@ -3489,7 +3506,6 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
         <span class="winery-marquee__item">Angélica Zapata<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Pequeñas Producciones<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Desierto Pampa<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
-        <span class="winery-marquee__item">Alma Negra<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Atamisque Assemblage<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Cuvelier Los Andes Grand Vin<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
         <span class="winery-marquee__item">Casa Boher Gran Corte<span class="winery-marquee__star" aria-hidden="true">✦</span></span>
