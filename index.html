@@ -2824,6 +2824,52 @@ body #festive-2026 #fi26-photo-duo{grid-template-columns:1fr 1fr;grid-auto-rows:
 }
 @media(prefers-reduced-motion:reduce){#fi26-unified *{scroll-behavior:auto!important}}
 </style>
+<style id="premium-hero-balance-20261222">
+/* Keep the complete facade and a compact, balanced culinary portrait strip. */
+@media(min-width:941px){
+#inicio.hero.home-clean-hero .hero-content{align-items:start;row-gap:0}
+#inicio.hero.home-clean-hero .hero-caption{align-self:center;padding-top:0;padding-bottom:12px}
+#inicio.hero.home-clean-hero .home-clean-access{align-self:center;padding-top:8px;padding-bottom:8px}
+#inicio.hero.home-clean-hero .premium-culinary-duo{
+  --culinary-height:clamp(214px,16.2vw,285px);
+  height:var(--culinary-height);
+  min-height:0;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,calc(var(--culinary-height) * .75));
+  grid-template-rows:minmax(0,1fr);
+  grid-auto-rows:minmax(0,1fr);
+  align-self:start;
+  align-items:stretch;
+  gap:8px;
+  margin-top:8px
+}
+#inicio.hero.home-clean-hero .premium-culinary-duo>figure,
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo-link,
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo{
+  height:100%;min-height:0;max-height:100%;aspect-ratio:auto
+}
+#inicio.hero.home-clean-hero .premium-culinary-duo>.premium-dish-photo img{object-position:center 70%}
+#inicio.hero.home-clean-hero .premium-culinary-duo>.premium-wine-photo img{object-position:center 57%}
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo img{object-fit:contain}
+#inicio.hero.home-clean-hero .home-explore{margin-top:6px;padding-top:18px;padding-bottom:20px}
+}
+@media(min-width:761px) and (max-width:940px){
+#inicio.hero.home-clean-hero .hero-content{max-width:780px;grid-template-columns:minmax(0,1fr);grid-template-areas:"media" "caption" "actions" "culinary" "explore";padding:20px 4% 0;row-gap:0}
+#inicio.hero.home-clean-hero .hero-caption{padding:24px 0 0;text-align:left}
+#inicio.hero.home-clean-hero .home-clean-access{padding:12px 0}
+#inicio.hero.home-clean-hero .home-action-grid{max-width:none}
+#inicio.hero.home-clean-hero .premium-culinary-duo{--culinary-height:235px;grid-template-columns:1fr 1fr calc(var(--culinary-height) * .75);grid-template-rows:minmax(0,1fr);height:var(--culinary-height);min-height:0;margin-top:0}
+#inicio.hero.home-clean-hero .premium-culinary-duo>figure,#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo{height:100%;min-height:0;aspect-ratio:auto}
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo-link{height:100%;min-height:0}
+}
+@media(max-width:760px){
+#inicio.hero.home-clean-hero .premium-culinary-duo{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-self:start;gap:7px;margin-top:3px}
+#inicio.hero.home-clean-hero .premium-culinary-duo>figure{aspect-ratio:1.55;min-height:0}
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo-link{grid-column:2;grid-row:1/3;min-height:0}
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo{height:100%;aspect-ratio:auto;min-height:0}
+#inicio.hero.home-clean-hero .premium-culinary-duo .premium-cocktail-photo img{object-fit:contain}
+#inicio.hero.home-clean-hero .home-explore{margin-top:5px;padding-top:10px}
+}
+</style>
 </head>
 
 
