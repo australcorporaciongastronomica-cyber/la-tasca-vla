@@ -134,6 +134,7 @@ const catalog={
  ...desserts.map(x=>x.slice()),...drinks.map(x=>x.slice())
  );
  catalog.santori.products.push(
+ ...catalog.tasca.products.filter(p=>p[0]==='Infantil').map(p=>p.slice()),
  ['Tiraditos · 12 piezas','Tiradito shiromi','Lenguado con salsa nikkei y cilantro'],
  ['Tiraditos · 12 piezas','Tiradito de atún rojo','Salsa nikkei, shiso y ciboulette'],
  ['Tiraditos · 12 piezas','Tiradito de pulpo español','Emulsión de oliva, palta y chalaquita'],
@@ -141,7 +142,7 @@ const catalog={
  );
  const orders={
  tasca:['Entradas','Especiales del salón','Ensaladas','Pescados y mariscos','Carnes','Risottos','Pastas','Guarniciones','Infantil','Sugerencias del chef','Postres','Bebidas sin alcohol'],
- santori:['Entradas','Ceviches','Tiraditos · 12 piezas','Rolls · 10 piezas','Furai · 5 piezas','Combinados','Sashimis','Nigiris · 2 piezas','Postres','Bebidas sin alcohol']
+ santori:['Entradas','Ceviches','Tiraditos · 12 piezas','Rolls · 10 piezas','Furai · 5 piezas','Combinados','Sashimis','Nigiris · 2 piezas','Infantil','Postres','Bebidas sin alcohol']
  };
  ['tasca','santori'].forEach(brand=>catalog[brand].products.sort((a,b)=>orders[brand].indexOf(a[0])-orders[brand].indexOf(b[0])));
 
