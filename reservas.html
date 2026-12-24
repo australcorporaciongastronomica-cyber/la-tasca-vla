@@ -209,11 +209,11 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas-lang=es],html[lang^=en] #christmas-day-availability [data-christmas-lang=en],html[lang^=pt] #christmas-day-availability [data-christmas-lang=pt]{display:inline}
 </style>
 <aside id="christmas-day-availability" hidden role="status" data-no-translate aria-label="Disponibilidad de reservas del 25 de diciembre">
-<strong><span data-christmas-lang="es">25 de diciembre · Santori completo</span><span data-christmas-lang="en">December 25 · Santori fully booked</span><span data-christmas-lang="pt">25 de dezembro · Santori lotado</span></strong>
-<p><span data-christmas-lang="es">Todavía tenemos lugar en La Tasca. Salón y deck disponibles para reservas; el deck está sujeto a las condiciones climáticas y a disponibilidad.</span><span data-christmas-lang="en">La Tasca is still accepting bookings for the dining room and outdoor deck, subject to availability and weather conditions for the deck.</span><span data-christmas-lang="pt">Ainda temos vagas no La Tasca. Reservas para o salão e o deck, conforme disponibilidade e condições climáticas do deck.</span></p>
+<strong><span data-christmas-lang="es">25/12 · Trabajamos con normalidad</span><span data-christmas-lang="en">December 25 · Open as usual</span><span data-christmas-lang="pt">25/12 · Funcionamento normal</span></strong>
+<p><span data-christmas-lang="es">Almuerzo y cena en nuestros horarios habituales. Santori completo para el 25/12; todavía tenemos lugar en La Tasca, salón y deck (sujeto al clima y a disponibilidad).</span><span data-christmas-lang="en">Lunch and dinner at our regular hours. Santori is fully booked for December 25; La Tasca is still accepting bookings in our dining room and outdoor deck (subject to weather and availability).</span><span data-christmas-lang="pt">Almoço e jantar nos horários habituais. Santori lotado para 25/12; ainda temos vagas no La Tasca, salão e deck (sujeito ao clima e à disponibilidade).</span></p>
 <a href="reservas.html?restaurante=La%20Tasca&amp;fecha=2026-12-25#requestForm"><span data-christmas-lang="es">RESERVAR EN LA TASCA</span><span data-christmas-lang="en">BOOK AT LA TASCA</span><span data-christmas-lang="pt">RESERVAR NO LA TASCA</span></a>
 </aside>
-<script id="christmas-day-availability-script">(()=>{const b=document.getElementById("christmas-day-availability");const sync=()=>{const n=Date.now();b.hidden=n<Date.parse("2026-12-24T00:00:00-03:00")||n>=Date.parse("2026-12-26T00:00:00-03:00");};sync();setInterval(sync,30000);})();</script>
+<script id="christmas-day-availability-script">(()=>{const b=document.getElementById("christmas-day-availability");const sync=()=>{const n=Date.now(),start=Date.parse("2026-12-25T00:00:00-03:00"),end=Date.parse("2026-12-26T00:00:00-03:00");b.hidden=n<start||n>=end;clearTimeout(timer);if(n<end)timer=setTimeout(sync,Math.min(60000,Math.max(1,(n<start?start:end)-n)));};let timer;sync();document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);})();</script>
 
 <div class="shell">
   <section class="panel" aria-labelledby="formHeading">
@@ -370,6 +370,22 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   document.querySelector("#holidayBookingSchedule").textContent=shift==="dinner"?copy[3]:copy[7];
   document.querySelector("#holidayBookingFoot").textContent=copy[4];
   const links=document.querySelector("#holidayBookingLinks");links.replaceChildren();
+  if(dateInput.value==="2026-12-24"){
+   const todayFull=Date.now()<Date.parse("2026-12-25T00:00:00-03:00");
+   const words={
+    es:["24 de diciembre · La Tasca y Santori completos","¡Gracias por compartir esta Nochebuena con nosotros! No contamos con más lugares para el 24/12.","25/12 trabajamos con normalidad. Consultá disponibilidad para otra fecha.","24 de diciembre · Fecha finalizada","La celebración de Nochebuena ya no admite nuevas reservas.","Elegí otra fecha para disfrutar de La Tasca y Santori.","Reservar para otra fecha","Ver menús de Año Nuevo"],
+    en:["December 24 · La Tasca and Santori fully booked","Thank you for sharing Christmas Eve with us! We have no remaining seats for December 24.","We are open as usual on December 25. Check availability for another date.","December 24 · Event date passed","Christmas Eve is no longer accepting new bookings.","Choose another date to visit La Tasca and Santori.","Book another date","View New Year's Eve menus"],
+    pt:["24 de dezembro · La Tasca e Santori lotados","Obrigado por celebrar a véspera de Natal conosco! Não temos mais vagas para 24/12.","Funcionamento normal em 25/12. Consulte disponibilidade para outra data.","24 de dezembro · Data encerrada","A celebração de Natal não aceita novas reservas.","Escolha outra data para visitar La Tasca e Santori.","Reservar outra data","Ver cardápios de Réveillon"]
+   }[getLang()]||[];
+   document.querySelector("#holidayBookingTitle").textContent=words[todayFull?0:3];
+   document.querySelector("#holidayBookingDetail").textContent=words[todayFull?1:4];
+   document.querySelector("#holidayBookingSchedule").textContent="";
+   document.querySelector("#holidayBookingFoot").textContent=words[todayFull?2:5];
+   for(const [url,label] of [[todayFull?"reservas.html?fecha=2026-12-25#requestForm":"reservas.html#requestForm",words[6]],["index.html#fi26-new-year",words[7]]]){
+    const a=document.createElement("a");a.href=url;a.textContent=label;a.style.cssText="display:inline-block;padding:12px 15px;background:#e1c58e;color:#203229;border-radius:6px;font-weight:700;text-decoration:none";links.append(a);
+   }
+   return;
+  }
   for(const [venue,number] of [["La Tasca","5492944788994"],["Santori","5492944555129"]]){
    if(form.elements.venue.value&&form.elements.venue.value!==venue)continue;
    const a=document.createElement("a");
