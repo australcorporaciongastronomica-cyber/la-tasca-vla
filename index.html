@@ -2901,6 +2901,23 @@ body #festive-2026 #fi26-photo-duo{grid-template-columns:1fr 1fr;grid-auto-rows:
       </div><nav class="premium-nav" aria-label="Navegación principal" data-no-translate><a href="#experiencias"><span data-home-lang="es">Restaurantes</span><span data-home-lang="en">Restaurants</span><span data-home-lang="pt">Restaurantes</span></a><a href="#bodegas"><span data-home-lang="es">Vinos</span><span data-home-lang="en">Wines</span><span data-home-lang="pt">Vinhos</span></a><a href="#nuestros-espacios"><span data-home-lang="es">Galería</span><span data-home-lang="en">Gallery</span><span data-home-lang="pt">Galeria</span></a><a href="#ubicacion"><span data-home-lang="es">Ubicación</span><span data-home-lang="en">Location</span><span data-home-lang="pt">Localização</span></a></nav><div class="home-language-host" data-language-host aria-label="Elegir idioma de la página"></div></div></header>
 
 
+<!-- 25/12/2026 · disponibilidad especial; se oculta automáticamente al finalizar el día -->
+<style id="christmas-day-availability-style">
+#christmas-day-availability[hidden]{display:none!important}
+#christmas-day-availability{box-sizing:border-box;margin:14px auto;padding:18px 16px;max-width:1120px;border:1px solid #c5a571;border-radius:10px;background:#20392e;color:#f9eedc;text-align:center;line-height:1.5}
+#christmas-day-availability strong{display:block;font:600 clamp(24px,3.4vw,36px)/1.2 Georgia,serif;color:#f6d99f;margin-bottom:6px}
+#christmas-day-availability p{margin:5px auto 13px;max-width:720px;font-size:14px;color:#f9eedc}
+#christmas-day-availability a{display:inline-block;background:#e3c18a;color:#203429!important;padding:11px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:13px}
+#christmas-day-availability [data-christmas-lang]{display:none}
+html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas-lang=es],html[lang^=en] #christmas-day-availability [data-christmas-lang=en],html[lang^=pt] #christmas-day-availability [data-christmas-lang=pt]{display:inline}
+</style>
+<aside id="christmas-day-availability" hidden role="status" data-no-translate aria-label="Disponibilidad de reservas del 25 de diciembre">
+<strong><span data-christmas-lang="es">25 de diciembre · Santori completo</span><span data-christmas-lang="en">December 25 · Santori fully booked</span><span data-christmas-lang="pt">25 de dezembro · Santori lotado</span></strong>
+<p><span data-christmas-lang="es">Todavía tenemos lugar en La Tasca. Salón y deck disponibles para reservas; el deck está sujeto a las condiciones climáticas y a disponibilidad.</span><span data-christmas-lang="en">La Tasca is still accepting bookings for the dining room and outdoor deck, subject to availability and weather conditions for the deck.</span><span data-christmas-lang="pt">Ainda temos vagas no La Tasca. Reservas para o salão e o deck, conforme disponibilidade e condições climáticas do deck.</span></p>
+<a href="reservas.html?restaurante=La%20Tasca&amp;fecha=2026-12-25#requestForm"><span data-christmas-lang="es">RESERVAR EN LA TASCA</span><span data-christmas-lang="en">BOOK AT LA TASCA</span><span data-christmas-lang="pt">RESERVAR NO LA TASCA</span></a>
+</aside>
+<script id="christmas-day-availability-script">(()=>{const b=document.getElementById("christmas-day-availability");const sync=()=>{const n=Date.now();b.hidden=n<Date.parse("2026-12-24T00:00:00-03:00")||n>=Date.parse("2026-12-26T00:00:00-03:00");};sync();setInterval(sync,30000);})();</script>
+
 <section id="booking-deadline-nov28" hidden data-no-translate aria-label="Reservas del 28 de noviembre">
  <div class="booking-deadline-inner">
  <div><div class="booking-deadline-kicker"><span data-event-lang="es">IMPORTANTE · RESERVAS DE HOY</span><span data-event-lang="en">IMPORTANT · TODAY'S BOOKINGS</span><span data-event-lang="pt">IMPORTANTE · RESERVAS DE HOJE</span></div>
