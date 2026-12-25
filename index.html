@@ -3880,7 +3880,7 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
 </footer>
 
 
-  <script src="booking-pause-banner.js?v=9" defer></script>
+  <script src="booking-pause-banner.js?v=10" defer></script>
   <script src="i18n.js?v=12" defer></script>
   <script src="reviews.js?v=3" defer></script>
 <script id="fi26-christmas-full-script">(()=>{const start=Date.parse("2026-12-24T00:00:00-03:00"),end=Date.parse("2026-12-25T00:00:00-03:00");let timer;function sync(){const n=Date.now(),phase=n<start?"before":n<end?"today":"newyear";document.documentElement.classList.toggle("fi26-nochebuena",phase==="today");document.querySelectorAll("[data-fi26-phase]").forEach(e=>e.hidden=e.dataset.fi26Phase!==phase);clearTimeout(timer);if(n<end)timer=setTimeout(sync,Math.min(60000,Math.max(1,(n<start?start:end)-n)));}sync();document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);})();</script>
