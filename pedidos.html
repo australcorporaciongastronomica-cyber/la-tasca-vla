@@ -205,6 +205,20 @@ html.easy-order{font-size:20px;scroll-behavior:smooth}
   <a class="brand" href="index.html">La Tasca <span style="color:#947c59">&amp;</span> Santori</a>
   <a class="back" href="index.html">← VOLVER AL INICIO</a>
 </header>
+<style id="sushi-am-25-notice-style">
+#sushi-am-25-notice[hidden]{display:none!important}
+#sushi-am-25-notice{box-sizing:border-box;width:min(1120px,calc(100% - 28px));margin:14px auto;padding:15px 22px;border:1px solid #bb9a69;border-left:4px solid #d2ae76;border-radius:8px;background:linear-gradient(110deg,#402927,#322723);color:#fff0d9;display:flex;gap:18px;align-items:center;font-family:Montserrat,Arial,sans-serif;box-shadow:0 5px 18px #0002}
+#sushi-am-25-notice .sushi-am-icon{flex:none;width:42px;height:42px;border:1px solid #cfb181;border-radius:50%;display:grid;place-items:center;color:#f5d6a2}
+#sushi-am-25-notice .sushi-am-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#sushi-am-25-notice .sushi-am-kicker{display:block;color:#eed0a1;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 3px}
+#sushi-am-25-notice strong{display:block;font:600 clamp(18px,2.3vw,25px)/1.24 "Cormorant Garamond",Georgia,serif;color:#fff2df;margin:0 0 4px}
+#sushi-am-25-notice p{font-size:13px;line-height:1.55;margin:0;color:#f1e4d1}
+#sushi-am-25-notice [data-sushi25-lang]{display:none}
+html:not([lang^=en]):not([lang^=pt]) #sushi-am-25-notice [data-sushi25-lang=es],html[lang^=en] #sushi-am-25-notice [data-sushi25-lang=en],html[lang^=pt] #sushi-am-25-notice [data-sushi25-lang=pt]{display:inline}
+@media(max-width:600px){#sushi-am-25-notice{padding:14px 12px;gap:11px;align-items:flex-start}#sushi-am-25-notice .sushi-am-icon{width:34px;height:34px}#sushi-am-25-notice .sushi-am-icon svg{width:18px;height:18px}#sushi-am-25-notice p{font-size:12px}}
+</style>
+<aside id="sushi-am-25-notice" hidden role="status" data-no-translate aria-labelledby="sushi-am-25-title"><div class="sushi-am-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div><div class="sushi-am-kicker"><span data-sushi25-lang="es">Santori · Hoy 25/12 · Turno mediodía</span><span data-sushi25-lang="en">Santori · Today, Dec 25 · Lunch service</span><span data-sushi25-lang="pt">Santori · Hoje 25/12 · Almoço</span></div><strong id="sushi-am-25-title"><span data-sushi25-lang="es">Sushi: Take Away y delivery no disponibles</span><span data-sushi25-lang="en">Sushi takeaway and delivery unavailable</span><span data-sushi25-lang="pt">Sushi: retirada e entrega indisponíveis</span></strong><p><span data-sushi25-lang="es">Durante el turno del mediodía de hoy no recibimos pedidos de sushi para llevar ni a domicilio. Gracias por su comprensión.</span><span data-sushi25-lang="en">We are not accepting sushi takeaway or delivery orders during today's lunch service. Thank you for your understanding.</span><span data-sushi25-lang="pt">Durante o almoço de hoje, não recebemos pedidos de sushi para retirada nem entrega. Agradecemos a compreensão.</span></p></div></aside>
+<script id="sushi-am-25-notice-script">(()=>{const notice=document.getElementById("sushi-am-25-notice"),start=Date.parse("2026-12-25T00:00:00-03:00"),end=Date.parse("2026-12-25T17:00:00-03:00");let timer;const sync=()=>{const now=Date.now();notice.hidden=now<start||now>=end;clearTimeout(timer);if(now<end)timer=setTimeout(sync,Math.min(60000,Math.max(1,(now<start?start:end)-now)));};sync();document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);window.addEventListener("focus",sync);})();</script>
 <section class="easy-order-guide" aria-label="Modo fácil" id="easyOrderGuide">
  <a href="modo-facil.html" class="easy-order-back">← Volver al Modo fácil</a>
  <h2>Armemos tu pedido, paso a paso</h2>
