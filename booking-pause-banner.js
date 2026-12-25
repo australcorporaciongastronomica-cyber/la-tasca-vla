@@ -2,7 +2,7 @@
 // No consulta ni expone nombres, teléfonos ni datos de reservas.
 (()=>{
  "use strict";
- const endpoint="https://jtcltmnulmxvzqmlhgge.supabase.co/rest/v1/rpc/reservation_online_pause_status";
+ const endpoint="https://jtcltmnulmxvzqmlhgge.supabase.co/rest/v1/rpc/reservation_online_pause_shift_status";
  const key="sb_publishable_oNcWsBjaDpmvN3zMzNtRww_Z9HbpqGN";
  const localDay=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  // La advertencia extraordinaria corresponde únicamente a esta noche.
@@ -41,89 +41,54 @@
  style.textContent+="\n.salon-completo-aviso[data-partial=true]{padding:8px 12px 12px;background:#20392e;border-bottom:1px solid #b89b6a;box-shadow:none}.salon-completo-aviso[data-partial=true]:before,.salon-completo-aviso[data-partial=true]:after{display:none}.salon-completo-aviso[data-partial=true] .salon-completo-inner{padding:8px 10px}.salon-completo-aviso[data-partial=true] strong{font-size:clamp(28px,3.2vw,42px)!important;text-transform:none;letter-spacing:0;margin:4px 0 8px}.salon-completo-aviso[data-partial=true] span{font-size:13px!important;margin:0 auto 10px;max-width:740px}.salon-completo-aviso[data-partial=true] .salon-completo-actions{gap:8px;align-items:center;grid-template-columns:1fr 1fr}.salon-completo-aviso[data-partial=true] .salon-completo-primary:first-child{background:#f1d4a0!important;border:1px solid #f1d4a0;color:#192b21!important;font-size:14px!important;min-width:min(230px,100%);min-height:48px}.salon-completo-aviso[data-partial=true] .salon-completo-action:not(:first-child){border:0!important;background:transparent!important;color:#ead9ba!important;text-decoration:underline!important;min-height:35px;padding:7px 8px!important}.salon-completo-aviso[data-partial=true] .salon-completo-foot{display:none}@media(max-width:600px){.salon-completo-aviso[data-partial=true] .salon-completo-actions>a:first-child{grid-column:1/-1}.salon-completo-aviso[data-partial=true] .salon-completo-inner{padding:6px 4px}}";
  style.textContent+="\n.salon-completo-delay[hidden]{display:none!important}.salon-completo-delay{display:inline-block;max-width:100%;margin:0 auto 14px!important;padding:9px 15px;border:1px solid #c6a671;border-radius:6px;background:#403621;color:#fae5bd!important;font-size:clamp(13px,2vw,15px)!important;font-weight:700!important;line-height:1.55!important}.salon-completo-aviso[data-demand=true] strong{text-transform:none;letter-spacing:0}.salon-completo-aviso[data-demand=true] .salon-completo-foot{display:none}";
  document.head.append(style);document.body.prepend(banner);
- let state={date:localDay(),pausedVenues:[],loaded:false};
- const render=()=>{
-  const closed=state.date===localDay()?state.pausedVenues:[], both=closed.length===2, open=closed[0]==="Santori"?"La Tasca":"Santori";
-  const raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es";
-  const copy={
-   es:{all:"Reservas completas por hoy",one:v=>"Reservá hoy en "+v,partial:(v,closed)=>closed+" completó sus reservas online de hoy. "+v+" sigue recibiendo reservas, sujetas a disponibilidad.",full:"Elegí mañana u otra fecha. Gracias por elegirnos.",book:v=>"Reservar en "+v,dates:"Ver próximas fechas",cancel:"Consultar cancelaciones",foot:"Aviso actualizado automáticamente · Solo por hoy"},
-   en:{all:"Fully booked today",one:v=>"Book a table at "+v+" today",partial:(v,closed)=>closed+" is fully booked online today. "+v+" is still accepting bookings, subject to availability.",full:"Choose tomorrow or another date. Thank you for choosing us.",book:v=>"Book at "+v,dates:"Other dates",cancel:"Ask about cancellations",foot:"Automatically updated · Today only"},
-   pt:{all:"Reservas completas hoje",one:v=>"Reserve hoje no "+v,partial:(v,closed)=>closed+" está com as reservas online completas hoje. "+v+" continua recebendo reservas, sujeitas à disponibilidade.",full:"Escolha amanhã ou outra data. Obrigado pela preferência.",book:v=>"Reservar no "+v,dates:"Outras datas",cancel:"Consultar cancelamentos",foot:"Atualização automática · Apenas hoje"}
-  }[lang];
-  const demand=highDemand();
-  banner.dataset.demand=String(demand);
-  // Ocultamiento manual del aviso de salón del 17/12: hay mesas disponibles. El estado de reservas y el aviso exclusivo de pedidos siguen independientes.
-  const salonNoticeDismissed=!orderPage&&localDay()===serviceNoticeDay;
-  banner.hidden=salonNoticeDismissed||!beforeCutoff()||(!closed.length&&!demand)||(orderPage&&!demand);
-  banner.dataset.partial=String(closed.length===1||demand);
-  if(banner.hidden)return;
-  const promo={
-   es:{title:"¡Gracias por elegirnos!",general:"Esta noche estamos con alta ocupación. Consultá la disponibilidad de mesas antes de acercarte.",full:"Nuestras reservas online están completas esta noche. Consultá por posibles cancelaciones o reservá para otra fecha.",partial:(v,c)=>c+" tiene sus reservas online completas. En "+v+" estamos con alta ocupación: consultá por las últimas mesas disponibles.",delay:"Take Away · Por la alta demanda, la espera puede superar los 60 minutos.",orderTitle:"Take Away · Alta demanda",orderMessage:"Gracias por elegirnos. Consultá el tiempo de preparación antes de confirmar tu pedido.",book:"Consultar disponibilidad",contact:"Consultar por WhatsApp"},
-   en:{title:"Thank you for choosing us!",general:"We are very busy tonight. Please check table availability before visiting.",full:"Our online bookings are full tonight. Ask about cancellations or book another date.",partial:(v,c)=>c+" is fully booked online. "+v+" is very busy: check availability for the remaining tables.",delay:"Takeaway · Due to high demand, waiting times may exceed 60 minutes.",orderTitle:"Takeaway · High demand",orderMessage:"Thank you for choosing us. Check preparation times before confirming your order.",book:"Check availability",contact:"Ask via WhatsApp"},
-   pt:{title:"Obrigado pela preferência!",general:"Estamos com alta ocupação nesta noite. Consulte a disponibilidade de mesas antes da visita.",full:"As reservas online estão completas nesta noite. Consulte possíveis cancelamentos ou reserve outra data.",partial:(v,c)=>c+" está com as reservas online completas. "+v+" está com alta ocupação: consulte a disponibilidade das últimas mesas.",delay:"Take Away · Devido à alta demanda, a espera pode ultrapassar 60 minutos.",orderTitle:"Take Away · Alta demanda",orderMessage:"Obrigado pela preferência. Consulte o tempo de preparo antes de confirmar o pedido.",book:"Consultar disponibilidade",contact:"Consultar pelo WhatsApp"}
-  }[lang];
-  delay.hidden=!demand;delay.textContent=demand?promo.delay:"";
-  actions.hidden=orderPage;actions.style.display=orderPage?"none":"";
-  if(orderPage){title.textContent=promo.orderTitle;message.textContent=promo.orderMessage;return;}
-  if(demand&&!closed.length){
-   title.textContent=promo.title;message.textContent=promo.general;
-   otherLink.hidden=false;otherLink.textContent=promo.book;otherLink.href="reservas.html?fecha="+state.date;
-   datesLink.hidden=false;datesLink.textContent=copy.dates;
-   const tomorrow=new Date(state.date+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
-   datesLink.href="reservas.html?fecha="+tomorrow.toISOString().slice(0,10)+"#requestForm";
-   link.textContent=promo.contact;link.href="https://wa.me/5492944788994";return;
-  }
-  title.textContent=demand?promo.title:(both?copy.all:copy.one(open));message.textContent=demand?(both?promo.full:promo.partial(open,closed[0])):(both?copy.full:copy.partial(open,closed[0]));
-  otherLink.hidden=both;otherLink.textContent=copy.book(open);
-  otherLink.href="reservas.html?restaurante="+encodeURIComponent(open)+"&fecha="+state.date;
-  datesLink.textContent=copy.dates;link.textContent=copy.cancel;foot.textContent=copy.foot;
-  const tomorrow=new Date(state.date+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
-  datesLink.href="reservas.html?fecha="+tomorrow.toISOString().slice(0,10)+(both?"":"&restaurante="+encodeURIComponent(closed[0]))+"#requestForm";
-  link.href=both?"https://wa.me/5492944788994":closed[0]==="Santori"?"https://wa.me/5492944555129":"https://wa.me/5492944788994";
+ let state={date:localDay(),pausedVenues:[],pausedByShift:{lunch:[],dinner:[]},loaded:false};
+ const copy={
+  es:{lunch:"Almuerzo",dinner:"Cena",title:"Reservas por turno",both:s=>s+" · Reservas completas",one:(s,v)=>s+" · "+v+" completo",status:(s,v)=>s+": "+(v.length===2?"La Tasca y Santori completos":v[0]+" completo"),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" en "+v:""),dates:"Ver otras fechas",cancel:"Consultar cancelaciones",foot:"Solo se pausa el turno indicado · Reservas confirmadas sin cambios",open:"Consultá disponibilidad para los demás turnos y fechas."},
+  en:{lunch:"Lunch",dinner:"Dinner",title:"Reservations by service",both:s=>s+" · Fully booked",one:(s,v)=>s+" · "+v+" fully booked",status:(s,v)=>s+": "+(v.length===2?"La Tasca and Santori fully booked":v[0]+" fully booked"),book:(s,v)=>"Book "+s.toLowerCase()+(v?" at "+v:""),dates:"Other dates",cancel:"Ask about cancellations",foot:"Only the indicated service is paused · Confirmed bookings unchanged",open:"Check availability for other services and dates."},
+  pt:{lunch:"Almoço",dinner:"Jantar",title:"Reservas por turno",both:s=>s+" · Reservas completas",one:(s,v)=>s+" · "+v+" lotado",status:(s,v)=>s+": "+(v.length===2?"La Tasca e Santori lotados":v[0]+" lotado"),book:(s,v)=>"Reservar "+s.toLowerCase()+(v?" no "+v:""),dates:"Outras datas",cancel:"Consultar cancelamentos",foot:"Apenas o turno indicado está pausado · Reservas confirmadas mantidas",open:"Consulte a disponibilidade para outros turnos e datas."}
  };
+ const render=()=>{
+  const day=localDay(),now=clock.format(new Date()),raw=document.documentElement.lang||"es",lang=raw.startsWith("pt")?"pt":raw.startsWith("en")?"en":"es",w=copy[lang];
+  const shifts=(now<"15:30"?["lunch"]:[]).concat(now<"23:00"?["dinner"]:[]);
+  const closed=state.date===day?state.pausedByShift:{lunch:[],dinner:[]};
+  const active=shifts.filter(s=>closed[s].length>0);
+  banner.hidden=orderPage||!active.length||!state.loaded;
+  if(banner.hidden)return;
+  banner.dataset.partial="true";banner.dataset.demand="false";delay.hidden=true;actions.hidden=false;actions.style.display="";
+  title.textContent=active.length===1?(closed[active[0]].length===2?w.both(w[active[0]]):w.one(w[active[0]],closed[active[0]][0])):w.title;
+  message.textContent=active.length===1?w.open:active.map(s=>w.status(w[s],closed[s])).join(" · ")+". "+w.open;
+  const candidate=[...shifts].reverse().find(s=>closed[s].length<2);
+  otherLink.hidden=!candidate;
+  if(candidate){const other=closed[candidate].length===1?(closed[candidate][0]==="Santori"?"La Tasca":"Santori"):"";otherLink.textContent=w.book(w[candidate],other);otherLink.href="reservas.html?fecha="+day+"&turno="+(candidate==="dinner"?"cena":"almuerzo")+(other?"&restaurante="+encodeURIComponent(other):"")+"#requestForm"}
+  const tomorrow=new Date(day+"T12:00:00Z");tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+  datesLink.hidden=false;datesLink.textContent=w.dates;datesLink.href="reservas.html?fecha="+tomorrow.toISOString().slice(0,10)+"#requestForm";
+  link.textContent=w.cancel;link.href="https://wa.me/"+(active.length===1&&closed[active[0]].length===1&&closed[active[0]][0]==="Santori"?"5492944555129":"5492944788994");foot.textContent=w.foot;
+ };
+ const publish=()=>{window.reservationsPause=state;render();window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}))};
  const update=(rows)=>{
-  const day=localDay();
-  const closed=[...new Set(Array.isArray(rows)?rows.filter(r=>r.service_date===day&&r.paused===true).map(r=>r.venue).filter(v=>v==="La Tasca"||v==="Santori"):[])];
-  state={date:day,pausedVenues:closed,loaded:true};window.reservationsPause=state;render();
-  window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}));
+  const day=localDay(),by={lunch:[],dinner:[]};
+  if(!Array.isArray(rows)||rows.length!==4)return;
+  for(const r of rows){if(r.service_date===day&&r.paused===true&&["La Tasca","Santori"].includes(r.venue)&&["lunch","dinner"].includes(r.shift)&&!by[r.shift].includes(r.venue))by[r.shift].push(r.venue)}
+  state={date:day,pausedVenues:by.lunch.filter(v=>by.dinner.includes(v)),pausedByShift:by,loaded:true};publish();
  };
  window.addEventListener("site:languagechange",render);
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
- const expirePreviousDay=()=>{
-  const day=localDay();
-  if(state.date===day)return false;
-  state={date:day,pausedVenues:[],loaded:false};
-  window.reservationsPause=state;render();
-  window.dispatchEvent(new CustomEvent("reservations:pausechange",{detail:state}));
-  return true;
- };
+ const expirePreviousDay=()=>{const day=localDay();if(state.date===day)return false;state={date:day,pausedVenues:[],pausedByShift:{lunch:[],dinner:[]},loaded:false};publish();return true;};
  let busy=false;
  const refresh=async()=>{
-  expirePreviousDay();
-  if(busy)return;busy=true;
-  const requestedDay=localDay();
-  try{
-   const resp=await fetch(endpoint,{method:"POST",headers:{"apikey":key,"authorization":"Bearer "+key,"content-type":"application/json"},body:"{}",cache:"no-store"});
-   if(!resp.ok)throw new Error("Error de estado");
-   const rows=await resp.json();
-   if(!Array.isArray(rows))throw new Error("Estado inválido");
-   if(requestedDay!==localDay()){expirePreviousDay();return;}
-   update(rows);
-  }catch(e){console.warn("No se pudo consultar el estado anónimo de reservas.");}
-  finally{busy=false;if(requestedDay!==localDay())void refresh()}
+  expirePreviousDay();if(busy)return;busy=true;const requestedDay=localDay();
+  try{const resp=await fetch(endpoint,{method:"POST",headers:{"apikey":key,"authorization":"Bearer "+key,"content-type":"application/json"},body:"{}",cache:"no-store"});
+   if(!resp.ok)throw new Error("Error de estado");const rows=await resp.json();
+   if(!Array.isArray(rows)||rows.length!==4)throw new Error("Estado inválido");
+   if(requestedDay!==localDay()){expirePreviousDay();return;}update(rows);
+  }catch(e){console.warn("No se pudo consultar el estado anónimo por turno.");}
+  finally{busy=false;if(requestedDay!==localDay())void refresh();}
  };
- window.refreshReservationsPause=refresh;
- render();
+ window.refreshReservationsPause=refresh;publish();
  if(!orderPage){refresh();setInterval(refresh,10000);}
- // Solo se oculta el aviso visual a las 22:30. Los bloqueos reales de reservas no cambian.
- let lastVisibleWindow=beforeCutoff();
- setInterval(()=>{
-  if(expirePreviousDay()&&!orderPage)void refresh();
-  const visibleWindow=beforeCutoff();
-  if(lastVisibleWindow!==visibleWindow){lastVisibleWindow=visibleWindow;render();}
- },1000);
+ let lastClock=clock.format(new Date());
+ setInterval(()=>{if(expirePreviousDay()&&!orderPage)void refresh();const now=clock.format(new Date());if(lastClock!==now){lastClock=now;render();}},1000);
  const resume=()=>{render();if(!orderPage)refresh();};
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)resume()});
- window.addEventListener("pageshow",resume);
- window.addEventListener("focus",resume);
+ window.addEventListener("pageshow",resume);window.addEventListener("focus",resume);
 })();

@@ -161,7 +161,7 @@ html:not(.easy-reservation) #requestForm .booking-punctuality p{font-size:11px;l
 #requestForm button:focus-visible{outline:3px solid #fff4d3;outline-offset:2px}
 @media(max-width:480px){#quickVenueButtons strong{font-size:18px}#quickVenueButtons small{font-size:10px}.book-fast-date{font-size:11px}.book-fast-date input{max-width:57%}#requestForm .quick-times{grid-template-columns:repeat(4,minmax(0,1fr))}#requestForm .quick-times button{font-size:14px}.easy-reservation #requestForm .quick-times{grid-template-columns:repeat(2,minmax(0,1fr))}.easy-reservation .book-fast-heading{font-size:1rem}.easy-reservation #quickVenueButtons strong{font-size:1rem}.easy-reservation #quickVenueButtons small{font-size:.75rem}}
 </style>
-<style id="venue-pause-ux">#chooseOtherVenue[hidden]{display:none!important}#chooseOtherVenue{display:block;background:#e4c18a;color:#1b2d23;text-decoration:none;font-weight:700;padding:13px;border-radius:8px;text-align:center}#quickVenueButtons button[data-paused-today=true]::after{content:"Completo hoy";font-size:10px;font-weight:700;color:#f8d19c}html[lang^=en] #quickVenueButtons button[data-paused-today=true]::after{content:"Fully booked today"}html[lang^=pt] #quickVenueButtons button[data-paused-today=true]::after{content:"Completo hoje"}#quickVenueButtons button[data-paused-today=true][aria-pressed=true]::after{color:#583b13}</style>
+<style id="venue-pause-ux">#chooseOtherVenue[hidden],#chooseOtherShift[hidden]{display:none!important}#chooseOtherVenue,#chooseOtherShift{display:block;background:#e4c18a;color:#1b2d23;text-decoration:none;font-weight:700;padding:13px;border-radius:8px;text-align:center}#quickVenueButtons button[data-paused-today=true]::after{content:"Turno completo";font-size:10px;font-weight:700;color:#f8d19c}html[lang^=en] #quickVenueButtons button[data-paused-today=true]::after{content:"Service fully booked"}html[lang^=pt] #quickVenueButtons button[data-paused-today=true]::after{content:"Turno lotado"}#quickVenueButtons button[data-paused-today=true][aria-pressed=true]::after{color:#583b13}</style>
 <style id="kitchen-hours-style">
 #kitchen-hours-notice[hidden]{display:none!important}
 #kitchen-hours-notice{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #8f835f;border-radius:9px;background:#22372b;color:#f1e7d5}
@@ -210,8 +210,8 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 </style>
 <aside id="christmas-day-availability" hidden role="status" data-no-translate aria-label="Disponibilidad de reservas del 25 de diciembre">
 <strong><span data-christmas-lang="es">25/12 · Trabajamos con normalidad</span><span data-christmas-lang="en">December 25 · Open as usual</span><span data-christmas-lang="pt">25/12 · Funcionamento normal</span></strong>
-<p><span data-christmas-lang="es">Almuerzo y cena en nuestros horarios habituales. Santori completo para el 25/12; todavía tenemos lugar en La Tasca, salón y deck (sujeto al clima y a disponibilidad).</span><span data-christmas-lang="en">Lunch and dinner at our regular hours. Santori is fully booked for December 25; La Tasca is still accepting bookings in our dining room and outdoor deck (subject to weather and availability).</span><span data-christmas-lang="pt">Almoço e jantar nos horários habituais. Santori lotado para 25/12; ainda temos vagas no La Tasca, salão e deck (sujeito ao clima e à disponibilidade).</span></p>
-<a href="reservas.html?restaurante=La%20Tasca&amp;fecha=2026-12-25#requestForm"><span data-christmas-lang="es">RESERVAR EN LA TASCA</span><span data-christmas-lang="en">BOOK AT LA TASCA</span><span data-christmas-lang="pt">RESERVAR NO LA TASCA</span></a>
+<p><span data-christmas-lang="es">Almuerzo y cena en nuestros horarios habituales. Consultá disponibilidad por turno y restaurante. Deck sujeto al clima y a disponibilidad.</span><span data-christmas-lang="en">Lunch and dinner at our regular hours. Check availability by service and restaurant. Outdoor deck subject to weather and availability.</span><span data-christmas-lang="pt">Almoço e jantar nos horários habituais. Consulte a disponibilidade por turno e restaurante. Deck sujeito ao clima e à disponibilidade.</span></p>
+<a href="reservas.html?fecha=2026-12-25&amp;turno=cena#requestForm"><span data-christmas-lang="es">CONSULTAR DISPONIBILIDAD PARA LA CENA</span><span data-christmas-lang="en">CHECK DINNER AVAILABILITY</span><span data-christmas-lang="pt">CONSULTAR DISPONIBILIDADE PARA O JANTAR</span></a>
 </aside>
 <script id="christmas-day-availability-script">(()=>{const b=document.getElementById("christmas-day-availability");const sync=()=>{const n=Date.now(),start=Date.parse("2026-12-25T00:00:00-03:00"),end=Date.parse("2026-12-26T00:00:00-03:00");b.hidden=n<start||n>=end;clearTimeout(timer);if(n<end)timer=setTimeout(sync,Math.min(60000,Math.max(1,(n<start?start:end)-n)));};let timer;sync();document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);})();</script>
 
@@ -221,7 +221,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    <h2 id="formHeading">Reservá tu mesa en pocos toques</h2>
    <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
-   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
+   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
 <section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es" data-saturday-date="es">SÁBADO · LA TASCA</span><span data-book-fast-lang="en" data-saturday-date="en">SATURDAY · LA TASCA</span><span data-book-fast-lang="pt" data-saturday-date="pt">SÁBADO · LA TASCA</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical de <strong>22:00 a 23:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 to 11:00 PM</strong></span><span data-book-fast-lang="pt">Show musical das <strong>22h às 23h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
     <form id="requestForm" class="grid">
     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
@@ -320,6 +320,9 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
  const availabilityBox=document.querySelector("#availabilityBox");
  const alternativesBox=document.querySelector("#arrivalAlternatives");
  const pauseState=()=>window.reservationsPause;
+ const closedForShift=shift=>{const s=pauseState();return dateInput.value===today()&&s?.date===today()&&s.loaded?[...new Set(s.pausedByShift?.[shift]||s.pausedVenues||[])]:[];};
+ const activeShift=()=>timeInput.value?(timeInput.value<"17:00"?"lunch":"dinner"):quickShift;
+ const shiftBlocked=(shift,venue=form.elements.venue.value)=>{const venues=closedForShift(shift);return venues.length===2||venues.includes(venue);};
  const specialDate=()=>dateInput.value==="2026-11-28";
  const holidayDate=()=>["2026-12-24","2026-12-31"].includes(dateInput.value);
  const holidayConsultationOnly=()=>holidayDate();
@@ -403,7 +406,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   if(dateInput.value!==today())return false;
   const s=pauseState();
   if(!s?.loaded)return true;
-  return s.date===today()&&(s.pausedVenues.length===2||s.pausedVenues.includes(form.elements.venue.value));
+  return shiftBlocked(activeShift());
  };
  const endpoint="https://jtcltmnulmxvzqmlhgge.supabase.co/functions/v1/public-reservation-request";
  const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Buenos_Aires",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -661,7 +664,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
     ["20:00","20:30","21:00","21:30","22:00","22:30","23:00"].filter(t=>!specialDate()||t<="22:00")){
    const option=[...timeInput.options].find(o=>o.value===time);
    const control=document.createElement("button");control.type="button";control.textContent=time;
-   control.disabled=!option||option.disabled;control.setAttribute("aria-pressed",String(chosen===time));
+   control.disabled=!option||option.disabled||shiftBlocked(quickShift);control.setAttribute("aria-pressed",String(chosen===time));
    control.setAttribute("aria-label",time+(control.disabled?" · "+word.passed:""));
    control.addEventListener("click",()=>{
     if(control.disabled)return;
@@ -684,9 +687,9 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   for(const group of groups){
    const optgroup=document.createElement("optgroup");optgroup.label=group.label;
    for(const time of group.slots){
-    const unavailable=isToday&&time<=currentTime;
-    const option=new Option(unavailable?time+L("passed"):time,time);
-    option.disabled=unavailable;
+    const passed=isToday&&time<=currentTime,paused=isToday&&shiftBlocked(time<"17:00"?"lunch":"dinner");
+    const option=new Option(passed?time+L("passed"):paused?time+({es:" · Turno completo",en:" · Fully booked",pt:" · Turno lotado"}[getLang()]||""):time,time);
+    option.disabled=passed||paused;
     optgroup.append(option);
    }
    timeInput.append(optgroup);
@@ -843,18 +846,23 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
  const updatePauseUI=()=>{
   updateSpecialNotice();
   const blocked=isPausedToday(),notice=document.querySelector("#todayCloseNotice");
-  const ps=pauseState(),closed=ps?.date===today()?[...new Set(ps.pausedVenues||[])]:[],other=closed.length===1?(closed[0]==="Santori"?"La Tasca":"Santori"):"";
+  const ps=pauseState(),shift=activeShift(),closed=closedForShift(shift),other=closed.length===1?(closed[0]==="Santori"?"La Tasca":"Santori"):"",alternate=shift==="lunch"?"dinner":"lunch";
+  const lang=getLang(),shiftWord=({es:{lunch:"Almuerzo",dinner:"Cena"},en:{lunch:"Lunch",dinner:"Dinner"},pt:{lunch:"Almoço",dinner:"Jantar"}}[lang]||{})[shift],altWord=({es:{lunch:"almuerzo",dinner:"cena"},en:{lunch:"lunch",dinner:"dinner"},pt:{lunch:"almoço",dinner:"jantar"}}[lang]||{})[alternate];
   const words={
-   es:{loading:"Consultando disponibilidad…",one:v=>v+" · Reservas completas por hoy",all:"Reservas completas por hoy",detail:v=>"Podés consultar disponibilidad en "+v+" o elegir otra fecha.",full:"Elegí mañana u otra fecha.",wait:"Estamos verificando el estado de las reservas.",switch:v=>"Consultar disponibilidad en "+v,dates:"Consultar disponibilidad para mañana"},
-   en:{loading:"Checking availability…",one:v=>v+" · Fully booked today",all:"Fully booked today",detail:v=>"Check availability at "+v+" or choose another date.",full:"Choose tomorrow or another date.",wait:"We are checking booking status.",switch:v=>"Check availability at "+v,dates:"Check tomorrow"},
-   pt:{loading:"Consultando disponibilidade…",one:v=>v+" · Reservas completas hoje",all:"Reservas completas hoje",detail:v=>"Consulte a disponibilidade no "+v+" ou escolha outra data.",full:"Escolha amanhã ou outra data.",wait:"Estamos verificando as reservas.",switch:v=>"Consultar disponibilidade no "+v,dates:"Consultar amanhã"}
-  }[getLang()]||{};
+   es:{loading:"Consultando disponibilidad…",one:v=>v+" · "+shiftWord+" completo",all:shiftWord+" · Reservas completas",detail:v=>"Podés consultar disponibilidad en "+v+" para este turno, reservar en otro turno o elegir otra fecha.",full:"Este turno está completo. Consultá otro turno o fecha.",wait:"Estamos verificando el estado de las reservas.",switch:v=>"Consultar disponibilidad en "+v,dates:"Consultar disponibilidad para mañana",otherShift:"Consultar disponibilidad para la "+altWord},
+   en:{loading:"Checking availability…",one:v=>v+" · "+shiftWord+" fully booked",all:shiftWord+" · Fully booked",detail:v=>"Check availability at "+v+" for this service, choose a different service or date.",full:"This service is fully booked. Choose another service or date.",wait:"We are checking booking status.",switch:v=>"Check availability at "+v,dates:"Check tomorrow",otherShift:"Check "+altWord+" availability"},
+   pt:{loading:"Consultando disponibilidade…",one:v=>v+" · "+shiftWord+" lotado",all:shiftWord+" · Reservas completas",detail:v=>"Consulte a disponibilidade no "+v+" neste turno ou escolha outro turno ou data.",full:"Este turno está lotado. Consulte outro turno ou data.",wait:"Estamos verificando as reservas.",switch:v=>"Consultar disponibilidade no "+v,dates:"Consultar amanhã",otherShift:"Consultar disponibilidade para "+altWord}
+  }[lang]||{};
   notice.hidden=!blocked||specialCutoff()||holidayConsultationOnly();
   const switchLink=document.querySelector("#chooseOtherVenue");
   document.querySelector("#pauseVenueTitle").textContent=!ps?.loaded?words.loading:other?words.one(closed[0]):words.all;
   document.querySelector("#pauseVenueDetail").textContent=!ps?.loaded?words.wait:other?words.detail(other):words.full;
   document.querySelector("#chooseTomorrow").textContent=words.dates;
   switchLink.hidden=!other||!ps?.loaded;switchLink.dataset.venue=other;switchLink.textContent=other?words.switch(other):"";
+  const shiftLink=document.querySelector("#chooseOtherShift");
+  shiftLink.hidden=!ps?.loaded||shiftBlocked(alternate)||alternate==="lunch"&&nowClock()>="15:15";
+  shiftLink.dataset.shift=alternate;shiftLink.textContent=words.otherShift;
+  if(lang==="es"&&alternate==="lunch")shiftLink.textContent="Consultar disponibilidad para el almuerzo";
   for(const control of document.querySelectorAll("[data-quick-venue]")){
    const paused=dateInput.value===today()&&closed.includes(control.dataset.quickVenue);
    control.dataset.pausedToday=String(paused);
@@ -863,7 +871,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   document.querySelector(".panel[aria-labelledby='formHeading']").classList.toggle("request-paused",blocked);
   for(const field of form.querySelectorAll("input,select,textarea")){
    if(field===dateInput||field.name==="website")continue;
-   if(field.name==="venue"&&pauseState()?.loaded&&pauseState().pausedVenues.length===1){field.disabled=false;continue;}
+   if(field.name==="venue"&&pauseState()?.loaded&&closed.length===1){field.disabled=false;continue;}
    field.disabled=blocked;
   }
   const specialConsultation=holidayConsultationOnly();
@@ -878,17 +886,21 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   if(blocked){
    ++previewRequest;
    preview("error",specialCutoff()?"RESERVAS DE HOY CERRADAS A LAS 22 HS":!ps?.loaded?words.loading:other?words.one(closed[0]):words.all,!ps?.loaded?words.wait:other?words.detail(other):words.full);
-   button.textContent=pauseState()?.loaded?"RESERVAS DE HOY CERRADAS":"VERIFICANDO ESTADO DE RESERVAS…";
+   button.textContent=pauseState()?.loaded?words.all:"VERIFICANDO ESTADO DE RESERVAS…";
    clearAlternatives();
   }else if(!sending){button.textContent=L("confirmBtn");}
  };
  document.querySelector("#chooseOtherVenue").addEventListener("click",event=>{
   event.preventDefault();
   const venue=event.currentTarget.dataset.venue;
-  if(!["La Tasca","Santori"].includes(venue)||pauseState()?.pausedVenues?.includes(venue))return;
+  if(!["La Tasca","Santori"].includes(venue)||closedForShift(activeShift()).includes(venue))return;
   form.elements.venue.value=venue;
   form.elements.venue.dispatchEvent(new Event("change",{bubbles:true}));
   document.querySelectorAll("[data-quick-venue]").forEach(b=>{if(b.dataset.quickVenue===venue)b.focus()});
+ });
+ document.querySelector("#chooseOtherShift").addEventListener("click",event=>{
+  event.preventDefault();const target=event.currentTarget.dataset.shift;
+  const control=document.querySelector('[data-quick-shift="'+target+'"]');if(control)control.click();
  });
  document.querySelector("#chooseTomorrow").addEventListener("click",event=>{
   event.preventDefault();
@@ -931,7 +943,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 
  dateInput.addEventListener("change",()=>{quickShiftUserChosen=false;timeInput.value="";clearAutoShift();updateSlots();updatePauseUI();checkAvailability()});
  timeInput.addEventListener("change",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
- form.elements.venue.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updatePauseUI();checkAvailability()});
+ form.elements.venue.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updateSlots();updatePauseUI();checkAvailability()});
   form.elements.sector.addEventListener("change",()=>{clearAutoShift();syncBookingSector();updatePauseUI();checkAvailability()});
  window.addEventListener("reservations:pausechange",()=>{const current=today();dateInput.min=current;if(dateInput.value<current)dateInput.value=current;updateSlots();updatePauseUI();if(!isPausedToday())checkAvailability()});
  form.elements.guests.addEventListener("input",()=>{clearAutoShift();updatePauseUI();checkAvailability()});
@@ -1008,7 +1020,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 })();
 </script>
 <script src="booking-receipt.js?v=3"></script>
-<script src="booking-pause-banner.js?v=8" defer></script>
+<script src="booking-pause-banner.js?v=9" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=1" defer></script>
 <script id="booking-fast-ux-script">

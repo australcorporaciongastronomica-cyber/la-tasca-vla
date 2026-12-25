@@ -2941,8 +2941,8 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 </style>
 <aside id="christmas-day-availability" hidden role="status" data-no-translate aria-label="Disponibilidad de reservas del 25 de diciembre">
 <strong><span data-christmas-lang="es">25/12 · Trabajamos con normalidad</span><span data-christmas-lang="en">December 25 · Open as usual</span><span data-christmas-lang="pt">25/12 · Funcionamento normal</span></strong>
-<p><span data-christmas-lang="es">Almuerzo y cena en nuestros horarios habituales. Santori completo para el 25/12; todavía tenemos lugar en La Tasca, salón y deck (sujeto al clima y a disponibilidad).</span><span data-christmas-lang="en">Lunch and dinner at our regular hours. Santori is fully booked for December 25; La Tasca is still accepting bookings in our dining room and outdoor deck (subject to weather and availability).</span><span data-christmas-lang="pt">Almoço e jantar nos horários habituais. Santori lotado para 25/12; ainda temos vagas no La Tasca, salão e deck (sujeito ao clima e à disponibilidade).</span></p>
-<a href="reservas.html?restaurante=La%20Tasca&amp;fecha=2026-12-25#requestForm"><span data-christmas-lang="es">RESERVAR EN LA TASCA</span><span data-christmas-lang="en">BOOK AT LA TASCA</span><span data-christmas-lang="pt">RESERVAR NO LA TASCA</span></a>
+<p><span data-christmas-lang="es">Almuerzo y cena en nuestros horarios habituales. Consultá disponibilidad por turno y restaurante. Deck sujeto al clima y a disponibilidad.</span><span data-christmas-lang="en">Lunch and dinner at our regular hours. Check availability by service and restaurant. Outdoor deck subject to weather and availability.</span><span data-christmas-lang="pt">Almoço e jantar nos horários habituais. Consulte a disponibilidade por turno e restaurante. Deck sujeito ao clima e à disponibilidade.</span></p>
+<a href="reservas.html?fecha=2026-12-25&amp;turno=cena#requestForm"><span data-christmas-lang="es">CONSULTAR DISPONIBILIDAD PARA LA CENA</span><span data-christmas-lang="en">CHECK DINNER AVAILABILITY</span><span data-christmas-lang="pt">CONSULTAR DISPONIBILIDADE PARA O JANTAR</span></a>
 </aside>
 <script id="christmas-day-availability-script">(()=>{const b=document.getElementById("christmas-day-availability");const sync=()=>{const n=Date.now(),start=Date.parse("2026-12-25T00:00:00-03:00"),end=Date.parse("2026-12-26T00:00:00-03:00");b.hidden=n<start||n>=end;clearTimeout(timer);if(n<end)timer=setTimeout(sync,Math.min(60000,Math.max(1,(n<start?start:end)-n)));};let timer;sync();document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);})();</script>
 
@@ -3880,7 +3880,7 @@ dlg.querySelector('[data-cm-close]').addEventListener('click',()=>dlg.close());d
 </footer>
 
 
-  <script src="booking-pause-banner.js?v=8" defer></script>
+  <script src="booking-pause-banner.js?v=9" defer></script>
   <script src="i18n.js?v=12" defer></script>
   <script src="reviews.js?v=3" defer></script>
 <script id="fi26-christmas-full-script">(()=>{const start=Date.parse("2026-12-24T00:00:00-03:00"),end=Date.parse("2026-12-25T00:00:00-03:00");let timer;function sync(){const n=Date.now(),phase=n<start?"before":n<end?"today":"newyear";document.documentElement.classList.toggle("fi26-nochebuena",phase==="today");document.querySelectorAll("[data-fi26-phase]").forEach(e=>e.hidden=e.dataset.fi26Phase!==phase);clearTimeout(timer);if(n<end)timer=setTimeout(sync,Math.min(60000,Math.max(1,(n<start?start:end)-n)));}sync();document.addEventListener("visibilitychange",sync);window.addEventListener("pageshow",sync);})();</script>
