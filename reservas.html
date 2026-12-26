@@ -221,7 +221,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    <h2 id="formHeading">Reservá tu mesa en pocos toques</h2>
    <p class="fine">Elegí dónde, cuándo y para cuántas personas. Comprobamos disponibilidad antes de confirmar.</p>
    <div id="specialBookingNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="specialBookingTitle"></strong><p id="specialBookingDetail"></p></div>
-   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div>
+   <div id="todayCloseNotice" class="pause-form-warning" hidden role="status" data-no-translate><strong id="pauseVenueTitle">Hoy no contamos con más lugares.</strong><p id="pauseVenueDetail">Las reservas online para esta fecha están cerradas.</p><div class="pause-contact-actions" id="pauseContactActions" hidden><a id="pauseContactPrimary" class="pause-contact-primary" target="_blank" rel="noopener noreferrer"></a><a id="pauseContactSantori" class="pause-contact-secondary" target="_blank" rel="noopener noreferrer" hidden></a><small id="pauseContactFoot"></small></div><div class="pause-other-actions"><a href="#" id="chooseOtherVenue" hidden></a><a href="#" id="chooseOtherShift" hidden></a><a href="#" id="chooseTomorrow">Consultar disponibilidad para mañana</a></div></div>
 <section id="saturday-booking-show" hidden data-no-translate aria-labelledby="saturday-booking-title"><div><p class="saturday-booking-kicker"><span data-book-fast-lang="es" data-saturday-date="es">SÁBADO · LA TASCA</span><span data-book-fast-lang="en" data-saturday-date="en">SATURDAY · LA TASCA</span><span data-book-fast-lang="pt" data-saturday-date="pt">SÁBADO · LA TASCA</span></p><h3 id="saturday-booking-title"><span data-book-fast-lang="es">Cena &amp; música en vivo</span><span data-book-fast-lang="en">Dinner &amp; live music</span><span data-book-fast-lang="pt">Jantar &amp; música ao vivo</span></h3><p class="saturday-booking-detail"><span data-book-fast-lang="es">Show musical de <strong>22:00 a 23:00 hs</strong></span><span data-book-fast-lang="en">Live show from <strong>10:00 to 11:00 PM</strong></span><span data-book-fast-lang="pt">Show musical das <strong>22h às 23h</strong></span></p></div><button type="button" id="saturday-booking-choose"><span data-book-fast-lang="es">Elegir cena en La Tasca</span><span data-book-fast-lang="en">Choose dinner at La Tasca</span><span data-book-fast-lang="pt">Escolher jantar no La Tasca</span> <span aria-hidden="true">↗</span></button></section>
     <form id="requestForm" class="grid">
     <div class="book-fast-heading wide" data-no-translate><span data-book-fast-lang="es">1. ¿Dónde querés comer?</span><span data-book-fast-lang="en">1. Where would you like to dine?</span><span data-book-fast-lang="pt">1. Onde você quer comer?</span></div><div class="quick-choice wide" id="quickVenueButtons" role="group" aria-label="Elegí restaurante">
@@ -853,10 +853,33 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
    en:{loading:"Checking availability…",one:v=>v+" · "+shiftWord+" fully booked",all:shiftWord+" · Fully booked",detail:v=>"Check availability at "+v+" for this service, choose a different service or date.",full:"This service is fully booked. Choose another service or date.",wait:"We are checking booking status.",switch:v=>"Check availability at "+v,dates:"Check tomorrow",otherShift:"Check "+altWord+" availability"},
    pt:{loading:"Consultando disponibilidade…",one:v=>v+" · "+shiftWord+" lotado",all:shiftWord+" · Reservas completas",detail:v=>"Consulte a disponibilidade no "+v+" neste turno ou escolha outro turno ou data.",full:"Este turno está lotado. Consulte outro turno ou data.",wait:"Estamos verificando as reservas.",switch:v=>"Consultar disponibilidade no "+v,dates:"Consultar amanhã",otherShift:"Consultar disponibilidade para "+altWord}
   }[lang]||{};
-  notice.hidden=!blocked||specialCutoff()||holidayConsultationOnly();
+  const showContact=ps?.loaded&&closed.length>0&&dateInput.value===today()&&!specialCutoff()&&!holidayConsultationOnly();
+   notice.hidden=(!blocked&&!showContact)||specialCutoff()||holidayConsultationOnly();
+   const contactCopy={
+    es:{title:"Reservas online pausadas",hint:"¡Todavía puede liberarse una mesa! Consultanos por WhatsApp o pedinos ingresar a la lista de espera.",cta:"Consultar por WhatsApp · Lista de espera",foot:"La disponibilidad se confirma por WhatsApp.",prefill:(v)=>"Hola, quisiera consultar si se liberó alguna mesa para hoy ("+shiftWord+") en "+v+" o ingresar a la lista de espera. Somos ___ personas. ¡Gracias!"},
+    en:{title:"Online bookings paused",hint:"A table may still become available! Ask us on WhatsApp or request to join the waiting list.",cta:"WhatsApp enquiries · Waiting list",foot:"Availability must be confirmed via WhatsApp.",prefill:v=>"Hello, is a table available for "+shiftWord+" today at "+v+"? If not, may we join the waiting list? We are ___ guests. Thank you!"},
+    pt:{title:"Reservas online pausadas",hint:"Ainda pode surgir uma mesa! Consulte pelo WhatsApp ou peça para entrar na lista de espera.",cta:"Consultar pelo WhatsApp · Lista de espera",foot:"A disponibilidade é confirmada pelo WhatsApp.",prefill:v=>"Olá, gostaria de saber se há alguma mesa disponível hoje ("+shiftWord+") no "+v+" ou entrar na lista de espera. Somos ___ pessoas. Obrigado!"}
+   }[lang]||{};
+   const contactActions=document.querySelector("#pauseContactActions"),primaryContact=document.querySelector("#pauseContactPrimary"),secondaryContact=document.querySelector("#pauseContactSantori");
+   contactActions.hidden=!showContact;
+   notice.classList.toggle("pause-contact-active",Boolean(showContact));
+   if(showContact){
+    const selected=form.elements.venue.value;
+    const contactVenue=closed.includes(selected)?selected:closed.includes("La Tasca")?"La Tasca":"Santori";
+    const whatsapp=v=>"https://wa.me/"+(v==="Santori"?"5492944555129":"5492944788994")+"?text="+encodeURIComponent(contactCopy.prefill(v));
+    primaryContact.href=whatsapp(contactVenue);primaryContact.textContent=contactCopy.cta;
+    primaryContact.setAttribute("aria-label",contactCopy.cta+" · "+contactVenue);
+    secondaryContact.hidden=closed.length!==2||contactVenue==="Santori";
+    secondaryContact.href=whatsapp("Santori");secondaryContact.textContent="WhatsApp Santori ↗";
+    document.querySelector("#pauseContactFoot").textContent=contactCopy.foot;
+   }
   const switchLink=document.querySelector("#chooseOtherVenue");
   document.querySelector("#pauseVenueTitle").textContent=!ps?.loaded?words.loading:other?words.one(closed[0]):words.all;
   document.querySelector("#pauseVenueDetail").textContent=!ps?.loaded?words.wait:other?words.detail(other):words.full;
+   if(showContact){
+    document.querySelector("#pauseVenueTitle").textContent=(other?closed[0]+" · ":"")+shiftWord+" · "+contactCopy.title;
+    document.querySelector("#pauseVenueDetail").textContent=contactCopy.hint;
+   }
   document.querySelector("#chooseTomorrow").textContent=words.dates;
   switchLink.hidden=!other||!ps?.loaded;switchLink.dataset.venue=other;switchLink.textContent=other?words.switch(other):"";
   const shiftLink=document.querySelector("#chooseOtherShift");
@@ -1072,5 +1095,21 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 </script>
 <style id="noir-site-2027">
 html,body{background:#10090c}body{background:radial-gradient(ellipse at 60% 0%,#4c1927 0%,#251017 37%,#10090c 75%)}html:not(.easy-reservation) .panel,.panel{background:linear-gradient(145deg,#30141e,#1b0d12);border-color:#a56c626b}input,select,textarea{background:#190c12;border-color:#986c656e}input:disabled,select:disabled,textarea:disabled{background:#201017}.booking-punctuality,.pause-form-warning{background:linear-gradient(120deg,#43202a,#251219)}.availability-box:not(.available){background:#28141b}.availability-box.waitlist{background:#493023}.quick-choice button:not([aria-pressed=true]){background:#241018}.easy-reservation .easy-reservation-prompt{background:#32151e;border-color:#d2b98e}.salon-completo-aviso{background:radial-gradient(ellipse at top,#561c29,#1c0e13 85%)} 
+</style>
+<style id="booking-waitlist-pulse-2027">
+#todayCloseNotice.pause-contact-active{background:radial-gradient(ellipse at top,#561c29,#1c0e13 85%);text-align:center;padding:clamp(18px,3vw,28px);gap:12px;border-color:#c6a674}
+#todayCloseNotice.pause-contact-active strong{line-height:1.15;color:#fff3de}
+#todayCloseNotice.pause-contact-active p{font-size:clamp(14px,2vw,16px);color:#f4e4d1}
+#todayCloseNotice [hidden]{display:none!important}
+.pause-contact-actions{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0}
+#todayCloseNotice .pause-contact-primary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:11px;width:100%;max-width:450px;min-height:58px;padding:13px 16px;border:2px solid #ffe0a0;border-radius:6px;background:#edcf98;color:#183025;text-decoration:none;font-size:clamp(14px,2vw,17px);font-weight:700;line-height:1.35;animation:booking-waitlist-pulse 2.4s ease-in-out infinite}
+#todayCloseNotice .pause-contact-primary::before{content:"";width:11px;height:11px;border-radius:50%;flex:none;background:#315e45;box-shadow:0 0 0 2px #315e4530}
+#todayCloseNotice .pause-contact-primary:hover,#todayCloseNotice .pause-contact-primary:focus-visible{background:#ffe6b5;border-color:#fff1d2}
+#todayCloseNotice .pause-contact-primary:focus-visible{outline:2px solid #fff3de;outline-offset:4px}
+.pause-contact-actions small{font-size:12px;color:#ead5b6}
+.pause-other-actions{display:flex;flex-wrap:wrap;justify-content:var(--pause-align,start);gap:10px 18px}
+.pause-contact-active .pause-other-actions{--pause-align:center}
+@keyframes booking-waitlist-pulse{0%,100%{box-shadow:0 0 0 0 #efce8990,0 0 8px #efce8920;transform:scale(1)}50%{box-shadow:0 0 0 7px #efce8938,0 0 27px #efce8980;transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#todayCloseNotice .pause-contact-primary{animation:none}}
 </style>
 </body></html>
