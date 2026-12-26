@@ -856,9 +856,9 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
   const showContact=ps?.loaded&&closed.length>0&&dateInput.value===today()&&!specialCutoff()&&!holidayConsultationOnly();
    notice.hidden=(!blocked&&!showContact)||specialCutoff()||holidayConsultationOnly();
    const contactCopy={
-    es:{title:"Reservas online pausadas",hint:"¡Todavía puede liberarse una mesa! Consultanos por WhatsApp o pedinos ingresar a la lista de espera.",cta:"Consultar por WhatsApp · Lista de espera",foot:"La disponibilidad se confirma por WhatsApp.",prefill:(v)=>"Hola, quisiera consultar si se liberó alguna mesa para hoy ("+shiftWord+") en "+v+" o ingresar a la lista de espera. Somos ___ personas. ¡Gracias!"},
-    en:{title:"Online bookings paused",hint:"A table may still become available! Ask us on WhatsApp or request to join the waiting list.",cta:"WhatsApp enquiries · Waiting list",foot:"Availability must be confirmed via WhatsApp.",prefill:v=>"Hello, is a table available for "+shiftWord+" today at "+v+"? If not, may we join the waiting list? We are ___ guests. Thank you!"},
-    pt:{title:"Reservas online pausadas",hint:"Ainda pode surgir uma mesa! Consulte pelo WhatsApp ou peça para entrar na lista de espera.",cta:"Consultar pelo WhatsApp · Lista de espera",foot:"A disponibilidade é confirmada pelo WhatsApp.",prefill:v=>"Olá, gostaria de saber se há alguma mesa disponível hoje ("+shiftWord+") no "+v+" ou entrar na lista de espera. Somos ___ pessoas. Obrigado!"}
+    es:{title:"Reservas online pausadas",hint:"Mesas para 2 a 4 personas: ¡consultanos! Pueden liberarse lugares durante el servicio. Si no hay disponibilidad, podés ingresar a la lista de espera.",cta:"Consultar por WhatsApp · Lista de espera",foot:"Grupos de más de 4 personas: consultá por WhatsApp para confirmar disponibilidad antes de venir.",prefill:(v)=>"Hola, quisiera consultar si se liberó alguna mesa para hoy ("+shiftWord+") en "+v+" o ingresar a la lista de espera. Somos ___ personas. ¡Gracias!"},
+    en:{title:"Online bookings paused",hint:"Tables for 2–4 guests: ask us! Tables may become available during service. If none are available, you can join the waiting list.",cta:"WhatsApp enquiries · Waiting list",foot:"Groups of more than 4 guests: contact us on WhatsApp to confirm availability before arriving.",prefill:v=>"Hello, is a table available for "+shiftWord+" today at "+v+"? If not, may we join the waiting list? We are ___ guests. Thank you!"},
+    pt:{title:"Reservas online pausadas",hint:"Mesas para 2 a 4 pessoas: consulte-nos! Podem surgir lugares durante o serviço. Se não houver disponibilidade, você pode entrar na lista de espera.",cta:"Consultar pelo WhatsApp · Lista de espera",foot:"Grupos de mais de 4 pessoas: consulte pelo WhatsApp para confirmar a disponibilidade antes de chegar.",prefill:v=>"Olá, gostaria de saber se há alguma mesa disponível hoje ("+shiftWord+") no "+v+" ou entrar na lista de espera. Somos ___ pessoas. Obrigado!"}
    }[lang]||{};
    const contactActions=document.querySelector("#pauseContactActions"),primaryContact=document.querySelector("#pauseContactPrimary"),secondaryContact=document.querySelector("#pauseContactSantori");
    contactActions.hidden=!showContact;
@@ -1043,7 +1043,7 @@ html:not([lang^=en]):not([lang^=pt]) #christmas-day-availability [data-christmas
 })();
 </script>
 <script src="booking-receipt.js?v=3"></script>
-<script src="booking-pause-banner.js?v=13" defer></script>
+<script src="booking-pause-banner.js?v=14" defer></script>
 <script src="i18n.js?v=9" defer></script>
 <script src="modo-facil-flotante.js?v=4" defer></script>
 <script id="booking-fast-ux-script">
@@ -1106,7 +1106,7 @@ html,body{background:#090707}body{background:radial-gradient(ellipse at 60% 0%,#
 #todayCloseNotice .pause-contact-primary::before{content:"";width:11px;height:11px;border-radius:50%;flex:none;background:#315e45;box-shadow:0 0 0 2px #315e4530}
 #todayCloseNotice .pause-contact-primary:hover,#todayCloseNotice .pause-contact-primary:focus-visible{background:#ffe6b5;border-color:#fff1d2}
 #todayCloseNotice .pause-contact-primary:focus-visible{outline:2px solid #fff3de;outline-offset:4px}
-.pause-contact-actions small{font-size:12px;color:#ead5b6}
+.pause-contact-actions small{font-size:13px;line-height:1.5;font-weight:650;color:#f2d6a5;max-width:520px}
 .pause-other-actions{display:flex;flex-wrap:wrap;justify-content:var(--pause-align,start);gap:10px 18px}
 .pause-contact-active .pause-other-actions{--pause-align:center}
 @keyframes booking-waitlist-pulse{0%,100%{box-shadow:0 0 0 0 #efce8990,0 0 8px #efce8920;transform:scale(1)}50%{box-shadow:0 0 0 7px #efce8938,0 0 27px #efce8980;transform:scale(1.025)}}
