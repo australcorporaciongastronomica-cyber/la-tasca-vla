@@ -38,7 +38,7 @@
  const style=document.createElement("style");
  style.textContent=`
  .salon-completo-aviso[hidden],.salon-completo-aviso [hidden]{display:none!important}
- .salon-completo-aviso{position:relative;z-index:2;display:block;width:min(1120px,calc(100% - 32px));box-sizing:border-box;margin:20px auto 24px;padding:clamp(20px,3vw,34px) clamp(16px,4vw,56px);color:#fff3de;background:radial-gradient(ellipse at top,#4b342c,#30231f 85%);border:1px solid #c6a674;border-radius:10px;box-shadow:0 8px 28px #0003;font-family:Montserrat,Arial,sans-serif}
+ .salon-completo-aviso{position:relative;z-index:2;display:block;width:min(1120px,calc(100% - 32px));box-sizing:border-box;margin:20px auto 24px;padding:clamp(20px,3vw,34px) clamp(16px,4vw,56px);color:#fff3de;background:radial-gradient(ellipse at 50% -45%,#901414 0%,#270b0b 22%,#0c0a0a 52%,#080808 76%);border:1px solid #c6a674;border-radius:10px;box-shadow:0 8px 28px #0003;font-family:Montserrat,Arial,sans-serif}
  .salon-completo-inner{box-sizing:border-box;max-width:850px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
  .salon-completo-eyebrow{margin:0!important;color:#f4d39e!important;font-size:11px!important;font-weight:750!important;letter-spacing:.13em;line-height:1.4}
  .salon-completo-inner>strong{display:block;color:#fff3de!important;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600!important;font-size:clamp(29px,4vw,46px)!important;line-height:1.1!important;letter-spacing:0;margin:0!important}
