@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://la-tasca-vla.pages.dev/sitemap.xml
+Sitemap: https://la-tasca-santori.pages.dev/sitemap.xml
