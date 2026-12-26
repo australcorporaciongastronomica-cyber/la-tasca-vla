@@ -4176,6 +4176,40 @@ html,body{background:#080808;color:#fff3e7}
 #cl-back-to-top{background:linear-gradient(145deg,#94191c,#46090c);border-color:#efcb92;box-shadow:0 4px 16px #0009,0 0 10px #bd262744}
 #cl-back-to-top:hover{background:#b02428}
 </style>
+<style id="alma-negra-latido-2027">
+/* Luz de fondo: la fotografía, el logotipo y los textos conservan su posición. */
+#fi26-unified #fi26-wine-pairing .fw26-night{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+#fi26-unified #fi26-wine-pairing .fw26-night::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 37%,#ad1717 0%,#6b1010 26%,#250909 50%,transparent 76%);
+ opacity:.24;
+ animation:almaNegraLatido 5.8s ease-in-out infinite;
+}
+#fi26-unified #fi26-wine-pairing .fw26-campaign::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ /* Reflejos concentrados en los espacios negros entre las siluetas. */
+ background:
+  radial-gradient(ellipse 10% 46% at 39% 47%,rgba(220,12,12,.62),transparent 100%),
+  radial-gradient(ellipse 9% 46% at 62% 46%,rgba(206,10,10,.57),transparent 100%),
+  radial-gradient(ellipse 19% 48% at 8% 48%,rgba(174,9,9,.32),transparent 100%),
+  radial-gradient(ellipse 17% 48% at 94% 46%,rgba(174,9,9,.3),transparent 100%);
+ mix-blend-mode:screen;opacity:.24;
+ animation:almaNegraLatido 5.8s ease-in-out infinite;
+}
+@keyframes almaNegraLatido{
+ 0%,100%{opacity:.22}
+ 18%{opacity:.82}
+ 34%{opacity:.43}
+ 49%{opacity:.69}
+ 76%{opacity:.22}
+}
+@media(prefers-reduced-motion:reduce){
+ #fi26-unified #fi26-wine-pairing .fw26-night::before,
+ #fi26-unified #fi26-wine-pairing .fw26-campaign::after{animation:none;opacity:.25}
+}
+</style>
 </body>
 
 </html>
